@@ -36,6 +36,7 @@ out = {
     "tatekae": mask_tatekae(d["tatekae"]),
     "cash": d.get("cash"),
     "guests": d.get("guests"),  # 国・人数・年代の集計のみ（名前・予約コードなし）
+    "heatmap": d.get("heatmap"),  # 明日から30日の検索順位と相場比（倍率）だけ
     "unconfirmed_total": sum(u["amount"] for u in d.get("unconfirmed", [])),
 }
 json.dump(out, open(dst, "w"), ensure_ascii=False, indent=1)

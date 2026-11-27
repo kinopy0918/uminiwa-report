@@ -84,6 +84,15 @@ td.grp{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;pa
 tr.sum td{font-weight:600;color:var(--ink)}
 th.sel,td.sel{background:var(--accent-soft)}
 .neg{color:var(--bad)!important} .pos{color:var(--good)!important}
+table.hm{border-collapse:separate;border-spacing:2px;width:auto;min-width:0;font-size:12px}
+table.hm th,table.hm td{width:34px;min-width:34px;height:28px;padding:0;border:0;border-radius:3px;text-align:center;font-variant-numeric:tabular-nums}
+table.hm th{font-size:11px;font-weight:500;color:var(--muted);line-height:1.2}
+table.hm th.rl{width:auto;min-width:0;padding:0 8px 0 0;text-align:right;color:var(--ink);font-size:12.5px;position:sticky;left:0;background:var(--card);z-index:1}
+table.hm th.sat{color:#256abf;font-weight:700} table.hm th.sun{color:var(--bad)}
+table.hm td.bk{background:#d5d9df;color:var(--ink-2)} table.hm td.out{background:var(--track);color:var(--faint)} table.hm td.na{color:#c9ced6}
+.hm-t{font-size:13px;margin:14px 0 4px;color:var(--ink)}
+.hm-lg{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:12px;margin:0 0 6px}
+.hm-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
 .two>div{min-width:0}
 .chip{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--track);color:var(--muted);white-space:nowrap}
@@ -349,11 +358,11 @@ svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
         <p class="lead" id="bands-lead"></p>
         <div class="scroll"><table id="bands" style="min-width:0"></table></div>
       </div>
-      <div>
-        <h3 style="font-size:14px;margin:0 0 4px">何人で検索すると何位に出るか</h3>
-        <p class="lead" id="rank-lead"></p>
-        <div id="rank"></div>
-      </div>
+    </div>
+    <div style="margin-top:24px">
+      <h3 style="font-size:14px;margin:0 0 4px">検索順位と相場比（明日から30日）</h3>
+      <p class="lead" id="hm-lead"></p>
+      <div id="hm"></div>
     </div>
     <div class="row even" style="margin-top:20px">
       <div style="min-width:0"><h3>やったこと</h3><p class="lead" style="margin-bottom:6px">番号はグラフの縦線と同じ。結果は「ページを見た人の数」が変わったかで判定。</p><div class="exps" id="exps-done"></div></div>
@@ -652,14 +661,27 @@ function renderStatic(){
   const startDates=[...new Set(d.experiments.filter(e=>e.started).map(e=>e.started))].sort();
   window.EXP_DONE=d.experiments.filter(e=>e.started).map(e=>({...e,no:startDates.indexOf(e.started)+1})).sort((a,b)=>a.started.localeCompare(b.started));
   $("views").innerHTML=history(v.daily,EXP_DONE);
-  const rows=(d.rank.rows||[]).filter(r=>r.pos!=="booked");
-  $("rank-lead").textContent=`ログインしない状態で「別府市」を検索したときの順位（${d.rank.run}）。目標は6名以上で10位以内。`;
-  const dates=[...new Set(rows.map(r=>r.checkin))].sort(), gs=[...new Set(rows.map(r=>r.guests))].sort((a,b)=>a-b);
-  $("rank").innerHTML=rows.length?`<div class="scroll"><table style="min-width:0"><thead><tr><th>人数</th>${dates.map(c=>`<th>${c.slice(5).replace("-","/")}</th>`).join("")}</tr></thead><tbody>`+
-    gs.map(g=>`<tr><td>${g}名</td>`+dates.map(c=>{const r=rows.find(x=>x.guests===g&&x.checkin===c); if(!r) return `<td>—</td>`;
-      const out=r.pos.startsWith(">"), pos=out?null:parseInt(r.pos), cls=+g<6?"":(out||pos>10)?"neg":"pos";
-      return `<td><span class="${cls}">${out?"圏外":pos+"位"}</span></td>`}).join("")+`</tr>`).join("")+`</tbody></table></div>`
-    :`<p class="lead">先の土曜は予約で埋まっていて、計測できる日がありません。</p>`;
+  // 検索順位と相場比のヒートマップ（Discordの週次画像と同じ色分け・mini heatmap.py と同じ集計）
+  const HM=d.heatmap;
+  if(HM){
+    const BL=["#0d366b","#184f95","#256abf","#3987e5","#6da7ec","#9ec5f4","#cde2fb"], WD="日月火水木金土";
+    const md=s=>`${+s.slice(5,7)}/${+s.slice(8)}`;
+    const head=`<tr><th></th>`+HM.days.map(s=>{const w=new Date(s+"T00:00").getDay(); return `<th class="${w===6?"sat":w===0?"sun":""}">${md(s)}<br>${WD[w]}</th>`}).join("")+`</tr>`;
+    const bk=`<td class="bk" title="予約済み">済</td>`, na=`<td class="na">·</td>`;
+    const rankTd=c=>{ if(!c) return na; if(c.pos==="booked") return bk; if(!c.pos||c.pos.startsWith(">")) return `<td class="out" title="上位に出ない">外</td>`;
+      const n=+c.pos, i=n<=3?0:n<=6?1:n<=10?2:n<=15?3:n<=20?4:n<=30?5:6; return `<td style="background:${BL[i]};color:${i<=3?"#fff":"var(--ink)"}" title="${n}位">${n}</td>`};
+    const ratioTd=c=>{ if(c&&c.pos==="booked") return bk; if(!c||c.ratio==null) return na;
+      const t=Math.max(-1,Math.min(1,(c.ratio-1)/.3)), a=Math.abs(t); let bg="#e8e6e1";
+      if(a>=.1){const k=t<0?[37,106,191]:[208,59,59]; bg=`rgb(${k.map(v=>Math.round(232+(v-232)*a)).join(",")})`}
+      return `<td style="background:${bg};color:${a>.6?"#fff":"var(--ink)"}" title="相場の${c.ratio.toFixed(2)}倍">${c.ratio.toFixed(2)}</td>`};
+    const sw=(c,t)=>`<span><i style="background:${c}"></i>${t}</span>`;
+    const tbl=(title,lg,fn)=>`<h4 class="hm-t">${title}</h4><div class="hm-lg">${lg}</div><div class="scroll"><table class="hm">${head}`+
+      Object.keys(HM.grid).map(g=>`<tr><th class="rl">${g}名</th>`+HM.grid[g].map(fn).join("")+`</tr>`).join("")+`</table></div>`;
+    $("hm-lead").textContent=`ログインしない状態で「別府市」を6・8・10名で検索したときの順位と、海庭の料金が相場（検索1ページ目の中央値）の何倍か。各マスはその宿泊日の最新の計測（毎日10日分ずつ測り、3日で一巡・計測 ${md(HM.from)}〜${md(HM.to)}）。目標は6名以上で10位以内。`;
+    $("hm").innerHTML=
+      tbl("検索順位（濃いほど上位）",["1〜3位","4〜6","7〜10","11〜15","16〜20","21〜30","31〜"].map((t,i)=>sw(BL[i],t)).join("")+sw("#d5d9df","済＝予約済み")+sw("var(--track)","外＝上位に出ない"),rankTd)+
+      tbl("相場比（海庭の料金 ÷ 相場）",sw("rgb(37,106,191)","相場より安い")+sw("#e8e6e1","相場並み（±3%）")+sw("rgb(208,59,59)","相場より高い")+"<span>1.00＝相場と同じ</span>",ratioTd);
+  }
   // 施策：記号は出さず、始めた日ごとに番号（グラフの縦線と同じ）
   const splitT=t=>{t=String(t); if(t.startsWith("手動変更：")) return ["掲載ページを手で変更",t.slice(5)]; let i=-1,dep=0; for(let k=0;k<t.length;k++){const c=t[k]; if(c==="（"||c==="(")dep++; else if(c==="）"||c===")")dep--; else if(c==="："&&dep===0){i=k;break}} return i>0?[t.slice(0,i),t.slice(i+1)]:[t,""]};
   const verdict=e=>e.verdict==="伸びた"?["効いた","good"]:e.verdict==="落ちた"?["逆効果","bad"]:e.verdict==="差なし"?["変化なし",""]:["計測中","run"];
