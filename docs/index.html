@@ -568,19 +568,20 @@ function renderStatic(){
   // 現預金：口座の残高＋個人口座に届いたAirbnb入金（まだ移していない分）。立替の未精算はこれから払うお金
   const C=d.cash;
   if(C){
-    const own=C.bank+C.held, tkOpen=d.tatekae.people.reduce((a,p)=>a+Math.max(p.open,0),0), net=own-tkOpen;
+    const own=C.bank+C.held, tkOpen=d.tatekae.people.reduce((a,p)=>a+Math.max(p.open,0),0), net=own-tkOpen, U=d.unconfirmed_total||0, uIf=v=>U?`／用途確認中の ${yen(U)} が立替の精算なら ${yen(v)}`:"";
     $("cash-lead").textContent=`海庭の口座の残高は ${esc(C.bank_date)} の取引まで記帳した通帳の金額です。`;
     $("cash").innerHTML=[
       ["海庭の口座",yen(C.bank),`${esc(C.bank_date)} 時点`],
       ["預かり中",yen(C.held),"キノシタの口座に届いたAirbnb入金のうち、まだ海庭の口座に移していない額"],
       ["現預金の合計",yen(own),"上の2つの合計","key"],
       ["入金予定",yen(C.incoming),C.incoming_dates.length?`${C.incoming_dates.map(x=>esc(x.slice(5).replace("-","/"))).join("・")} にAirbnbから着金予定`:"なし"],
-      ["立替の未精算",yen(tkOpen),"これから払い戻す額（下の「未精算の合計」と同じ）"],
-      ["差し引き",yen(net),`現預金−未精算。届く予定の入金を足すと ${yen(net+C.incoming)}`],
+      ["立替の未精算",yen(tkOpen),`これから払い戻す額（下の「未精算の合計」と同じ）${uIf(tkOpen-U)}`],
+      ["差し引き",yen(net),`現預金−未精算。${C.incoming?`届く予定の入金を足すと ${yen(net+C.incoming)}`:""}${uIf(net+U)}`],
     ].map(fig).join("");
     $("cash-notes").innerHTML=[
       `Airbnbの売上はいったんキノシタの個人口座に入り、まとめて海庭の口座に移しています。そのため「預かり中」の額があります。`,
-      `「預かり中」＝Airbnbの送金のうち着金日を過ぎた合計から、海庭の口座に入ったAirbnbの売上を引いた額です。`,
+      `「預かり中」＝Airbnbの送金のうち着金日を過ぎた合計から、海庭の口座に入ったAirbnbの売上を引いた額です。着金予定日より早く届いて移し終えた分は「入金予定」から外します。`,
+      ...(d.unconfirmed_total?[`海庭の口座から出た ${yen(d.unconfirmed_total)} は用途を確認中です。口座の残高からは引かれていますが、経費にも立替の精算にも入れていません。`]:[]),
       `「差し引き」は今ある現預金と立替の未精算だけの比較です。これからの家賃・電気水道・ネット代などの支払いと、これからの売上は含みません。`,
     ].map(s=>`<li>${s}</li>`).join("");
   }
@@ -614,7 +615,7 @@ function renderStatic(){
     ["出資",yen(tk.equity),`${tk.equity_n}名 × ¥750,000`],
     ["立替の合計",yen(ppl.reduce((a,p)=>a+p.paid-p.equity_in_kind,0)),"出資とは別に立て替えた額"],
     ["精算済み",yen(ppl.reduce((a,p)=>a+p.settled,0)),"口座から払い戻した額"],
-    ["未精算の合計",yen(openAll),`${ppl.filter(p=>p.open>0).length}名に払い戻し待ち`,openAll>0?"key":""],
+    ["未精算の合計",yen(openAll),`${ppl.filter(p=>p.open>0).length}名に払い戻し待ち${d.unconfirmed_total?`／用途確認中の ${yen(d.unconfirmed_total)} が立替の精算なら ${yen(openAll-d.unconfirmed_total)}`:""}`,openAll>0?"key":""],
   ].map(fig).join("");
   $("tk-equity").innerHTML=`<thead><tr><th>出資者</th><th>出資額</th><th style="text-align:left">入金日</th><th style="text-align:left">出し方</th></tr></thead><tbody>`+
     (tk.equity_people||[]).map(e=>`<tr><td>${esc(e.name)}</td><td>${yen(e.amount)}</td><td style="text-align:left">${e.dates.length?e.dates.map(x=>esc(x.slice(2))).join("・"):"—"}</td><td style="text-align:left">${esc(e.how)}</td></tr>`).join("")+
@@ -643,7 +644,7 @@ function renderStatic(){
   $("tk-notes").innerHTML=[
     `海庭の口座が動き出したのは2026年1月30日（最初の出資の入金）です。それより前の改装・家具・家賃などはキノシタがいったん払い、口座ができてから精算しています。キノシタの出資75万円は、口座に入れずにこの支払いの一部として出しています。`,
     `インターネット代（月¥5,813）はキノシタが払っているため、2026年1月から終わった月まで毎月の立替に入れています（帳簿の行ではなく固定額）。`,
-    `キノシタへの精算は口座から運営会社への振替で行っており、振替ごとの内訳の書類はありません。全額を立替の精算として数えています。`,
+    `キノシタへの精算は口座から運営会社への振替で行っており、振替ごとの内訳の書類はありません。${d.unconfirmed_total?`用途確認中の ${yen(d.unconfirmed_total)} を除き、`:""}全額を立替の精算として数えています。`,
     `ほかの3名への精算は、口座からの振込と領収書の金額が一致したものを「精算済み」にしています。`,
     `「口座払い」は口座から引き落とされた支払いの明細で、立替ではありません。「未反映」は帳簿にまだ入っていない領収書です。`,
     `電気・水道は使った月の経費にしています（支払った月とは最大3か月ずれます）。`,
