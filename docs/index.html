@@ -116,6 +116,7 @@ dl.gloss dt{font-weight:600} dl.gloss dd{margin:0;color:var(--muted)}
 @media (max-width:1320px){#sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:620px){#sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #sum .fig{padding:10px 12px 6px}
+#sum .fig{grid-template-columns:minmax(0,1fr)} #sum .fig .k{position:relative} #sum .fig .delta{position:absolute;right:-4px;top:26px}
 #sum .fig .v{font-size:21px}
 #sum .fig svg.sp{height:26px;margin-top:4px}
 #s-sum .lead{margin-bottom:10px}
@@ -287,7 +288,7 @@ svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
   <div class="view" id="v-monthly">
   <section class="block" id="s-pl">
     <h2>月ごとの収支（明細）</h2>
-    <p class="lead">損益と運営の指標を月ごとに並べた明細。上で選んだ月の列に色がつきます。</p>
+    <p class="lead">損益と運営の指標を月ごとに並べた明細。上で選んだ月の列に色がつきます。<span id="pl-note"></span></p>
     <div class="scroll wide"><table id="pl"></table></div>
   </section>
   </div>
@@ -390,7 +391,7 @@ svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
       <dt>営業利益</dt><dd>手取りから家賃・インターネット・リネン・清掃・光熱・消耗品を引いた額。手元の現金とは一致しない</dd>
       <dt>稼働率</dt><dd>営業日のうち宿泊が入っていた日の割合（1棟貸しなので1泊＝1日）</dd>
       <dt>1日あたり売上</dt><dd>売上 ÷ 営業日数。空いている日も含めた稼ぐ力</dd>
-      <dt>1組あたり手取り</dt><dd>1回の清掃（1組の滞在）でいくら入ったか。チェックインした月で数える</dd>
+      <dt>1組あたり手取り</dt><dd>1回の清掃（1組の滞在）でいくら入ったか。チェックインした月で数え、泊まり終わった組だけの平均</dd>
       <dt>初期投資</dt><dd>開業日より前に使ったお金（改装・電気工事・家具・開業前の家賃など）</dd>
       <dt>回収率</dt><dd>開業からの営業利益の累計 ÷ 初期投資</dd>
       <dt>年換算利回り</dt><dd>売上と変動費（手数料・リネン・清掃・光熱消耗品）は営業日数を1年に引き延ばし、家賃・ネットは月額×12を引いた年間の営業利益を、初期投資で割ったもの。手数料15.5%・家賃月7万円の今の条件で計算</dd>
@@ -459,6 +460,10 @@ function decorate(){
 }
 
 let D, DONE, T;
+// 電気は9月分・水道は8月分まで届いている（届いたらここと下の注記を直す）
+const UTIL="電気は9月分・水道は8月分までしか届いていないため、9〜11月の利益は高めです。";
+// 月末にまだ滞在中の組（売上と泊数には泊まった夜の分だけ入り、組数の平均・人数別には入らない）
+const stayNote=ms=>{const n=ms.reduce((a,m)=>a+(m.bookings||0)-(m.stays||0),0); return n>0?`月末に滞在中の${n}組は、泊まった夜の分だけ売上と泊数に入り、1組の平均と人数別の表には入っていません。`:""};
 function total(ms){
   const s=k=>ms.reduce((a,m)=>a+(m[k]||0),0);
   const t={gross:s("gross"),fee:s("fee"),net:s("net"),rent:s("rent"),internet:s("internet"),linen:s("linen"),cleaning:s("cleaning"),other_cost:s("other_cost"),cost:s("cost"),profit:s("profit"),
@@ -486,7 +491,7 @@ function render(d){
 function renderPeriod(key){
   const all=key==="all", p=all?T:DONE.find(m=>m.month===key), label=all?`全期間（開業〜${mo(DONE[DONE.length-1].month)}末）`:ym(key);
   $("sum-title").textContent=`要点 ― ${label}`;
-  $("sum-lead").textContent=all?`開業から${T.days}日間の実績。小さなグラフは月ごとの推移です。`:`${ym(key)}の実績（${p.days}日間）。右上は前月比、グラフの点がこの月です。`;
+  $("sum-lead").textContent=all?`開業から${T.days}日間の実績。小さなグラフは月ごとの推移です。${UTIL}${stayNote(DONE)}`:`${ym(key)}の実績（${p.days}日間）。右上は前月比、グラフの点がこの月です。${key>="2026-09"?UTIL:""}${stayNote([p])}`;
   // 各数字に、月ごとの推移（小グラフ）と前月比を添える。選んだ月は点で示す
   const idx=all?-1:DONE.findIndex(m=>m.month===key), prev=idx>0?DONE[idx-1]:null;
   const per={gross:m=>m.gross,profit:m=>m.profit,occ:m=>m.occupancy,adr:m=>m.adr,day:m=>m.gross/m.days,npt:m=>m.net_per_turnover||0};
@@ -517,7 +522,7 @@ function renderPeriod(key){
   document.querySelectorAll("#pl [data-m]").forEach(td=>td.classList.toggle("sel",!all&&td.dataset.m===key));
 
   const bands=all?D.bands:(p.bands||[]);
-  $("bands-lead").textContent=all?"泊まり終わった予約を人数で分けたもの。":`${ym(key)}にチェックインした予約を人数で分けたもの。`;
+  $("bands-lead").textContent=all?"泊まり終わった予約を人数で分けたもの。":`${ym(key)}にチェックインし、泊まり終わった予約を人数で分けたもの。`;
   $("bands").innerHTML=bands.length?`<thead><tr><th>人数</th><th>予約</th><th>1泊の単価</th><th>1組の手取り</th></tr></thead><tbody>`+
     bands.map(b=>`<tr><td>${b.band}</td><td>${b.bookings}件</td><td>${yen(b.adr)}</td><td>${yen(b.net_per_stay)}</td></tr>`).join("")+`</tbody>`
     :`<tbody><tr><td>この期間に泊まり終わった予約はありません</td></tr></tbody>`;
@@ -531,7 +536,7 @@ function renderStatic(){
   const init=d.initial.total, payback=T.profit/init;
   const annualRaw=(T.net-variable)*365/T.days-(RENT_OLD+NET_FEE)*12;
   const annual=(T.gross*(1-FEE_NOW)-variable)*365/T.days-(RENT_NOW+NET_FEE)*12, yld=annual/init, remain=Math.max(init-T.profit,0)/annual;
-  $("inv-lead").textContent=`開業から${ym(last)}末までの累計（期間の選択に関係なく）。`;
+  $("inv-lead").textContent=`開業から${ym(last)}末までの累計（期間の選択に関係なく）。${UTIL}回収率・利回り・回収までの見込みも、その分よく見えています。`;
   $("invest").innerHTML=[
     ["初期投資",man(init),`開業前の家賃${man(d.initial.by_cat["地代家賃"]||0)}を含む`],
     ["営業利益の累計",man(T.profit),`${T.days}日間`,"key"],
@@ -541,7 +546,7 @@ function renderStatic(){
   ].map(fig).join("");
 
   // 月ごとの収支（グラフ＋表）
-  $("pl-lead").textContent=`${ms.length}か月で売上${man(T.gross)}、営業利益${man(T.profit)}（月平均${man(T.profit/ms.length)}）。`;
+  $("pl-lead").textContent=`${ms.length}か月で売上${man(T.gross)}、営業利益${man(T.profit)}（月平均${man(T.profit/ms.length)}）。${UTIL}`;
   const W=440,H=210,P={l:40,r:8,t:22,b:26}, n=ms.length, gw=(W-P.l-P.r)/n, bw=Math.min(gw*.28,42);
   const top=Math.ceil(Math.max(...ms.map(m=>Math.max(m.net,m.cost)))/100000)*100000||100000;
   const Y=v=>P.t+(1-v/top)*(H-P.t-P.b), base=Y(0);
@@ -559,6 +564,7 @@ function renderStatic(){
   const kpi=[["営業利益率",c=>c.gross?pct(c.profit/c.gross):"—"],["稼働率",c=>pct(c.occupancy)],["泊数",c=>`${c.nights}泊`],["1泊の平均単価",c=>c.nights?yen(c.gross/c.nights):"—"],
     ["1日あたり売上",c=>yen(c.gross/c.days)],["Airbnb手数料率",c=>c.gross?pct(c.fee/c.gross,1):"—"],["チェックインした組数",c=>`${c.bookings}組`],["1組あたり手取り",c=>c.net_per_turnover?yen(c.net_per_turnover):"—"]];
   const td=(c,html)=>`<td${c.month!=="合計"?` data-m="${c.month}"`:""}>${html}</td>`;
+  $("pl-note").textContent=UTIL+stayNote(ms);
   $("pl").innerHTML=`<thead><tr><th></th>${cols.map(c=>`<th${c.month!=="合計"?` data-m="${c.month}"`:""}>${c.month==="合計"?"合計":mo(c.month)}</th>`).join("")}</tr></thead><tbody>`+
     `<tr><td class="grp" colspan="${cols.length+1}">損益</td></tr>`+
     money.map(([k,key,f])=>`<tr${f==="p"?' class="sum"':""}><td>${f.includes("b")||f==="p"?`<b>${k}</b>`:k}</td>${cols.map(c=>td(c,cell(c[key]||0,f))).join("")}</tr>`).join("")+
@@ -711,8 +717,8 @@ function renderStatic(){
     `実績は開業日（${esc(d.opening)}）から${ym(last)}末まで。7月の売上は${ms[0].days}日分ですが、家賃とインターネットは7月も満額です。夏休み（7〜8月）を含むため、年換算の数字は冬の閑散期が入ると下がる見込みです。`,
     `年換算利回りと回収見込みは、Airbnb手数料を全予約15.5%、家賃を2027年1月からの月¥70,000に置き換えて計算した目安です。`,
     `一度きりの大きな支出を含む月があります：7月 トイレ修理 ¥51,920／8月 掃除機などの備品 ¥45,108／10月 使い捨て歯ブラシ2000セット ¥30,800（数年分を一括で計上）と玄関の電子錠 ¥11,386。`,
-    `電気・水道はLINEで届いた領収書の分だけ入っています（電気は9月分まで・水道は8月分まで）。10月以降の分が届くまで、その月の利益は高めに出ます。`,
-    `Airbnbの手数料は9/16以降の予約から3%→15.5%に上がりました。家賃（月¥65,000）とインターネット（月¥5,813）は日割りせず毎月満額、リネンは単価表からの計算、清掃は10月から1回¥2,500です。`,
+    `電気・水道はLINEで届いた領収書の分だけ入っています（電気は9月分まで・水道は8月分まで）。それより後の分が届くまで、9月以降の利益は高めに出ます。ガスは支払った月の経費です。`,
+    `Airbnbの手数料は9/16以降の予約から3%→15.5%に上がりました。家賃（月¥65,000）とインターネット（月¥5,813）は日割りせず毎月満額、リネンは単価表からの計算、清掃は10月から1回¥2,500です。リネン（全期間）と10月以降の清掃は、請求書や支払いとまだ突き合わせが済んでいません。`,
     `初期投資は台帳に記帳した額で、開業前（6月まで）の家賃とインターネット代（2026年1月〜6月）を含みます。7月分の家賃・ネットは満額で7月の運営費です。請求書・通帳と照合済みなのは電気工事（¥1,167,100）と家賃の一部だけで、改装工事・家具などの多くは原本の確認が済んでいません。`,
     `口座の記帳は${esc(d.ledger_until)}まで。`,
   ].map(s=>`<li>${s}</li>`).join("");

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30 16:21",
+ "generated": "2026-11-30 20:49",
  "opening": "2026-07-16",
  "ledger_until": "2026-11-30",
  "initial": {
@@ -289,7 +289,7 @@
   },
   {
    "month": "2026-11",
-   "status": "今月",
+   "status": "実績",
    "days": 30,
    "nights": 11,
    "bookings": 7,
@@ -2587,10 +2587,10 @@
   "people": [
    {
     "name": "キノシタ",
-    "paid": 2512325,
+    "paid": 2518138,
     "settled": 1687577,
     "equity_in_kind": 750000,
-    "open": 74748
+    "open": 80561
    },
    {
     "name": "ハセガワ",
@@ -2938,7 +2938,7 @@
      "settled": 7879
     },
     "キノシタ": {
-     "paid": 0,
+     "paid": 5813,
      "settled": 300000
     }
    }
