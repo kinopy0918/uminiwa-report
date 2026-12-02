@@ -15,35 +15,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Shippori+Mincho+B1:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
-/* AYUVAアプリ風：生成り地・深緑・シャンパンゴールド・明朝見出し。ダークモードにしない（白ベース固定は旧版と同じ方針） */
+/* AYUVAアプリ風：生成り地・深緑・シャンパンゴールド・明朝見出し。ダークモードにしない（白ベース固定は旧版と同じ方針）
+   中身は旧版（../index.html）と同じ data.json・同じ計算式。片方を直したらもう片方も直す */
 :root{
   --ground:#F4F1EA; --card:#FBFAF6; --ink:#14281F; --sub:#3F4A43; --muted:#5E655D; --line:#DDD7C9; --line2:#ECE7DC; --edge:#E6E1D5;
-  --green:#1C4433; --green-soft:#E3EBE2; --gold-ink:#5C4B22; --gold-soft:#F1E9D4; --gold:#D2C292; --track:#E6E0D2;
+  --green:#1C4433; --green-soft:#E3EBE2; --gold-ink:#5C4B22; --gold-soft:#F1E9D4; --gold:#D2C292; --track:#E6E0D2; --neg:#8A3B2E;
   --serif:"Shippori Mincho B1",serif; --num:"Newsreader",serif; --sans:"Noto Sans JP",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--green)}
-p,h1,h2{margin:0}
+p,h1,h2,h3,ul,dl,dd{margin:0}
 button{font:inherit;color:inherit}
-.app{max-width:480px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:22px}
+.app{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:22px}
 .view[hidden]{display:none}
-.view{display:flex;flex-direction:column;gap:22px}
+.view{display:flex;flex-direction:column;gap:26px}
+.sec{display:flex;flex-direction:column;gap:12px}
 .num{font-family:var(--num);font-weight:500;font-variant-numeric:lining-nums tabular-nums}
 .h1{font-family:var(--serif);font-weight:500;font-size:24px}
 .h2{font-family:var(--serif);font-weight:500;font-size:20px}
+.h3{font-size:14px;font-weight:700}
 .small{font-size:11px;color:var(--muted);line-height:1.7}
+.lead{font-size:12px;color:var(--muted);line-height:1.75}
 .lbl{font-size:12px;color:var(--muted)}
 .chip{align-self:flex-start;padding:4px 11px;border-radius:999px;background:#E9E5DA;font-size:11px;color:#4E554E;white-space:nowrap}
 .chip.g{background:var(--green-soft);color:var(--green);font-weight:700}
 .chip.y{background:var(--gold-soft);color:var(--gold-ink);font-weight:700}
 .chip.n{background:#ECEAE4;color:#4E554E;font-weight:700}
+.chip.r{background:#F3E3DE;color:var(--neg);font-weight:700}
 .panel{border-radius:18px;background:var(--card);border:1px solid var(--edge)}
 .tile{padding:14px 12px;border-radius:14px;background:var(--card);border:1px solid var(--edge);display:flex;flex-direction:column;gap:4px;min-width:0}
 .tile .num{font-size:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .wave{position:absolute;right:-22px;top:-6px;pointer-events:none}
+.row-between{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.more{font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:44px}
+.notes{padding-left:1.2em;display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--muted);line-height:1.75}
 
 /* ヘッダー */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -51,16 +60,20 @@ button{font:inherit;color:inherit}
 .brand b{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:.32em}
 .brand span{font-family:var(--num);font-size:15px;letter-spacing:.12em;color:var(--muted)}
 
-/* ゴールドのカード */
+/* ゴールドのカード・深緑のカード */
 .goldcard{position:relative;overflow:hidden;border-radius:22px;padding:22px 22px 20px;background:linear-gradient(135deg,#F1EADA 0%,#E2D5B4 55%,#D6C597 100%);border:1px solid #CDBB8C;box-shadow:0 18px 40px rgba(90,72,30,.18);display:flex;flex-direction:column;gap:6px}
-.goldcard>*:not(.wave){position:relative}
+.goldcard>*:not(.wave),.greencard>*:not(.wave){position:relative}
 .goldcard .mark{font-family:var(--serif);font-size:20px;letter-spacing:.3em}
 .goldcard .k{margin-top:10px;font-size:11px;letter-spacing:.14em;color:var(--gold-ink)}
 .goldcard .big{font-size:44px;line-height:1.1}
 .goldcard .s{font-size:12px;color:var(--gold-ink)}
 .meter{height:4px;border-radius:4px;background:rgba(20,40,31,.14);margin-top:12px}
 .meter i{display:block;height:4px;border-radius:4px;background:var(--green)}
-.row-between{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.greencard{position:relative;overflow:hidden;border-radius:22px;padding:22px;background:linear-gradient(150deg,#2E5A45 0%,#1C4433 55%,#15352A 100%);color:#F4F1EA;box-shadow:0 18px 40px rgba(20,53,42,.28);display:flex;flex-direction:column;gap:16px}
+.greencard .lbl{color:#CFDCCF;letter-spacing:.12em}
+.greencard .num{color:#FBFAF6}
+.greencard .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(244,241,234,.25);padding-top:14px}
+.greencard .two .num{line-height:1.2}
 
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 2px}
 .pair>div{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -68,7 +81,6 @@ button{font:inherit;color:inherit}
 .pair>div:last-child{padding-left:18px}
 .pair .num{font-size:26px}
 
-/* 写真カード */
 .photo{position:relative;margin:-8px -20px 0;height:230px;overflow:hidden}
 .photo img{width:100%;height:230px;object-fit:cover;display:block}
 .photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,rgba(244,241,234,0) 0%,rgba(244,241,234,.92) 70%,var(--ground) 100%)}
@@ -82,42 +94,64 @@ button{font:inherit;color:inherit}
 
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .quick a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px;border-radius:16px;background:var(--card);border:1px solid var(--edge);box-shadow:0 4px 14px rgba(20,40,31,.06);text-decoration:none;color:var(--ink);font-size:13px;min-height:44px}
-.bankbox{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:16px;background:#E8EEE7}
+.bankbox{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:16px;background:#E8EEE7;text-decoration:none;color:inherit}
 .bankbox .lbl,.bankbox .r{color:#3F5A4C}
 .bankbox .num{font-size:22px}
 .bankbox .r{font-size:11px;text-align:right;line-height:1.7}
+
+/* 要点のタイル（推移の小グラフ・前月比つき） */
+.kpi{padding:14px 12px 10px;border-radius:14px;background:var(--card);border:1px solid var(--edge);display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .hd{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.kpi .num{font-size:22px}
+.kpi .d{font-size:11px;font-weight:700;white-space:nowrap}
+.kpi .d.up{color:var(--green)} .kpi .d.dn{color:var(--neg)}
+.kpi svg{width:100%;height:30px;margin-top:4px}
+.kpi.key{background:#E8EEE7;border-color:#D3DED3}
 
 /* 収支 */
 .pills{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px;scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
 .pills button{flex:0 0 auto;min-width:56px;min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;cursor:pointer;background:var(--card);border:1px solid #E0DACC}
 .pills button[aria-pressed="true"]{background:var(--green);color:#FBFAF6;border-color:var(--green);font-weight:700}
-.bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding:10px 6px 0;border-bottom:1px solid var(--line)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
 .bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:140px;min-width:0}
 .bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:#D9CBA3;transition:background-color .2s}
 .bars i.plan{background:repeating-linear-gradient(135deg,#D9CBA3 0 4px,#EDE5D0 4px 8px)}
 .bars i.neg{background:#C9C3B6}
 .bars i.on{background:var(--green)}
 .bars p{font-family:var(--num);font-size:11px;color:var(--muted)}
-.barlbl{display:flex;gap:10px;padding:0 6px;margin-top:-12px}
+.barlbl{display:flex;gap:8px;padding:6px 4px 0}
 .barlbl p{flex:1;text-align:center;font-size:11px;color:var(--muted)}
 .pl{padding:6px 18px}
-.pl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.pl>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:11px 0;border-bottom:1px solid var(--line2)}
 .pl>div:last-child{border-bottom:none;padding:14px 0 12px}
 .pl p:first-child{font-size:13px;color:var(--sub)}
-.pl .num{font-size:18px;color:var(--muted)}
+.pl .num{font-size:18px;color:var(--muted);text-align:right}
+.pl .fl{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line2);position:relative}
+.pl .fl i{position:absolute;top:0;height:6px;border-radius:3px;background:#D9CBA3}
 .pl .key p:first-child{font-weight:700;color:var(--ink)}
 .pl .key .num{color:var(--ink);font-weight:600}
+.pl .key .fl i{background:var(--green)}
 .pl .total p:first-child{font-size:14px;font-weight:700;color:var(--ink)}
 .pl .total .num{font-size:22px;font-weight:600;color:var(--green)}
+.pl .total .fl i{background:var(--green)}
+
+/* 横にスクロールする表 */
+.tblwrap{overflow-x:auto;margin:0 -20px;padding:0 20px;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:separate;border-spacing:0;font-size:12.5px;white-space:nowrap;background:var(--card);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+table.t th,table.t td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line2)}
+table.t th{font-weight:500;color:var(--muted);font-size:11.5px;background:#F7F5EF}
+table.t th:first-child,table.t td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1;border-right:1px solid var(--line2)}
+table.t th:first-child{background:#F7F5EF}
+table.t td.num,table.t .n{font-family:var(--num);font-size:14px}
+table.t tr:last-child td{border-bottom:none}
+table.t .grp td{background:#F1EEE6;color:var(--muted);font-size:11px;font-weight:700;text-align:left}
+table.t .sum td{font-weight:700;background:#F3F0E8}
+table.t .sel{background:#E8EEE7!important}
+table.t td.wrap{white-space:normal;min-width:13em;text-align:left}
+table.t td.l{text-align:left}
 
 /* 集客 */
-.greencard{position:relative;overflow:hidden;border-radius:22px;padding:22px;background:linear-gradient(150deg,#2E5A45 0%,#1C4433 55%,#15352A 100%);color:#F4F1EA;box-shadow:0 18px 40px rgba(20,53,42,.28);display:flex;flex-direction:column;gap:16px}
-.greencard>*:not(.wave){position:relative}
-.greencard .two .num{line-height:1.2}
-.greencard .lbl{color:#CFDCCF;letter-spacing:.12em}
-.greencard .num{color:#FBFAF6}
-.greencard .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(244,241,234,.25);padding-top:14px}
 .hbar{display:grid;grid-template-columns:64px 1fr 48px;align-items:center;gap:10px}
 .hbar p:first-child{font-size:13px;color:var(--sub)}
 .hbar .t{height:12px;border-radius:6px;background:var(--track)}
@@ -127,12 +161,35 @@ button{font:inherit;color:inherit}
 .exp{padding:4px 16px}
 .exp>div{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line2)}
 .exp>div:last-child{border-bottom:none}
+.exp .no{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--green);color:#FBFAF6;font-family:var(--num);font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.exp .no.next{background:var(--gold-soft);color:var(--gold-ink)}
 .exp .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.exp .t p:first-child{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.exp .t p:first-child{font-size:14px;line-height:1.5}
+.chart{overflow-x:auto;margin:0 -20px;padding:0 20px}
+.chart svg text{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+details.fold{border-radius:14px;background:var(--card);border:1px solid var(--edge)}
+details.fold summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:14px}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"";width:8px;height:8px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+details.fold[open] summary::after{transform:rotate(225deg);margin-top:4px}
+details.fold>div{padding:0 0 12px}
+.hm{border-collapse:separate;border-spacing:2px;font-family:var(--num);font-size:11px}
+.hm th{font-family:var(--sans);font-weight:500;color:var(--muted);font-size:10px;line-height:1.25;padding:0 1px;text-align:center}
+.hm th.sat{color:#2E5A8A} .hm th.sun{color:var(--neg)}
+.hm th.rl{position:sticky;left:0;background:var(--ground);z-index:1;padding-right:4px;font-size:11px;white-space:nowrap}
+.hm td{width:30px;min-width:30px;height:28px;text-align:center;border-radius:5px;background:var(--line2)}
+.hm td.bk{background:#D5DAD3;color:var(--muted)} .hm td.out{background:var(--track);color:var(--muted)} .hm td.na{background:transparent;color:var(--muted)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:var(--muted)}
+.lg span{display:inline-flex;align-items:center;gap:4px}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+dl.gloss{display:flex;flex-direction:column}
+dl.gloss>div{padding:12px 0;border-bottom:1px solid var(--line2)}
+dl.gloss dt{font-size:13px;font-weight:700;margin-bottom:3px}
+dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
 
 /* 下メニュー */
-.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(452px,calc(100% - 28px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 6px;border-radius:26px;background:rgba(251,250,246,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--edge);box-shadow:0 10px 30px rgba(20,40,31,.12);z-index:5}
-.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;text-decoration:none;color:var(--muted);font-size:11px}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(492px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 4px;border-radius:26px;background:rgba(251,250,246,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--edge);box-shadow:0 10px 30px rgba(20,40,31,.12);z-index:5}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;text-decoration:none;color:var(--muted);font-size:10.5px;white-space:nowrap}
 .tabbar a[aria-current="page"]{color:var(--ink);font-weight:700}
 
 /* 起動画面（1回の起動で1度だけ） */
@@ -152,7 +209,7 @@ button{font:inherit;color:inherit}
 .splash .go span:first-child{font-family:var(--serif);font-size:30px;letter-spacing:.12em}
 .splash .go span:last-child{width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid #CFD8CF;box-shadow:0 6px 18px rgba(20,40,31,.12);display:flex;align-items:center;justify-content:center}
 
-@media (prefers-reduced-motion:reduce){.splash,.bars i{transition:none}}
+@media (prefers-reduced-motion:reduce){.splash,.bars i,details.fold summary::after{transition:none}}
 .err{padding:24px;border-radius:16px;background:var(--card);border:1px solid var(--edge);font-size:14px;line-height:1.8}
 </style>
 </head>
@@ -175,7 +232,7 @@ button{font:inherit;color:inherit}
     <p class="chip" id="stamp">読み込み中</p>
   </header>
 
-  <!-- ホーム -->
+  <!-- ホーム（旧版の「概要」） -->
   <section class="view" id="v-home" aria-label="ホーム">
     <div class="goldcard">
       <svg class="wave" width="230" height="150" viewBox="0 0 230 150" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" aria-hidden="true"><path d="M10 40c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 64c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 88c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 112c25-18 45-18 70 0s45 18 70 0 45-18 70 0"/></svg>
@@ -192,80 +249,127 @@ button{font:inherit;color:inherit}
       <div><p class="lbl" id="h-m2l"></p><p class="num" id="h-m2"></p><p class="small" id="h-m2s"></p></div>
     </div>
 
-    <div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <div class="tile"><p class="lbl">年換算利回り</p><p class="num" id="h-yld"></p><p class="small">今の条件で計算</p></div>
+    <div class="grid2">
+      <div class="tile"><p class="lbl">年換算利回り</p><p class="num" id="h-yld"></p><p class="small" id="h-yldraw"></p></div>
       <div class="tile"><p class="lbl">回収までの見込み</p><p class="num" id="h-remain"></p><p class="small">今の稼働が続いた場合</p></div>
     </div>
 
-    <div class="row-between" style="margin-top:6px"><h2 class="h2">この先の予約</h2><a href="#money" style="font-size:13px;text-decoration:none;display:flex;align-items:center;gap:4px;min-height:44px">月ごとに見る<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
-    <div class="photo">
-      <img src="living.jpg" alt="海の見える海庭のリビング">
-      <div class="cap"><p class="num" id="h-next"></p><p id="h-nexts"></p></div>
+    <div class="sec">
+      <div class="row-between"><h2 class="h2">この先の予約</h2><a href="#money" class="more">月ごとに見る<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+      <div class="photo">
+        <img src="living.jpg" alt="海の見える海庭のリビング">
+        <div class="cap"><p class="num" id="h-next"></p><p id="h-nexts"></p></div>
+      </div>
+      <div class="list" id="h-ahead"></div>
+      <p class="small" id="h-aheadnote"></p>
     </div>
-    <div class="list" id="h-ahead"></div>
 
     <div class="quick">
       <a href="#money"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9A7A35" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>月の収支</a>
       <a href="#cash"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9A7A35" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4M21 7H8M7 21l-4-4 4-4M3 17h13"/></svg>立替と精算</a>
-      <a href="#cash"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9A7A35" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg>初期費用</a>
+      <a href="#init"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9A7A35" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg>初期投資</a>
     </div>
 
-    <a class="bankbox" href="#cash" style="text-decoration:none;color:inherit">
+    <a class="bankbox" href="#cash">
       <div><p class="lbl" id="h-bankl">口座の残高</p><p class="num" id="h-bank"></p></div>
       <p class="r" id="h-bankr"></p>
     </a>
     <p class="small" id="h-note"></p>
   </section>
 
-  <!-- 月ごとの収支 -->
-  <section class="view" id="v-money" aria-label="月ごとの収支" hidden>
-    <h1 class="h1">月ごとの収支</h1>
-    <div class="pills" role="group" aria-label="月を選ぶ" id="m-pills"></div>
+  <!-- 収支（旧版の「要点」「お金の流れ」「月ごとの収支」） -->
+  <section class="view" id="v-money" aria-label="収支" hidden>
+    <h1 class="h1">収支</h1>
+    <div class="pills" role="group" aria-label="期間を選ぶ" id="m-pills"></div>
     <div style="display:flex;flex-direction:column;gap:4px">
-      <div style="display:flex;align-items:center;gap:10px"><p class="lbl" id="m-lbl"></p><p class="chip" id="m-chip"></p></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><p class="lbl" id="m-lbl"></p><p class="chip" id="m-chip"></p></div>
       <p class="num" style="font-size:48px;line-height:1.1" id="m-profit"></p>
       <p class="lbl" id="m-note"></p>
     </div>
     <div>
       <div class="bars" id="m-bars" aria-hidden="true"></div>
-      <div class="barlbl" id="m-barlbl" aria-hidden="true" style="margin-top:6px"></div>
+      <div class="barlbl" id="m-barlbl" aria-hidden="true"></div>
+      <p class="small" style="margin-top:6px">棒の上の数字＝その月の営業利益。斜線は予約済みの分だけの見込み。</p>
     </div>
-    <div class="grid3">
-      <div class="tile"><p class="lbl">稼働率</p><p class="num" id="m-occ"></p></div>
-      <div class="tile"><p class="lbl">泊数</p><p class="num" id="m-nights"></p></div>
-      <div class="tile"><p class="lbl">1泊の平均</p><p class="num" id="m-adr"></p></div>
+    <div class="sec">
+      <h2 class="h2">要点</h2>
+      <div class="grid2" id="m-kpi"></div>
+      <p class="small" id="m-kpinote"></p>
     </div>
-    <div class="panel pl" id="m-pl"></div>
-    <p class="small" id="m-foot"></p>
+    <div class="sec">
+      <h2 class="h2">お金の流れ</h2>
+      <p class="lead">売上から何を引いて、いくらが営業利益として残ったか。</p>
+      <div class="panel pl" id="m-pl"></div>
+      <p class="small" id="m-foot"></p>
+    </div>
+    <div class="sec">
+      <h2 class="h2">月ごとの明細</h2>
+      <p class="lead">損益と運営の指標を月ごとに並べた表。横にスクロールできます。上で選んだ月の列に色がつきます。</p>
+      <div class="tblwrap"><table class="t" id="m-table"></table></div>
+    </div>
   </section>
 
-  <!-- 集客 -->
+  <!-- 集客（旧版の「集客」「泊まった人」） -->
   <section class="view" id="v-reach" aria-label="集客" hidden>
-    <div class="row-between"><h1 class="h1">集客</h1><p class="chip">Airbnb ・ 直近30日</p></div>
+    <div class="row-between"><h1 class="h1">集客</h1><p class="chip">Airbnb</p></div>
     <div class="greencard">
       <svg class="wave" width="220" height="120" viewBox="0 0 220 120" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.2" aria-hidden="true"><path d="M0 30c25-18 45-18 70 0s45 18 70 0 45-18 70 0M0 54c25-18 45-18 70 0s45 18 70 0 45-18 70 0M0 78c25-18 45-18 70 0s45 18 70 0 45-18 70 0"/></svg>
-      <div><p class="lbl">ページを見た回数</p><p class="num" style="font-size:46px;line-height:1.1" id="r-views"></p></div>
+      <div><p class="lbl">ページを見た回数（直近30日）</p><p class="num" style="font-size:46px;line-height:1.1" id="r-views"></p></div>
       <div class="two">
         <div><p class="lbl">予約</p><p class="num" style="font-size:24px" id="r-book"></p></div>
         <div><p class="lbl">見た人のうち予約</p><p class="num" style="font-size:24px" id="r-cvr"></p></div>
       </div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px">
-      <h2 class="h2">1日あたりの閲覧</h2>
+    <div class="sec">
+      <h2 class="h2">日ごとの閲覧と施策</h2>
+      <p class="lead">Airbnbのページを見た人の数（日別）。番号つきの縦線は、下の「やったこと」を始めた日。横にスクロールできます。</p>
+      <div class="chart" id="r-chart"></div>
+    </div>
+    <div class="sec">
+      <h2 class="h2">1日あたりの閲覧（月ごと）</h2>
       <div style="display:flex;flex-direction:column;gap:10px" id="r-daily"></div>
       <p class="small" id="r-dailynote"></p>
     </div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <h2 class="h2">試したこと</h2>
-      <div class="panel exp" id="r-exp"></div>
-      <a href="../#marketing" class="small" style="color:var(--green)">すべての施策と順位は詳しい版で</a>
+    <div class="sec">
+      <h2 class="h2">検索順位と相場比</h2>
+      <p class="lead" id="r-hmlead"></p>
+      <h3 class="h3">検索順位（濃いほど上位）</h3>
+      <div class="lg" id="r-hmlg1"></div>
+      <div class="chart"><table class="hm" id="r-hm1"></table></div>
+      <h3 class="h3" style="margin-top:6px">相場比（海庭の料金 ÷ 相場）</h3>
+      <div class="lg" id="r-hmlg2"></div>
+      <div class="chart"><table class="hm" id="r-hm2"></table></div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:12px">
-      <h2 class="h2">泊まった人（予約の数）</h2>
-      <div style="display:flex;flex-direction:column;gap:10px" id="r-guests"></div>
+    <div class="sec">
+      <h2 class="h2">人数ごとの単価</h2>
+      <p class="lead">泊まり終わった予約を人数で分けたもの。</p>
+      <div class="tblwrap"><table class="t" id="r-bands"></table></div>
+    </div>
+    <div class="sec">
+      <h2 class="h2">やったこと</h2>
+      <p class="lead">番号はグラフの縦線と同じ。結果は「ページを見た人の数」が変わったかで判定。</p>
+      <div class="panel exp" id="r-done"></div>
+    </div>
+    <div class="sec">
+      <h2 class="h2">これからやること</h2>
+      <p class="lead">1回に1つずつ試して、効果を確かめます。</p>
+      <div class="panel exp" id="r-next"></div>
+    </div>
+    <div class="sec">
+      <h2 class="h2">泊まった人</h2>
+      <p class="lead" id="g-lead"></p>
+      <div class="grid2" id="g-figs"></div>
+      <h3 class="h3" style="margin-top:6px">どこから来たか（予約した人の居住地）</h3>
+      <div class="tblwrap"><table class="t" id="g-country"></table></div>
+      <h3 class="h3" style="margin-top:6px">何人で来たか</h3>
+      <div style="display:flex;flex-direction:column;gap:10px" id="g-sizes"></div>
+      <h3 class="h3" style="margin-top:6px">年代・男女</h3>
+      <p class="lead" id="g-age"></p>
+      <ul class="notes" id="g-notes"></ul>
     </div>
   </section>
-  <!-- お金 -->
+
+  <!-- お金（旧版の「現預金と立替」） -->
   <section class="view" id="v-cash" aria-label="お金" hidden>
     <div class="row-between"><h1 class="h1">お金</h1><p class="chip" id="c-date"></p></div>
     <div class="greencard">
@@ -277,9 +381,17 @@ button{font:inherit;color:inherit}
       </div>
     </div>
     <div class="panel pl" id="c-net"></div>
+    <ul class="notes" id="c-cashnotes"></ul>
 
-    <div style="display:flex;flex-direction:column;gap:12px" id="tatekae">
-      <h2 class="h2">立替と精算</h2>
+    <div class="sec">
+      <div class="row-between"><h2 class="h2">出資</h2><p class="num" style="font-size:20px" id="c-equity"></p></div>
+      <p class="lead">出資はキノシタ・ハセガワ・クワバラ・カナザワの4名がそれぞれ75万円。</p>
+      <div class="list" id="c-eqlist"></div>
+    </div>
+
+    <div class="sec">
+      <div class="row-between"><h2 class="h2">立替と精算</h2><a class="more" id="c-sheet" href="#" target="_blank" rel="noopener">経費シート</a></div>
+      <p class="lead">備品などの買い物はLINE「海庭｜領収書」に送った領収書から経費に計上し、立て替えた人に口座から精算しています。</p>
       <div class="grid3">
         <div class="tile"><p class="lbl">立て替えた額</p><p class="num" style="font-size:19px" id="c-paid"></p></div>
         <div class="tile"><p class="lbl">精算済み</p><p class="num" style="font-size:19px" id="c-settled"></p></div>
@@ -288,20 +400,61 @@ button{font:inherit;color:inherit}
       <div class="panel exp" id="c-people"></div>
     </div>
 
-    <div style="display:flex;flex-direction:column;gap:12px">
-      <div class="row-between"><h2 class="h2">出資</h2><p class="num" style="font-size:20px" id="c-equity"></p></div>
-      <div class="list" id="c-eqlist"></div>
+    <div class="sec">
+      <h2 class="h2">いつ・いくら立て替えたか</h2>
+      <p class="lead">立替＝その月に立て替えた額（キノシタの出資75万円は、口座ができる前の支払いに充てた分として古い月から「出資」と表示し、立替から除いています）。精算＝その月に口座から払い戻した額。未精算の残り＝その月末までの累計で、まだ払い戻していない額。</p>
+      <div class="tblwrap"><table class="t" id="c-month"></table></div>
     </div>
 
-    <div style="display:flex;flex-direction:column;gap:12px" id="initial">
-      <div class="row-between"><h2 class="h2">初期投資</h2><p class="num" style="font-size:20px" id="c-init"></p></div>
-      <div style="display:flex;flex-direction:column;gap:10px" id="c-cats"></div>
-      <p class="small" id="c-initnote"></p>
-    </div>
+    <details class="fold">
+      <summary><span id="c-listsum">経費台帳の立替の一覧</span></summary>
+      <div class="tblwrap" style="margin:0;padding:0 12px"><table class="t" id="c-list"></table></div>
+    </details>
 
-    <ul class="small" id="c-notes" style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px"></ul>
-    <a href="../#tatekae" class="small" style="color:var(--green)">月ごとの立替・領収書の明細は詳しい版で</a>
+    <div class="sec">
+      <h2 class="h2">見方と注意点</h2>
+      <ul class="notes" id="c-tknotes"></ul>
+    </div>
   </section>
+
+  <!-- 初期投資（旧版の「初期投資と注記」） -->
+  <section class="view" id="v-init" aria-label="初期投資" hidden>
+    <h1 class="h1">初期投資</h1>
+    <div class="goldcard">
+      <svg class="wave" width="230" height="150" viewBox="0 0 230 150" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" aria-hidden="true"><path d="M10 40c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 64c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 88c25-18 45-18 70 0s45 18 70 0 45-18 70 0"/></svg>
+      <p class="k" style="margin-top:0">開業前に使ったお金</p>
+      <p class="num big" id="i-total"></p>
+      <p class="s" id="i-span"></p>
+    </div>
+    <div class="sec">
+      <div class="row-between"><h2 class="h2">科目別</h2><a class="more" id="i-sheet" href="#" target="_blank" rel="noopener">初期費用の一覧</a></div>
+      <div style="display:flex;flex-direction:column;gap:10px" id="i-cats"></div>
+    </div>
+    <div class="sec">
+      <h2 class="h2">いつ・何に使ったか</h2>
+      <p class="lead" id="i-mlead"></p>
+      <div class="tblwrap"><table class="t" id="i-month"></table></div>
+    </div>
+    <div class="sec">
+      <h2 class="h2">数字の決め方</h2>
+      <dl class="gloss">
+        <div><dt>売上</dt><dd>Airbnbに設定した宿泊料の合計。泊まった日で月に割り振る</dd></div>
+        <div><dt>手取り</dt><dd>売上からAirbnbの手数料を引いた額</dd></div>
+        <div><dt>営業利益</dt><dd>手取りから家賃・インターネット・リネン・清掃・光熱・消耗品を引いた額。手元の現金とは一致しない</dd></div>
+        <div><dt>稼働率</dt><dd>営業日のうち宿泊が入っていた日の割合（1棟貸しなので1泊＝1日）</dd></div>
+        <div><dt>1日あたり売上</dt><dd>売上 ÷ 営業日数。空いている日も含めた稼ぐ力</dd></div>
+        <div><dt>1組あたり手取り</dt><dd>1回の清掃（1組の滞在）でいくら入ったか。チェックインした月で数え、泊まり終わった組だけの平均</dd></div>
+        <div><dt>初期投資</dt><dd>開業日より前に使ったお金（改装・電気工事・家具・開業前の家賃など）</dd></div>
+        <div><dt>回収率</dt><dd>開業からの営業利益の累計 ÷ 初期投資</dd></div>
+        <div><dt>年換算利回り</dt><dd>売上と変動費（手数料・リネン・清掃・光熱消耗品）は営業日数を1年に引き延ばし、家賃・ネットは月額×12を引いた年間の営業利益を、初期投資で割ったもの。手数料15.5%・家賃月7万円の今の条件で計算</dd></div>
+      </dl>
+    </div>
+    <div class="sec">
+      <h2 class="h2">注意点</h2>
+      <ul class="notes" id="i-notes"></ul>
+    </div>
+  </section>
+  <p class="small" id="foot" style="text-align:center"></p>
 </main>
 
 <nav class="tabbar" aria-label="メニュー">
@@ -309,6 +462,7 @@ button{font:inherit;color:inherit}
   <a href="#money" data-tab="money"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>収支</a>
   <a href="#reach" data-tab="reach"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>集客</a>
   <a href="#cash" data-tab="cash"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>お金</a>
+  <a href="#init" data-tab="init"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>初期投資</a>
 </nav>
 
 <script>
@@ -316,118 +470,284 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const yen=n=>(n<0?"−":"")+"¥"+Math.round(Math.abs(n)).toLocaleString("ja-JP");
 const pct=(x,d=0)=>(x*100).toFixed(d)+"%";
-const mo=k=>`${+k.slice(5)}月`, ymd=s=>{const [y,m,d]=s.split("-");return `${y}年${+m}月${+d}日`};
+const mo=k=>`${+k.slice(5)}月`, ym=k=>`${k.slice(0,4)}年${+k.slice(5)}月`, ymd=s=>{const [y,m,d]=s.split("-");return `${y}年${+m}月${+d}日`};
+const md=s=>`${+s.slice(5,7)}/${+s.slice(8,10)}`;
 // 旧版（../index.html）と同じ条件・同じ注記。届いたら両方を直す
-const FEE_NOW=0.155, RENT_NOW=70000, NET_FEE=5813;
+const FEE_NOW=0.155, RENT_NOW=70000, RENT_OLD=65000, NET_FEE=5813;
 const UTIL="電気は9月分・水道は8月分までしか届いていないため、9〜11月の利益は高めです。";
-const total=ms=>{const s=k=>ms.reduce((a,m)=>a+(m[k]||0),0);const t={};["gross","fee","net","linen","cleaning","other_cost","cost","profit","nights","days"].forEach(k=>t[k]=s(k));return t};
+const stayNote=ms=>{const n=ms.reduce((a,m)=>a+(m.bookings||0)-(m.stays||0),0); return n>0?`月末に滞在中の${n}組は、泊まった夜の分だけ売上と泊数に入り、1組の平均と人数別の表には入っていません。`:""};
+function total(ms){
+  const s=k=>ms.reduce((a,m)=>a+(m[k]||0),0);
+  const t={gross:s("gross"),fee:s("fee"),net:s("net"),rent:s("rent"),internet:s("internet"),linen:s("linen"),cleaning:s("cleaning"),other_cost:s("other_cost"),cost:s("cost"),profit:s("profit"),
+    nights:s("nights"),days:s("days"),bookings:s("bookings"),stays:s("stays")};
+  t.turnNet=ms.reduce((a,m)=>a+(m.net_per_turnover||0)*(m.stays||0),0);
+  t.occupancy=t.nights/t.days; t.adr=t.nights?t.gross/t.nights:0; t.net_per_turnover=t.stays?t.turnNet/t.stays:null;
+  return t;
+}
+const spark=(vals,sel)=>{const W=200,H=30,n=vals.length; if(n<2) return "";
+  const mx=Math.max(...vals),mn=Math.min(...vals,0),X=i=>3+i/(n-1)*(W-6),Y=v=>H-3-(v-mn)/((mx-mn)||1)*(H-8);
+  const pts=vals.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+  const dot=sel>=0?`<circle cx="${X(sel)}" cy="${Y(vals[sel])}" r="3.2" fill="#1C4433" stroke="#FBFAF6" stroke-width="1.5"/>`:"";
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polygon points="${X(0)},${H} ${pts} ${X(n-1)},${H}" fill="#1C4433" opacity=".08"/><polyline points="${pts}" fill="none" stroke="#1C4433" stroke-width="1.6" vector-effect="non-scaling-stroke"/>${dot}</svg>`};
 
-/* 起動画面：ホーム画面から開いたときなど、1回の起動で1度だけ */
+/* 起動画面：1回の起動で1度だけ */
 (()=>{let seen=false;try{seen=sessionStorage.getItem("umi-splash")==="1"}catch(e){}
   if(seen) return; const sp=$("splash"); sp.hidden=false;
   const close=()=>{sp.classList.add("out");try{sessionStorage.setItem("umi-splash","1")}catch(e){};setTimeout(()=>sp.hidden=true,450)};
   sp.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",close));
 })();
 
-/* 画面の切り替え（#home / #money / #reach） */
-const TABS=["home","money","reach","cash"];
-function route(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+/* 画面の切り替え。旧版の #overview などで来ても対応する画面を開く */
+let pillsToSel=()=>{};
+const TABS=["home","money","reach","cash","init"], OLD={overview:"home",monthly:"money",marketing:"reach",tatekae:"cash",initial:"init"};
+function route(){let t=location.hash.slice(1); t=OLD[t]||t; if(!TABS.includes(t)) t="home";
   TABS.forEach(k=>$("v-"+k).hidden=k!==t);
   document.querySelectorAll("[data-tab]").forEach(a=>a.dataset.tab===t?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  window.scrollTo(0,0)}
+  window.scrollTo(0,0);
+  if(t==="reach"){const c=$("r-chart"); c.scrollLeft=c.scrollWidth} // 新しい日が見える位置から
+  if(t==="money") pillsToSel(); // 選んでいる月のボタンが見える位置へ
+}
 addEventListener("hashchange",route); route();
 
 function render(d){
   const DONE=d.months.filter(m=>m.status==="実績"), T=total(DONE), last=DONE[DONE.length-1], init=d.initial.total;
+  const A=d.months.filter(m=>m.status!=="実績");
   $("stamp").textContent=`${mo(last.month)}末までの実績`;
+  $("foot").textContent=`更新 ${d.generated} ／ 開業 ${d.opening}`;
 
-  // ホーム：投資の回収（旧版と同じ式）
+  /* ---------- ホーム ---------- */
   const pay=T.profit/init, variable=T.linen+T.cleaning+T.other_cost;
+  const annualRaw=(T.net-variable)*365/T.days-(RENT_OLD+NET_FEE)*12;
   const annual=(T.gross*(1-FEE_NOW)-variable)*365/T.days-(RENT_NOW+NET_FEE)*12, remain=Math.max(init-T.profit,0)/annual;
   $("h-profit").textContent=yen(T.profit);
-  $("h-span").textContent=`${ymd(d.opening)} 開業 〜 ${mo(last.month)}末`;
+  $("h-span").textContent=`${ymd(d.opening)} 開業 〜 ${mo(last.month)}末（${T.days}日間）`;
   $("h-meter").style.width=Math.min(pay*100,100)+"%";
   $("h-init").textContent=`初期投資 ${yen(init)} のうち`;
   $("h-pay").textContent=`${pct(pay,1)} 回収`;
   $("h-yld").textContent=pct(annual/init);
+  $("h-yldraw").textContent=`今の条件で計算（実績のままなら${pct(annualRaw/init)}）`;
   $("h-remain").textContent=annual>0?`あと約${remain.toFixed(1)}年`:"—";
   $("h-m1l").textContent=`${mo(last.month)}の売上`; $("h-m1").textContent=yen(last.gross); $("h-m1s").textContent=`${last.nights}泊 ・ 稼働率 ${pct(last.occupancy,1)}`;
   $("h-m2l").textContent=`${mo(last.month)}の営業利益`; $("h-m2").textContent=yen(last.profit); $("h-m2s").textContent=`運営費 ${yen(last.cost)} を引いた後`;
-  const A=d.months.filter(m=>m.status!=="実績"), n0=A[0];
-  if(n0){ $("h-next").textContent=`${mo(n0.month)} ・ ${n0.bookings}件`;
+  const n0=A[0];
+  if(n0){ $("h-next").textContent=`${mo(n0.month)} ・ ${n0.bookings}組`;
     $("h-nexts").textContent=`${n0.nights}泊 ・ ${n0.status==="今月"?"今月の売上（途中）":"予約済みの売上"} ${yen(n0.gross)}`; }
-  $("h-ahead").innerHTML=A.slice(1,4).map(m=>`<div><div><p style="font-size:14px">${mo(m.month)}</p><p class="small">${m.bookings}件 ・ ${m.nights}泊</p></div><p class="num">${yen(m.gross)}</p></div>`).join("");
-  const C=d.cash, tkOpen=d.tatekae.people.reduce((a,p)=>a+Math.max(p.open,0),0);
+  $("h-ahead").innerHTML=A.slice(1,4).map(m=>`<div><div><p style="font-size:14px">${mo(m.month)}</p><p class="small">${m.bookings}組 ・ ${m.nights}泊 ・ 手取り ${yen(m.net)}</p></div><p class="num">${yen(m.gross)}</p></div>`).join("");
+  $("h-aheadnote").textContent=`${d.generated.slice(0,10)}時点で入っている予約だけの数字です。これから予約が増えます。`;
+  const C=d.cash, ppl=d.tatekae.people, tkOpen=ppl.reduce((a,p)=>a+Math.max(p.open,0),0);
   $("h-bankl").textContent=`口座の残高（${C.bank_date.slice(5)}）`; $("h-bank").textContent=yen(C.bank);
   $("h-bankr").innerHTML=`預かり中 ${yen(C.held)}<br>立替の未精算 ${yen(tkOpen)}`;
-  $("h-note").textContent=`${UTIL} 年換算利回りと回収見込みは、Airbnb手数料15.5%・家賃月7万円で計算した目安です。`;
+  $("h-note").textContent=`${UTIL}回収率・利回り・回収までの見込みも、その分よく見えています。年換算利回りと回収見込みは、Airbnb手数料15.5%・家賃月7万円で計算した目安です。`;
 
-  // 収支：実績の月＋次の1か月
-  const MS=DONE.concat(A.slice(0,1)); let cur=last.month;
-  const max=Math.max(...MS.map(m=>Math.abs(m.profit)),1);
-  $("m-pills").innerHTML=MS.map(m=>`<button type="button" data-m="${m.month}">${mo(m.month)}</button>`).join("");
+  /* ---------- 収支 ---------- */
+  const MS=DONE.concat(A.slice(0,1)), max=Math.max(...MS.map(m=>Math.abs(m.profit)),1);
+  $("m-pills").innerHTML=`<button type="button" data-m="all">全期間</button>`+MS.map(m=>`<button type="button" data-m="${m.month}">${mo(m.month)}</button>`).join("");
   $("m-bars").innerHTML=MS.map(m=>`<div><p>${Math.round(m.profit/1000)}千</p><i data-m="${m.month}" class="${m.status!=="実績"?"plan ":""}${m.profit<0?"neg":""}" style="height:${Math.max(6,Math.round(110*Math.abs(m.profit)/max))}px"></i></div>`).join("");
   $("m-barlbl").innerHTML=MS.map(m=>`<p>${mo(m.month)}</p>`).join("");
-  const showMonth=k=>{cur=k; const m=MS.find(x=>x.month===k), plan=m.status!=="実績";
+  // 月ごとの明細表（実績の月＋合計）
+  const cols=[...DONE,{...T,month:"合計"}];
+  const money=[["売上（宿泊料）","gross",""],["Airbnb手数料","fee","−"],["手取り","net","b"],["家賃","rent","−"],["インターネット","internet","−"],["リネン","linen","−"],["清掃","cleaning","−"],["光熱・消耗品ほか","other_cost","−"],["運営費 計","cost","b−"],["営業利益","profit","p"]];
+  const cell=(v,f)=>f==="p"?`<b style="color:${v<0?"var(--neg)":"var(--green)"}">${yen(v)}</b>`:f.includes("b")?`<b>${f.includes("−")&&v?"−":""}${yen(v)}</b>`:`${f==="−"&&v?"−":""}${yen(v)}`;
+  const kpiRows=[["営業利益率",c=>c.gross?pct(c.profit/c.gross):"—"],["稼働率",c=>pct(c.occupancy)],["泊数",c=>`${c.nights}泊`],["1泊の平均単価",c=>c.nights?yen(c.gross/c.nights):"—"],
+    ["1日あたり売上",c=>yen(c.gross/c.days)],["Airbnb手数料率",c=>c.gross?pct(c.fee/c.gross,1):"—"],["チェックインした組数",c=>`${c.bookings}組`],["1組あたり手取り",c=>c.net_per_turnover?yen(c.net_per_turnover):"—"]];
+  const td=(c,h)=>`<td class="n"${c.month!=="合計"?` data-m="${c.month}"`:""}>${h}</td>`;
+  $("m-table").innerHTML=`<thead><tr><th></th>${cols.map(c=>`<th${c.month!=="合計"?` data-m="${c.month}"`:""}>${c.month==="合計"?"合計":mo(c.month)}</th>`).join("")}</tr></thead><tbody>`+
+    `<tr class="grp"><td colspan="${cols.length+1}">損益</td></tr>`+
+    money.map(([k,key,f])=>`<tr${f==="p"?' class="sum"':""}><td>${f.includes("b")||f==="p"?`<b>${k}</b>`:k}</td>${cols.map(c=>td(c,cell(c[key]||0,f))).join("")}</tr>`).join("")+
+    `<tr class="grp"><td colspan="${cols.length+1}">運営の指標</td></tr>`+
+    kpiRows.map(([k,fn])=>`<tr><td>${k}</td>${cols.map(c=>td(c,fn(c))).join("")}</tr>`).join("")+`</tbody>`;
+
+  const per={gross:m=>m.gross,profit:m=>m.profit,occ:m=>m.occupancy,adr:m=>m.adr,day:m=>m.gross/m.days,npt:m=>m.net_per_turnover||0};
+  const showMonth=k=>{
+    const all=k==="all", m=all?T:MS.find(x=>x.month===k), plan=!all&&m.status!=="実績";
     document.querySelectorAll("#m-pills button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===k));
-    document.querySelectorAll("#m-bars i").forEach(i=>i.classList.toggle("on",i.dataset.m===k));
-    $("m-lbl").textContent=`${mo(k)}の営業利益`;
-    $("m-chip").textContent=plan?(m.status==="今月"?"今月・途中":"予約済み"):"実績"; $("m-chip").className="chip "+(plan?"y":"g");
+    document.querySelectorAll("#m-bars i").forEach(i=>i.classList.toggle("on",all?false:i.dataset.m===k));
+    document.querySelectorAll("#m-table [data-m]").forEach(c=>c.classList.toggle("sel",!all&&c.dataset.m===k));
+    $("m-lbl").textContent=all?"開業からの営業利益":`${mo(k)}の営業利益`;
+    $("m-chip").textContent=all?`開業〜${mo(last.month)}末`:plan?(m.status==="今月"?"今月・途中":"予約済み"):"実績"; $("m-chip").className="chip "+(plan?"y":"g");
     $("m-profit").textContent=yen(m.profit);
-    $("m-note").textContent=plan?"予約済みの分だけで計算した見込み":(m.month===d.opening.slice(0,7)?`${+d.opening.slice(8)}日 開業 ・ ${m.days}日間`:`${m.days}日間`);
-    $("m-occ").textContent=pct(m.occupancy,1); $("m-nights").textContent=m.nights+"泊"; $("m-adr").textContent=m.nights?yen(m.adr):"—";
-    const r=(l,v,c="")=>`<div class="${c}"><p>${l}</p><p class="num">${v}</p></div>`, minus=v=>v?"−"+yen(v):yen(0);
-    $("m-pl").innerHTML=r("売上",yen(m.gross),"key")+r("Airbnb 手数料",minus(m.fee))+r("手取り",yen(m.net),"key")+r("家賃",minus(m.rent))+r("インターネット",minus(m.internet))+r("リネン",minus(m.linen))
-      +r("清掃",m.cleaning?minus(m.cleaning):(k<"2026-10"?"¥0（9月まで無償）":"¥0"))+r("光熱・消耗品・修繕",minus(m.other_cost))+r("営業利益",yen(m.profit),"total");
-    $("m-foot").textContent=`売上は泊まった日で月に振り分け。家賃とネットは満額、リネンは単価表から計算。${k>="2026-09"&&!plan?UTIL:""}`;
+    $("m-note").textContent=all?`${T.days}日間 ・ 営業利益率 ${pct(T.profit/T.gross)}`:plan?"予約済みの分だけで計算した見込み":(k===d.opening.slice(0,7)?`${+d.opening.slice(8)}日 開業 ・ ${m.days}日間`:`${m.days}日間`);
+    // 要点：推移の小グラフ（実績の月）と前月比
+    const idx=all||plan?-1:DONE.findIndex(x=>x.month===k), prev=idx>0?DONE[idx-1]:null;
+    const delta=(f,isPt)=>{if(!prev) return ""; const a=f(m),b=f(prev); if(!b) return "";
+      const v=isPt?(a-b)*100:(a/b-1)*100; return `<span class="d ${v>=0?"up":"dn"}" title="前月比">${v>=0?"+":"−"}${Math.abs(v).toFixed(0)}${isPt?"pt":"%"}</span>`};
+    const tile=(l,v,s,f,c="",isPt=false)=>`<div class="kpi ${c}"><div class="hd"><p class="lbl">${l}</p>${delta(f,isPt)}</div><p class="num">${v}</p><p class="small">${s}</p>${spark(DONE.map(f),idx)}</div>`;
+    $("m-kpi").innerHTML=[
+      tile("売上",yen(m.gross),`${m.nights}泊`,per.gross),
+      tile("営業利益",yen(m.profit),`利益率 ${m.gross?pct(m.profit/m.gross):"—"}`,per.profit,"key"),
+      tile("稼働率",pct(m.occupancy,1),`${m.days}日のうち${m.nights}泊`,per.occ,"",true),
+      tile("1泊の平均単価",m.nights?yen(m.gross/m.nights):"—","売上 ÷ 泊数",per.adr),
+      tile("1日あたり売上",yen(m.gross/m.days),"空いている日も含む",per.day),
+      tile("1組あたり手取り",m.net_per_turnover?yen(m.net_per_turnover):"—",plan?"泊まり終わってから":`${m.stays||0}組の平均`,per.npt),
+    ].join("");
+    $("m-kpinote").textContent=all?"小さなグラフは月ごとの推移。":plan?"予約済みの月は推移のグラフに入れていません。":"右上は前月比、グラフの点がこの月。";
+    // お金の流れ（売上を100%とした帯）
+    const G=Math.max(m.gross,1);
+    const steps=[["売上（宿泊料）",m.gross,"key"],["Airbnb手数料",-m.fee],["家賃",-m.rent],["インターネット",-(m.internet||0)],["リネン",-m.linen],["清掃",-m.cleaning],["光熱・消耗品ほか",-m.other_cost],["営業利益",m.profit,"total"]];
+    let run=0;
+    $("m-pl").innerHTML=steps.map(([l,v,c=""],i)=>{const lastRow=i===steps.length-1; let left,w;
+      if(i===0){left=0;w=v;run=v} else if(lastRow){left=0;w=Math.max(v,0)} else {run+=v;left=Math.max(run,0);w=-v}
+      const val=lastRow?yen(v):i?(v?"−"+yen(-v):(l==="清掃"&&k<"2026-10"&&k!=="all"?"¥0（9月まで無償）":"¥0")):yen(v);
+      return `<div class="${c}"><p>${l}</p><p class="num">${val}</p><div class="fl" aria-hidden="true"><i style="left:${left/G*100}%;width:${Math.min(Math.max(w/G*100,.4),100)}%"></i></div></div>`}).join("");
+    $("m-foot").textContent=`売上は泊まった日で月に振り分け。家賃とネットは満額、リネンは単価表から計算。${(all||(k>="2026-09"&&!plan))?UTIL:""}${all?stayNote(DONE):plan?"":stayNote([m])}`;
   };
   document.querySelectorAll("#m-pills button").forEach(b=>b.addEventListener("click",()=>showMonth(b.dataset.m)));
-  showMonth(cur);
+  showMonth(last.month);
+  pillsToSel=()=>{const w=$("m-pills"), b=w.querySelector('[aria-pressed="true"]'); if(b) w.scrollLeft=b.offsetLeft-w.clientWidth/2+b.offsetWidth/2};
 
-  // 集客
+  /* ---------- 集客 ---------- */
   const V=d.views;
   $("r-views").textContent=V.last30.toLocaleString("ja-JP"); $("r-book").textContent=V.bookings30+"件"; $("r-cvr").textContent=pct(V.cvr30,1);
-  const per=d.months.filter(m=>m.view_days>0).map(m=>({m:m.month,v:m.views/m.view_days,part:m.view_days<m.days,vd:m.view_days})), pmax=Math.max(...per.map(p=>p.v),1);
-  $("r-daily").innerHTML=per.map((p,i)=>`<div class="hbar"><p>${mo(p.m)}</p><div class="t"><i class="${i===0?"lite":""}" style="width:${Math.round(100*p.v/pmax)}%"></i></div><p class="num">${Math.round(p.v)}</p></div>`).join("");
-  const part=per.filter(p=>p.part); $("r-dailynote").textContent=part.length?`${part.map(p=>`${mo(p.m)}は${p.vd}日分`).join("・")}の平均。`:"";
-  const vchip=v=>v==="伸びた"?"g":v==="落ちた"?"y":"n";
-  const title=t=>{t=String(t); if(t.startsWith("手動変更：")) return "掲載ページを手で変更："+t.slice(5); return t.replace(/^\d+\/\d+\s*/,"").split("：")[0].replace(/（.*$/,"")};
-  // 「伸びた」「落ちた」を全部、残りは新しい順で、合わせて5件まで
-  const hit=e=>e.verdict==="伸びた"||e.verdict==="落ちた", withV=d.experiments.filter(e=>e.started&&e.verdict).sort((a,b)=>b.started.localeCompare(a.started));
-  const ex=withV.filter(hit).concat(withV.filter(e=>!hit(e))).slice(0,Math.max(5,withV.filter(hit).length)).sort((a,b)=>b.started.localeCompare(a.started));
-  $("r-exp").innerHTML=ex.map(e=>{const v=(e.detail||"").match(/閲覧[^（]*（([+\-−]?\d+%)/), md=e.started.slice(5).replace("-","/").replace(/^0/,"").replace("/0","/");
-    return `<div><div class="t"><p>${esc(title(e.title))}</p><p class="small">${md}〜${v?" ・ 閲覧 "+esc(v[1]):""}</p></div><p class="chip ${vchip(e.verdict)}">${esc(e.verdict)}</p></div>`}).join("");
-  const G=d.guests.by_country, known=G.filter(g=>g.country!=="不明"), top=known.slice(0,4), rest=known.slice(4).reduce((a,g)=>a+g.bookings,0), unk=G.find(g=>g.country==="不明");
-  const rows=top.map(g=>[g.country,g.bookings]).concat(rest?[["ほか",rest]]:[]).concat(unk?[["不明",unk.bookings]]:[]), gmax=Math.max(...rows.map(r=>r[1]),1);
-  $("r-guests").innerHTML=rows.map(([c,n])=>`<div class="hbar"><p>${esc(c)}</p><div class="t"><i class="${c==="不明"?"lite":""}" style="width:${Math.round(100*n/gmax)}%"></i></div><p class="num">${n}</p></div>`).join("");
-}
+  const startDates=[...new Set(d.experiments.filter(e=>e.started).map(e=>e.started))].sort();
+  const EXP=d.experiments.filter(e=>e.started).map(e=>({...e,no:startDates.indexOf(e.started)+1})).sort((a,b)=>a.started.localeCompare(b.started));
+  $("r-chart").innerHTML=history(V.daily,EXP);
+  const perV=d.months.filter(m=>m.view_days>0).map(m=>({m:m.month,v:m.views/m.view_days,part:m.view_days<m.days,vd:m.view_days})), pmax=Math.max(...perV.map(p=>p.v),1);
+  $("r-daily").innerHTML=perV.map(p=>`<div class="hbar"><p>${mo(p.m)}</p><div class="t"><i class="${p.part?"lite":""}" style="width:${Math.round(100*p.v/pmax)}%"></i></div><p class="num">${Math.round(p.v)}</p></div>`).join("");
+  const part=perV.filter(p=>p.part); $("r-dailynote").textContent=part.length?`${part.map(p=>`${mo(p.m)}は${p.vd}日分`).join("・")}の平均（薄い色）。`:"";
+  // 検索順位と相場比（旧版・mini heatmap.py と同じ区切り。色だけ海庭の配色）
+  const HM=d.heatmap;
+  if(HM){
+    const BL=["#0F3326","#1C4433","#2F6650","#4F8A70","#7FAE97","#B3D0C0","#DDE9E1"], WD="日月火水木金土";
+    const head=`<tr><th class="rl"></th>`+HM.days.map(s=>{const w=new Date(s+"T00:00").getDay(); return `<th class="${w===6?"sat":w===0?"sun":""}">${md(s)}<br>${WD[w]}</th>`}).join("")+`</tr>`;
+    const bk=`<td class="bk" title="予約済み">済</td>`, na=`<td class="na">·</td>`;
+    const rankTd=c=>{ if(!c) return na; if(c.pos==="booked") return bk; if(!c.pos||c.pos.startsWith(">")) return `<td class="out" title="上位に出ない">外</td>`;
+      const n=+c.pos, i=n<=3?0:n<=6?1:n<=10?2:n<=15?3:n<=20?4:n<=30?5:6; return `<td style="background:${BL[i]};color:${i<=3?"#fff":"var(--ink)"}" title="${n}位">${n}</td>`};
+    const ratioTd=c=>{ if(c&&c.pos==="booked") return bk; if(!c||c.ratio==null) return na;
+      const t=Math.max(-1,Math.min(1,(c.ratio-1)/.3)), a=Math.abs(t); let bg="#ECE7DC";
+      if(a>=.1){const k=t<0?[28,68,51]:[160,98,32]; bg=`rgb(${k.map(v=>Math.round(236+(v-236)*a)).join(",")})`}
+      return `<td style="background:${bg};color:${a>.6?"#fff":"var(--ink)"}" title="相場の${c.ratio.toFixed(2)}倍">${c.ratio.toFixed(2)}</td>`};
+    const rows=fn=>head+Object.keys(HM.grid).map(g=>`<tr><th class="rl">${g}名</th>`+HM.grid[g].map(fn).join("")+`</tr>`).join("");
+    const sw=(c,t)=>`<span><i style="background:${c}"></i>${t}</span>`;
+    $("r-hmlead").textContent=`ログインしない状態で「別府市」を6・8・10名で検索したときの順位と、海庭の料金が相場（検索1ページ目の中央値）の何倍か。明日から30日、各マスはその宿泊日の最新の計測（計測 ${md(HM.from)}〜${md(HM.to)}）。目標は6名以上で10位以内。横にスクロールできます。`;
+    $("r-hmlg1").innerHTML=["1〜3位","4〜6","7〜10","11〜15","16〜20","21〜30","31〜"].map((t,i)=>sw(BL[i],t)).join("")+sw("#D5DAD3","済＝予約済み")+sw("var(--track)","外＝上位に出ない");
+    $("r-hm1").innerHTML=rows(rankTd);
+    $("r-hmlg2").innerHTML=sw("rgb(28,68,51)","相場より安い")+sw("#ECE7DC","相場並み（±3%）")+sw("rgb(160,98,32)","相場より高い")+"<span>1.00＝相場と同じ</span>";
+    $("r-hm2").innerHTML=rows(ratioTd);
+  }
+  $("r-bands").innerHTML=d.bands.length?`<thead><tr><th>人数</th><th>予約</th><th>1泊の単価</th><th>1組の手取り</th></tr></thead><tbody>`+
+    d.bands.map(b=>`<tr><td>${b.band}</td><td class="n">${b.bookings}件</td><td class="n">${yen(b.adr)}</td><td class="n">${yen(b.net_per_stay)}</td></tr>`).join("")+`</tbody>`:`<tbody><tr><td>泊まり終わった予約はまだありません</td></tr></tbody>`;
+  const splitT=t=>{t=String(t); if(t.startsWith("手動変更：")) return ["掲載ページを手で変更",t.slice(5)]; let i=-1,dep=0; for(let k=0;k<t.length;k++){const c=t[k]; if(c==="（"||c==="(")dep++; else if(c==="）"||c===")")dep--; else if(c==="："&&dep===0){i=k;break}} return i>0?[t.slice(0,i),t.slice(i+1)]:[t,""]};
+  const verdict=e=>e.verdict==="伸びた"?["効いた","g"]:e.verdict==="落ちた"?["逆効果","r"]:e.verdict==="差なし"?["変化なし","n"]:["計測中","y"];
+  const viewsChg=e=>{const m=String(e.detail||"").match(/閲覧 前\d+日(\d+)\/日→後\d+日(\d+)\/日（([+\-−]?\d+%)/); return m?`見た人 1日${m[1]}→${m[2]}人（${m[3]}）`:""};
+  $("r-done").innerHTML=EXP.slice().reverse().map(e=>{const [h,t]=splitT(e.title),[vt,vc]=verdict(e),v=viewsChg(e),ov=String(e.detail||"").includes("同じ時期に別の変更");
+    return `<div><span class="no">${e.no}</span><div class="t"><p>${esc(h)}</p>${t?`<p class="small" style="color:var(--sub)">${esc(t)}</p>`:""}<p class="small">${md(e.started)}〜${v?" ・ "+esc(v):""}${ov?" ・ 同じ時期に他の変更あり":""}</p></div><p class="chip ${vc}">${vt}</p></div>`}).join("");
+  $("r-next").innerHTML=d.experiments.filter(e=>e.status==="queued").sort((a,b)=>(a.planned||"").localeCompare(b.planned||"")).map(e=>{const [h,t]=splitT(e.title);
+    return `<div><span class="no next" aria-hidden="true">・</span><div class="t"><p>${esc(h)}</p>${t?`<p class="small" style="color:var(--sub)">${esc(t)}</p>`:""}<p class="small">${e.planned?md(e.planned)+"〜 予定":"予定"}</p></div></div>`}).join("");
+  // 泊まった人
+  const Gs=d.guests;
+  if(Gs){
+    const c=Gs.composition;
+    $("g-lead").textContent=`泊まり終わった${c.bookings}組・${c.people}人（${ym(DONE[0].month)}〜）。`;
+    const f=(l,v,s)=>`<div class="tile"><p class="lbl">${l}</p><p class="num">${v}</p><p class="small">${s}</p></div>`;
+    $("g-figs").innerHTML=f("泊まった人数",`${c.people}人`,`${c.bookings}組・1組平均${(c.people/c.bookings).toFixed(1)}人`)+
+      f("家族連れ",pct(c.family/c.bookings),`子ども・乳幼児がいた組 ${c.family}/${c.bookings}`)+
+      f("海外から",pct(Gs.by_country.filter(x=>x.country!=="日本"&&x.country!=="不明").reduce((a,x)=>a+x.bookings,0)/c.bookings),"居住地が日本以外の組")+
+      f("大人・子ども・乳幼児",`${c.adult}・${c.child}・${c.infant}`,"人");
+    $("g-country").innerHTML=`<thead><tr><th>国・地域</th><th>組</th><th>人数</th><th>根拠</th></tr></thead><tbody>`+
+      Gs.by_country.map(x=>`<tr><td>${esc(x.country)}</td><td class="n">${x.bookings}</td><td class="n">${x.people}人</td><td class="l" style="font-size:11px;color:var(--muted)">${x.src.map(s=>s==="プロフィール"?"本人の登録":s==="定期報告"?"民泊の報告":"—").join("・")}</td></tr>`).join("")+`</tbody>`;
+    const order=["1〜4名","5〜6名","7〜8名","9名以上"], maxS=Math.max(...order.map(k=>Gs.sizes[k]||0),1);
+    $("g-sizes").innerHTML=order.map(k=>`<div class="hbar"><p>${k}</p><div class="t"><i style="width:${(Gs.sizes[k]||0)/maxS*100}%"></i></div><p class="num">${Gs.sizes[k]||0}組</p></div>`).join("");
+    $("g-age").innerHTML=`年代：予約した本人がプロフィールに登録していた${Gs.decade_n}人だけ分かります（${Object.entries(Gs.decades).map(([k,v])=>`${esc(k)} ${v}人`).join("・")}）。<br>男女：Airbnbはホストに性別を見せないため分かりません。`;
+    $("g-notes").innerHTML=[
+      `国・地域は、予約した人がAirbnbのプロフィールに登録した居住地です（${esc(Gs.profiles_at)}時点）。登録がない人は民泊の定期報告で届け出た国、それもない人は「不明」にしています。同じグループの他の人の国は分かりません。`,
+      `プロフィールの居住地は「住んでいる場所」なので、国籍とは違うことがあります（海外在住の日本人など）。`,
+    ].map(s=>`<li>${s}</li>`).join("");
+  }
 
-function renderCash(d){
-  const C=d.cash, tk=d.tatekae, ppl=tk.people, U=d.unconfirmed_total||0;
-  const own=C.bank+C.held, open=ppl.reduce((a,p)=>a+Math.max(p.open,0),0), net=own-open;
+  /* ---------- お金 ---------- */
+  const tk=d.tatekae, U=d.unconfirmed_total||0, own=C.bank+C.held, net=own-tkOpen;
   $("c-date").textContent=`口座は ${C.bank_date.slice(5)} まで記帳`;
   $("c-own").textContent=yen(own); $("c-bank").textContent=yen(C.bank); $("c-held").textContent=yen(C.held);
   const r=(l,v,c="")=>`<div class="${c}"><p>${l}</p><p class="num">${v}</p></div>`;
-  $("c-net").innerHTML=r("手元のお金",yen(own),"key")+r("立替の未精算（これから払い戻す）","−"+yen(open))+r("差し引き",yen(net),"total")+(C.incoming?r("このあと届くAirbnbの入金",yen(C.incoming)):"");
+  $("c-net").innerHTML=r("手元のお金",yen(own),"key")+r("立替の未精算（これから払い戻す）","−"+yen(tkOpen))+r("差し引き",yen(net),"total")
+    +(C.incoming?r(`このあと届くAirbnbの入金（${C.incoming_dates.map(md).join("・")}）`,yen(C.incoming)):"")
+    +(U?r("用途確認中（立替の精算なら差し引きが増える）",yen(U)):"");
+  $("c-cashnotes").innerHTML=[
+    `海庭の口座の残高は ${esc(C.bank_date)} の取引まで記帳した通帳の金額です。`,
+    `Airbnbの売上はいったんキノシタの個人口座に入り、まとめて海庭の口座に移しています。まだ移していない分が「預かり中」です。`,
+    `「預かり中」＝Airbnbの送金のうち着金日を過ぎた合計から、海庭の口座に入ったAirbnbの売上を引いた額です。着金予定日より早く届いて移し終えた分は「入金予定」から外します。`,
+    ...(U?[`海庭の口座から出た ${yen(U)} は用途を確認中です。口座の残高からは引かれていますが、経費にも立替の精算にも入れていません。`]:[]),
+    `「差し引き」は今ある現預金と立替の未精算だけの比較です。これからの家賃・電気水道・ネット代などの支払いと、これからの売上は含みません。`,
+  ].map(s=>`<li>${s}</li>`).join("");
+  $("c-equity").textContent=yen(tk.equity);
+  $("c-eqlist").innerHTML=(tk.equity_people||[]).map(e=>`<div><div><p style="font-size:14px">${esc(e.name)}</p><p class="small">${esc(e.how)}${e.dates.length?" ・ "+e.dates.map(x=>esc(x.slice(2))).join("・"):""}</p></div><p class="num">${yen(e.amount)}</p></div>`).join("");
+  $("c-sheet").href=tk.line_sheet||"#";
   $("c-paid").textContent=yen(ppl.reduce((a,p)=>a+p.paid-p.equity_in_kind,0));
   $("c-settled").textContent=yen(ppl.reduce((a,p)=>a+p.settled,0));
-  $("c-open").textContent=yen(open);
+  $("c-open").textContent=yen(tkOpen);
   $("c-people").innerHTML=ppl.map(p=>`<div><div class="t"><p>${esc(p.name)}</p><p class="small">立替 ${yen(p.paid-p.equity_in_kind)} ・ 精算 ${yen(p.settled)}</p></div><p class="chip ${p.open>0?"y":"g"}">${p.open>0?"未精算 "+yen(p.open):"精算済み"}</p></div>`).join("");
-  $("c-equity").textContent=yen(tk.equity);
-  $("c-eqlist").innerHTML=(tk.equity_people||[]).map(e=>`<div><div><p style="font-size:14px">${esc(e.name)}</p><p class="small">${esc(e.how)}</p></div><p class="num">${yen(e.amount)}</p></div>`).join("");
-  const I=d.initial, cats=Object.entries(I.by_cat||{}).sort((a,b)=>b[1]-a[1]), top=cats.slice(0,4), rest=cats.slice(4).reduce((a,c)=>a+c[1],0);
-  const rows=top.concat(rest?[["ほか",rest]]:[]), cmax=Math.max(...rows.map(x=>x[1]),1);
-  $("c-init").textContent=yen(I.total);
-  $("c-cats").innerHTML=rows.map(([c,v],i)=>`<div class="hbar" style="grid-template-columns:88px 1fr 92px"><p>${esc(c)}</p><div class="t"><i class="${i>0?"lite":""}" style="width:${Math.round(100*v/cmax)}%"></i></div><p class="num" style="font-size:15px">${yen(v)}</p></div>`).join("");
-  $("c-initnote").textContent=`開業（${ymd(d.opening)}）より前に出たお金。6月までの家賃とネット代を含みます。請求書・通帳と照合済みなのは電気工事と家賃の一部だけで、改装工事や家具などの多くは原本の確認が済んでいません。`;
-  $("c-notes").innerHTML=[
-    "Airbnbの売上はいったんキノシタの個人口座に入り、まとめて海庭の口座に移しています。まだ移していない分が「預かり中」です。",
-    ...(U?[`海庭の口座から出た ${yen(U)} は用途を確認中です。経費にも立替の精算にも入れていません。`]:[]),
-    "「差し引き」は、今あるお金と立替の未精算だけの比較です。これからの家賃や電気水道、これからの売上は入っていません。",
-  ].map(x=>`<li>${esc(x)}</li>`).join("");
+  // 月ごと・人ごと（旧版と同じ：出資75万円は古い月から「出資」として立替から除く）
+  const MM=JSON.parse(JSON.stringify(tk.monthly||{})), names=ppl.map(p=>p.name), months=Object.keys(MM).sort();
+  const eqLeft={}; names.forEach(n=>eqLeft[n]=(ppl.find(p=>p.name===n)||{}).equity_in_kind||0);
+  months.forEach(m=>names.forEach(n=>{const x=(MM[m]||{})[n]; if(!x||!x.paid) return; const use=Math.min(eqLeft[n],x.paid); eqLeft[n]-=use; x.eq=use; x.paid-=use;}));
+  const runP={}; names.forEach(n=>runP[n]=0);
+  const cellTk=x=>x&&(x.paid||x.settled||x.eq)?`${x.eq?`<small style="color:var(--muted)">出資 ${yen(x.eq)}</small><br>`:""}${x.paid?yen(x.paid):""}${x.settled?`<br><small style="color:${x.settled>0?"var(--green)":"var(--neg)"}">精算 ${x.settled>0?"−":"+"}${yen(Math.abs(x.settled))}</small>`:""}`:`<span style="color:var(--muted)">—</span>`;
+  const bodyM=months.map(m=>{names.forEach(n=>{const x=(MM[m]||{})[n]; if(x) runP[n]+=x.paid-x.settled});
+    const left=names.reduce((a,n)=>a+Math.max(runP[n],0),0), paidM=names.reduce((a,n)=>a+(((MM[m]||{})[n]||{}).paid||0),0);
+    return `<tr><td>${ym(m)}</td>${names.map(n=>`<td class="n">${cellTk((MM[m]||{})[n])}</td>`).join("")}<td class="n"><b>${yen(paidM)}</b></td><td class="n">${yen(left)}</td></tr>`}).join("");
+  $("c-month").innerHTML=`<thead><tr><th>月</th>${names.map(n=>`<th>${esc(n)}</th>`).join("")}<th>その月の立替</th><th>未精算の残り</th></tr></thead><tbody>${bodyM}`+
+    `<tr class="sum"><td>合計</td>${ppl.map(p=>`<td class="n">${yen(p.paid-p.equity_in_kind)}<br><small>精算 ${yen(p.settled)}</small></td>`).join("")}<td class="n">${yen(ppl.reduce((a,p)=>a+p.paid-p.equity_in_kind,0))}</td><td class="n">${yen(tkOpen)}</td></tr></tbody>`;
+  const st=s=>s==="精算済み"?`<span class="chip g">精算済み</span>`:s==="未精算"?`<span class="chip r">未精算</span>`:s==="口座払い"?`<span class="chip">口座払い</span>`:`<span class="chip y">${s==="本人の立替に合算"?"キノシタの立替に合算":esc(s)}</span>`;
+  const lines=tk.line;
+  if(lines){
+    $("c-listsum").textContent=`経費台帳の立替の一覧（${lines.length}件・${yen(lines.reduce((a,i)=>a+i.amount,0))}）`;
+    $("c-list").innerHTML=`<thead><tr><th>日付</th><th style="text-align:left">内容</th><th>金額</th><th>立て替えた人</th><th>精算</th><th>台帳</th></tr></thead><tbody>`+
+      lines.slice().reverse().map(i=>`<tr><td>${esc(i.date.slice(5))}</td><td class="wrap">${esc(i.what)}</td><td class="n">${yen(i.amount)}</td><td>${esc(i.payer)}</td><td>${st(i.status)}</td><td>${i.in_ledger?"反映済み":`<span class="chip r">未反映</span>`}</td></tr>`).join("")+`</tbody>`;
+  } else $("c-list").innerHTML=`<tbody><tr><td>経費スプレッドシートを読めませんでした。上の「経費シート」から直接開いてください。</td></tr></tbody>`;
+  $("c-tknotes").innerHTML=[
+    `海庭の口座が動き出したのは2026年1月30日（最初の出資の入金）です。それより前の改装・家具・家賃などはキノシタがいったん払い、口座ができてから精算しています。キノシタの出資75万円は、口座に入れずにこの支払いの一部として出しています。`,
+    `口座に入れたお金（7月の¥400,000と、現金不足のときの貸付¥100,000）も立替に入っています。`,
+    `インターネット代（月¥5,813）はキノシタが払っているため、2026年1月から終わった月まで毎月の立替に入れています（帳簿の行ではなく固定額）。`,
+    `キノシタへの精算は口座から運営会社への振替で行っており、振替ごとの内訳の書類はありません。${U?`用途確認中の ${yen(U)} を除き、`:""}全額を立替の精算として数えています。`,
+    `ほかの3名への精算は、口座からの振込と領収書の金額が一致したものを「精算済み」にしています。`,
+    `「口座払い」は口座から引き落とされた支払いの明細で、立替ではありません。「未反映」は帳簿にまだ入っていない領収書です。`,
+    `電気・水道は使った月の経費にしています（支払った月とは最大3か月ずれます）。`,
+    `立替の額は帳簿に記帳した額です。LINEで送られた領収書と、2026年10月の4件は原本と照合済みです。それ以前の立替の多くと、2026年2月の精算2件（計¥400,000）は原本未確認です。`,
+  ].map(s=>`<li>${s}</li>`).join("");
+
+  /* ---------- 初期投資 ---------- */
+  const I=d.initial, IM=I.monthly||{}, imMonths=Object.keys(IM).sort(), cats=Object.keys(I.by_cat);
+  $("i-total").textContent=yen(init);
+  $("i-span").textContent=`${ym(imMonths[0]||"2025-09")} 〜 開業の前日（${ymd(d.opening)} 開業）`;
+  $("i-sheet").href=I.sheet||"#";
+  const sorted=Object.entries(I.by_cat).sort((a,b)=>b[1]-a[1]), cmax=Math.max(...sorted.map(x=>x[1]),1);
+  $("i-cats").innerHTML=sorted.map(([c,v],i)=>`<div class="hbar" style="grid-template-columns:76px 1fr 128px"><p>${esc(c)}</p><div class="t"><i class="${i>0?"lite":""}" style="width:${Math.max(1,Math.round(100*v/cmax))}%"></i></div><p class="num" style="font-size:14px">${yen(v)} <span style="font-size:11px;color:var(--muted)">${pct(v/init)}</span></p></div>`).join("");
+  $("i-mlead").textContent=`開業前に使ったお金を、月ごと・科目ごとに並べたもの。1件ずつの明細（日付・内容・支払先・払った人）は「初期費用の一覧」にあります。横にスクロールできます。`;
+  const imTot=m=>Object.values(IM[m]||{}).reduce((a,b)=>a+b,0); let cum=0;
+  $("i-month").innerHTML=`<thead><tr><th>月</th>${cats.map(c=>`<th>${esc(c)}</th>`).join("")}<th>その月の計</th><th>累計</th></tr></thead><tbody>`+
+    imMonths.map(m=>{cum+=imTot(m); return `<tr><td>${ym(m)}</td>${cats.map(c=>`<td class="n">${(IM[m]||{})[c]?yen(IM[m][c]):`<span style="color:var(--muted)">—</span>`}</td>`).join("")}<td class="n"><b>${yen(imTot(m))}</b></td><td class="n">${yen(cum)}</td></tr>`}).join("")+
+    `<tr class="sum"><td>合計</td>${cats.map(c=>`<td class="n">${yen(I.by_cat[c])}</td>`).join("")}<td class="n">${yen(init)}</td><td></td></tr></tbody>`;
+  $("i-notes").innerHTML=[
+    `実績は開業日（${esc(d.opening)}）から${ym(last.month)}末まで。7月の売上は${DONE[0].days}日分ですが、家賃とインターネットは7月も満額です。夏休み（7〜8月）を含むため、年換算の数字は冬の閑散期が入ると下がる見込みです。`,
+    `年換算利回りと回収見込みは、Airbnb手数料を全予約15.5%、家賃を2027年1月からの月¥70,000に置き換えて計算した目安です。`,
+    `一度きりの大きな支出を含む月があります：7月 トイレ修理 ¥51,920／8月 掃除機などの備品 ¥45,108／10月 使い捨て歯ブラシ2000セット ¥30,800（数年分を一括で計上）と玄関の電子錠 ¥11,386。`,
+    `電気・水道はLINEで届いた領収書の分だけ入っています（電気は9月分まで・水道は8月分まで）。それより後の分が届くまで、9月以降の利益は高めに出ます。ガスは支払った月の経費です。`,
+    `Airbnbの手数料は9/16以降の予約から3%→15.5%に上がりました。家賃（月¥65,000）とインターネット（月¥5,813）は日割りせず毎月満額、リネンは単価表からの計算、清掃は10月から1回¥2,500です。リネン（全期間）と10月以降の清掃は、請求書や支払いとまだ突き合わせが済んでいません。`,
+    `初期投資は台帳に記帳した額で、開業前（6月まで）の家賃とインターネット代（2026年1月〜6月）を含みます。7月分の家賃・ネットは満額で7月の運営費です。請求書・通帳と照合済みなのは電気工事（¥1,167,100）と家賃の一部だけで、改装工事・家具などの多くは原本の確認が済んでいません。`,
+    `口座の記帳は${esc(d.ledger_until)}まで。`,
+  ].map(s=>`<li>${s}</li>`).join("");
 }
 
-fetch("../data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{render(d);renderCash(d)})
+/* 日ごとの閲覧の折れ線（施策を始めた日に番号つきの縦線） */
+function history(daily,exps){
+  if(!daily.length) return "";
+  const W=Math.max(640,daily.length*7),H=200,P={l:34,r:12,t:16,b:26};
+  const t0=new Date(daily[0][0]).getTime(), t1=new Date(daily[daily.length-1][0]).getTime(), span=Math.max(t1-t0,864e5);
+  const X=s=>P.l+(new Date(s).getTime()-t0)/span*(W-P.l-P.r);
+  const top=Math.ceil(Math.max(...daily.map(x=>x[1]),10)/20)*20, Y=v=>P.t+(1-v/top)*(H-P.t-P.b);
+  const pts=daily.map(x=>`${X(x[0]).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(" ");
+  const grid=[0,top/2,top].map(g=>`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="#DDD7C9"/><text x="${P.l-6}" y="${Y(g)+4}" text-anchor="end">${g}</text>`).join("");
+  const seen=new Set();
+  const marks=exps.filter(e=>e.started>=daily[0][0]&&e.started<=daily[daily.length-1][0]&&!seen.has(e.started)&&seen.add(e.started)).map(e=>{const x=X(e.started);
+    return `<line x1="${x}" x2="${x}" y1="${P.t+12}" y2="${H-P.b}" stroke="#8C9189" stroke-dasharray="3 3"/><circle cx="${x}" cy="${P.t+4}" r="8" fill="#1C4433"/><text x="${x}" y="${P.t+8}" text-anchor="middle" style="fill:#fff;font-size:10px;font-weight:600">${e.no}</text>`}).join("");
+  const n=daily.length-1, idx=[...new Set([0,Math.round(n/4),Math.round(n/2),Math.round(3*n/4),n])];
+  const lbl=idx.map(i=>`<text x="${X(daily[i][0])}" y="${H-7}" text-anchor="${i===0?"start":i===n?"end":"middle"}">${md(daily[i][0])}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="日別の閲覧数と施策">${grid}
+    <polygon points="${X(daily[0][0])},${Y(0)} ${pts} ${X(daily[n][0])},${Y(0)}" fill="#1C4433" opacity=".08"/>
+    <polyline points="${pts}" fill="none" stroke="#1C4433" stroke-width="1.8"/>${marks}${lbl}</svg>`;
+}
+
+fetch("../data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{render(d);route()})
   .catch(e=>{document.querySelector(".app").insertAdjacentHTML("beforeend",`<div class="err">数字を読み込めませんでした（${esc(e.message)}）。少し待って開き直してください。</div>`)});
 </script>
 </body>
