@@ -209,6 +209,28 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
 .splash .go span:first-child{font-family:var(--serif);font-size:30px;letter-spacing:.12em}
 .splash .go span:last-child{width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid #CFD8CF;box-shadow:0 6px 18px rgba(20,40,31,.12);display:flex;align-items:center;justify-content:center}
 
+/* PC（960px以上）：メニューを左に、中身を12列の格子に並べる。data-w＝何列ぶん使うか。スマホは上のまま */
+@media (min-width:960px){
+  body{padding-left:224px}
+  .app{max-width:1180px;padding:32px 40px 72px;gap:28px}
+  .tabbar{left:24px;top:24px;bottom:auto;transform:none;width:176px;grid-template-columns:1fr;gap:2px;padding:10px;border-radius:20px}
+  .tabbar a{flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;font-size:14px;border-radius:12px}
+  .tabbar a[aria-current="page"]{background:var(--green-soft)}
+  .view{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;align-items:start;grid-auto-flow:row dense}
+  .view>*{grid-column:1/-1;min-width:0}
+  .view>[data-w="4"]{grid-column:span 4} .view>[data-w="5"]{grid-column:span 5} .view>[data-w="6"]{grid-column:span 6}
+  .view>[data-w="7"]{grid-column:span 7} .view>[data-w="8"]{grid-column:span 8}
+  .pills,.tblwrap,.chart{margin:0;padding:0 0 2px}
+  .photo{margin:0;border-radius:18px}
+  .pair{align-self:center}
+  .quick{grid-template-columns:1fr;align-self:start}
+  .quick a{flex-direction:row;justify-content:flex-start;gap:14px;padding:14px 18px}
+  .goldcard .big{font-size:clamp(34px,3.4vw,52px)}
+  #g-figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .h1{font-size:28px}
+  .tblwrap table.t{min-width:100%}
+  .notes,.lead{max-width:880px}
+}
 @media (prefers-reduced-motion:reduce){.splash,.bars i,details.fold summary::after{transition:none}}
 .err{padding:24px;border-radius:16px;background:var(--card);border:1px solid var(--edge);font-size:14px;line-height:1.8}
 </style>
@@ -234,7 +256,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
 
   <!-- ホーム（旧版の「概要」） -->
   <section class="view" id="v-home" aria-label="ホーム">
-    <div class="goldcard">
+    <div class="goldcard" data-w="6">
       <svg class="wave" width="230" height="150" viewBox="0 0 230 150" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" aria-hidden="true"><path d="M10 40c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 64c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 88c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 112c25-18 45-18 70 0s45 18 70 0 45-18 70 0"/></svg>
       <p class="mark">海庭</p>
       <p class="k">開業からの営業利益</p>
@@ -244,17 +266,22 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
       <div class="row-between"><p class="s" id="h-init"></p><p class="num" style="font-size:18px" id="h-pay"></p></div>
     </div>
 
-    <div class="pair">
+    <div class="pair" data-w="6">
       <div><p class="lbl" id="h-m1l"></p><p class="num" id="h-m1"></p><p class="small" id="h-m1s"></p></div>
       <div><p class="lbl" id="h-m2l"></p><p class="num" id="h-m2"></p><p class="small" id="h-m2s"></p></div>
     </div>
 
-    <div class="grid2">
+    <div class="grid2" data-w="6">
       <div class="tile"><p class="lbl">年換算利回り</p><p class="num" id="h-yld"></p><p class="small" id="h-yldraw"></p></div>
       <div class="tile"><p class="lbl">回収までの見込み</p><p class="num" id="h-remain"></p><p class="small">今の稼働が続いた場合</p></div>
     </div>
 
-    <div class="sec">
+    <a class="bankbox" href="#cash" data-w="6">
+      <div><p class="lbl" id="h-bankl">口座の残高</p><p class="num" id="h-bank"></p></div>
+      <p class="r" id="h-bankr"></p>
+    </a>
+
+    <div class="sec" data-w="8">
       <div class="row-between"><h2 class="h2">この先の予約</h2><a href="#money" class="more">月ごとに見る<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
       <div class="photo">
         <img src="living.jpg" alt="海の見える海庭のリビング">
@@ -264,16 +291,12 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
       <p class="small" id="h-aheadnote"></p>
     </div>
 
-    <div class="quick">
+    <div class="quick" data-w="4">
       <a href="#money"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9A7A35" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>月の収支</a>
       <a href="#cash"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9A7A35" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4M21 7H8M7 21l-4-4 4-4M3 17h13"/></svg>立替と精算</a>
       <a href="#init"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9A7A35" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg>初期投資</a>
     </div>
 
-    <a class="bankbox" href="#cash">
-      <div><p class="lbl" id="h-bankl">口座の残高</p><p class="num" id="h-bank"></p></div>
-      <p class="r" id="h-bankr"></p>
-    </a>
     <p class="small" id="h-note"></p>
   </section>
 
@@ -281,22 +304,22 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
   <section class="view" id="v-money" aria-label="収支" hidden>
     <h1 class="h1">収支</h1>
     <div class="pills" role="group" aria-label="期間を選ぶ" id="m-pills"></div>
-    <div style="display:flex;flex-direction:column;gap:4px">
+    <div style="display:flex;flex-direction:column;gap:4px" data-w="5">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><p class="lbl" id="m-lbl"></p><p class="chip" id="m-chip"></p></div>
       <p class="num" style="font-size:48px;line-height:1.1" id="m-profit"></p>
       <p class="lbl" id="m-note"></p>
     </div>
-    <div>
+    <div data-w="7">
       <div class="bars" id="m-bars" aria-hidden="true"></div>
       <div class="barlbl" id="m-barlbl" aria-hidden="true"></div>
       <p class="small" style="margin-top:6px">棒の上の数字＝その月の営業利益。斜線は予約済みの分だけの見込み。</p>
     </div>
-    <div class="sec">
+    <div class="sec" data-w="6">
       <h2 class="h2">要点</h2>
       <div class="grid2" id="m-kpi"></div>
       <p class="small" id="m-kpinote"></p>
     </div>
-    <div class="sec">
+    <div class="sec" data-w="6">
       <h2 class="h2">お金の流れ</h2>
       <p class="lead">売上から何を引いて、いくらが営業利益として残ったか。</p>
       <div class="panel pl" id="m-pl"></div>
@@ -312,7 +335,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
   <!-- 集客（旧版の「集客」「泊まった人」） -->
   <section class="view" id="v-reach" aria-label="集客" hidden>
     <div class="row-between"><h1 class="h1">集客</h1><p class="chip">Airbnb</p></div>
-    <div class="greencard">
+    <div class="greencard" data-w="4">
       <svg class="wave" width="220" height="120" viewBox="0 0 220 120" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.2" aria-hidden="true"><path d="M0 30c25-18 45-18 70 0s45 18 70 0 45-18 70 0M0 54c25-18 45-18 70 0s45 18 70 0 45-18 70 0M0 78c25-18 45-18 70 0s45 18 70 0 45-18 70 0"/></svg>
       <div><p class="lbl">ページを見た回数（直近30日）</p><p class="num" style="font-size:46px;line-height:1.1" id="r-views"></p></div>
       <div class="two">
@@ -320,12 +343,12 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
         <div><p class="lbl">見た人のうち予約</p><p class="num" style="font-size:24px" id="r-cvr"></p></div>
       </div>
     </div>
-    <div class="sec">
+    <div class="sec" data-w="8">
       <h2 class="h2">日ごとの閲覧と施策</h2>
       <p class="lead">Airbnbのページを見た人の数（日別）。番号つきの縦線は、下の「やったこと」を始めた日。横にスクロールできます。</p>
       <div class="chart" id="r-chart"></div>
     </div>
-    <div class="sec">
+    <div class="sec" data-w="6">
       <h2 class="h2">1日あたりの閲覧（月ごと）</h2>
       <div style="display:flex;flex-direction:column;gap:10px" id="r-daily"></div>
       <p class="small" id="r-dailynote"></p>
@@ -340,17 +363,17 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
       <div class="lg" id="r-hmlg2"></div>
       <div class="chart"><table class="hm" id="r-hm2"></table></div>
     </div>
-    <div class="sec">
+    <div class="sec" data-w="6">
       <h2 class="h2">人数ごとの単価</h2>
       <p class="lead">泊まり終わった予約を人数で分けたもの。</p>
       <div class="tblwrap"><table class="t" id="r-bands"></table></div>
     </div>
-    <div class="sec">
+    <div class="sec" data-w="6">
       <h2 class="h2">やったこと</h2>
       <p class="lead">番号はグラフの縦線と同じ。結果は「ページを見た人の数」が変わったかで判定。</p>
       <div class="panel exp" id="r-done"></div>
     </div>
-    <div class="sec">
+    <div class="sec" data-w="6">
       <h2 class="h2">これからやること</h2>
       <p class="lead">1回に1つずつ試して、効果を確かめます。</p>
       <div class="panel exp" id="r-next"></div>
@@ -372,7 +395,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
   <!-- お金（旧版の「現預金と立替」） -->
   <section class="view" id="v-cash" aria-label="お金" hidden>
     <div class="row-between"><h1 class="h1">お金</h1><p class="chip" id="c-date"></p></div>
-    <div class="greencard">
+    <div class="greencard" data-w="5">
       <svg class="wave" width="220" height="120" viewBox="0 0 220 120" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.2" aria-hidden="true"><path d="M0 30c25-18 45-18 70 0s45 18 70 0 45-18 70 0M0 54c25-18 45-18 70 0s45 18 70 0 45-18 70 0M0 78c25-18 45-18 70 0s45 18 70 0 45-18 70 0"/></svg>
       <div><p class="lbl">手元のお金（現預金）</p><p class="num" style="font-size:46px;line-height:1.1" id="c-own"></p></div>
       <div class="two">
@@ -380,16 +403,16 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
         <div><p class="lbl">預かり中</p><p class="num" style="font-size:22px" id="c-held"></p></div>
       </div>
     </div>
-    <div class="panel pl" id="c-net"></div>
+    <div class="panel pl" id="c-net" data-w="7"></div>
     <ul class="notes" id="c-cashnotes"></ul>
 
-    <div class="sec">
+    <div class="sec" data-w="5">
       <div class="row-between"><h2 class="h2">出資</h2><p class="num" style="font-size:20px" id="c-equity"></p></div>
       <p class="lead">出資はキノシタ・ハセガワ・クワバラ・カナザワの4名がそれぞれ75万円。</p>
       <div class="list" id="c-eqlist"></div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-w="7">
       <div class="row-between"><h2 class="h2">立替と精算</h2><a class="more" id="c-sheet" href="#" target="_blank" rel="noopener">経費シート</a></div>
       <p class="lead">備品などの買い物はLINE「海庭｜領収書」に送った領収書から経費に計上し、立て替えた人に口座から精算しています。</p>
       <div class="grid3">
@@ -420,13 +443,13 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
   <!-- 初期投資（旧版の「初期投資と注記」） -->
   <section class="view" id="v-init" aria-label="初期投資" hidden>
     <h1 class="h1">初期投資</h1>
-    <div class="goldcard">
+    <div class="goldcard" data-w="5">
       <svg class="wave" width="230" height="150" viewBox="0 0 230 150" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" aria-hidden="true"><path d="M10 40c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 64c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 88c25-18 45-18 70 0s45 18 70 0 45-18 70 0"/></svg>
       <p class="k" style="margin-top:0">開業前に使ったお金</p>
       <p class="num big" id="i-total"></p>
       <p class="s" id="i-span"></p>
     </div>
-    <div class="sec">
+    <div class="sec" data-w="7">
       <div class="row-between"><h2 class="h2">科目別</h2><a class="more" id="i-sheet" href="#" target="_blank" rel="noopener">初期費用の一覧</a></div>
       <div style="display:flex;flex-direction:column;gap:10px" id="i-cats"></div>
     </div>
@@ -435,7 +458,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
       <p class="lead" id="i-mlead"></p>
       <div class="tblwrap"><table class="t" id="i-month"></table></div>
     </div>
-    <div class="sec">
+    <div class="sec" data-w="7">
       <h2 class="h2">数字の決め方</h2>
       <dl class="gloss">
         <div><dt>売上</dt><dd>Airbnbに設定した宿泊料の合計。泊まった日で月に割り振る</dd></div>
@@ -449,7 +472,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
         <div><dt>年換算利回り</dt><dd>売上と変動費（手数料・リネン・清掃・光熱消耗品）は営業日数を1年に引き延ばし、家賃・ネットは月額×12を引いた年間の営業利益を、初期投資で割ったもの。手数料15.5%・家賃月7万円の今の条件で計算</dd></div>
       </dl>
     </div>
-    <div class="sec">
+    <div class="sec" data-w="5">
       <h2 class="h2">注意点</h2>
       <ul class="notes" id="i-notes"></ul>
     </div>
