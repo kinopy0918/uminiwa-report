@@ -760,8 +760,20 @@ function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.sli
   document.querySelectorAll("[data-view]").forEach(a=>a.classList.toggle("on",a.dataset.view===v));
   window.scrollTo(0,0);}
 window.addEventListener("hashchange",show); show();
-fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(render)
+// 予約まわりは live.json（Airbnb同期のたびに更新）で上書きする。お金の確定値（実績月・台帳・立替・現預金）は data.json のまま
+const mergeLive=(d,l)=>{ if(!l||!l.months) return d; const by=Object.fromEntries(l.months.map(m=>[m.month,m]));
+  const seen=new Set(); d.months=d.months.map(m=>{seen.add(m.month);return by[m.month]?Object.assign({},m,by[m.month]):m});
+  l.months.forEach(m=>{ if(!seen.has(m.month)) d.months.push(m) }); d.months.sort((a,b)=>a.month<b.month?-1:1);
+  ["on_books","heatmap","rank","views"].forEach(k=>{ if(l[k]!==undefined) d[k]=l[k] }); d.live_generated=l.generated; return d };
+const getJSON=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const getLive=u=>getJSON(u).catch(()=>null);
+let BASE=null, LIVE_AT=null;
+const load=first=>Promise.all([BASE?Promise.resolve(BASE):getJSON("data.json"),getLive("live.json?t="+Date.now())]).then(([b,l])=>{
+  if(!first&&l&&l.generated===LIVE_AT) return; BASE=b; LIVE_AT=l&&l.generated;
+  render(mergeLive(JSON.parse(JSON.stringify(b)),l)); const f=$("foot"); if(f&&l) f.textContent+=` ／ 予約 ${l.generated}（自動で更新）` })
+load(true)
   .catch(e=>{$("stamp").innerHTML=`<span class="err">数字を読み込めませんでした（${esc(e.message)}）</span>`});
+setInterval(()=>load(false).catch(()=>{}),300000); document.addEventListener("visibilitychange",()=>{if(!document.hidden)load(false).catch(()=>{})});
 </script>
 </body>
 </html>
