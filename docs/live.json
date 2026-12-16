@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16 05:43",
+ "generated": "2026-12-16 09:57",
  "months": [
   {
    "month": "2026-12",
@@ -97,20 +97,20 @@
   {
    "month": "2027-03",
    "days": 31,
-   "nights": 10,
+   "nights": 9,
    "bookings": 8,
-   "occupancy": 0.3225806451612903,
-   "adr": 36890.0,
-   "gross": 368900,
-   "fee": 57180,
-   "net": 311720,
+   "occupancy": 0.2903225806451613,
+   "adr": 36655.555555555555,
+   "gross": 329900,
+   "fee": 51135,
+   "net": 278765,
    "rent": 70000,
    "internet": 5813,
-   "linen": 32978,
+   "linen": 32230,
    "cleaning": 20000,
    "other_cost": 0,
-   "cost": 128791,
-   "profit": 182929,
+   "cost": 128043,
+   "profit": 150722,
    "status": "予約済み",
    "ledger_complete": false,
    "market": {
@@ -345,9 +345,9 @@
  ],
  "on_books": {
   "stays": 24,
-  "nights": 32,
-  "gross": 1192900.0,
-  "net": 1014000.0
+  "nights": 31,
+  "gross": 1153900.0,
+  "net": 981045.0
  },
  "heatmap": {
   "days": [
