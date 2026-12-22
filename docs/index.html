@@ -700,7 +700,7 @@ function renderStatic(){
   $("exps-done").innerHTML=doneE.slice().reverse().map(e=>{const [h,t]=splitT(e.title),[vt,vc]=verdict(e),vc2=viewsChg(e),ov=String(e.detail||"").includes("同じ時期に別の変更");
     return `<div class="exp"><span class="num">${e.no}</span><div class="body"><b>${esc(h)}</b>${t?`<small>${esc(t)}</small>`:""}<div class="meta">${esc(e.started.slice(5).replace("-","/"))}〜${vc2?` ・ ${esc(vc2)}`:""}${ov?` ・ <span style="color:var(--faint)">同じ時期に他の変更あり</span>`:""}</div></div><span class="chip ${vc}">${vt}</span></div>`}).join("");
   $("exps-next").innerHTML=d.experiments.filter(e=>e.status==="queued").sort((a,b)=>(a.planned||"").localeCompare(b.planned||"")).map(e=>{const [h,t]=splitT(e.title);
-    return `<div class="exp"><span class="num next">${svgI("calendar")}</span><div class="body"><b>${esc(h)}</b>${t?`<small>${esc(t)}</small>`:""}<div class="meta">${esc((e.planned||"").slice(5).replace("-","/"))}〜 予定</div></div></div>`}).join("");
+    return `<div class="exp"><span class="num next">${svgI("calendar")}</span><div class="body"><b>${esc(h)}</b>${t?`<small>${esc(t)}</small>`:""}<div class="meta">${esc((e.planned||"").slice(5).replace("-","/"))}〜 予定${e.owner?` ・ 担当：${esc(e.owner)}`:""}</div></div></div>`}).join("");
 
   // 初期投資
   // 初期投資：月×科目
@@ -764,7 +764,7 @@ window.addEventListener("hashchange",show); show();
 const mergeLive=(d,l)=>{ if(!l||!l.months) return d; const by=Object.fromEntries(l.months.map(m=>[m.month,m]));
   const seen=new Set(); d.months=d.months.map(m=>{seen.add(m.month);return by[m.month]?Object.assign({},m,by[m.month]):m});
   l.months.forEach(m=>{ if(!seen.has(m.month)) d.months.push(m) }); d.months.sort((a,b)=>a.month<b.month?-1:1);
-  ["on_books","heatmap","rank","views"].forEach(k=>{ if(l[k]!==undefined) d[k]=l[k] }); d.live_generated=l.generated; return d };
+  ["on_books","heatmap","rank","views","experiments"].forEach(k=>{ if(l[k]!==undefined) d[k]=l[k] }); d.live_generated=l.generated; return d };
 const getJSON=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 const getLive=u=>getJSON(u).catch(()=>null);
 let BASE=null, LIVE_AT=null;

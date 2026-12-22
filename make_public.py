@@ -32,7 +32,7 @@ out = {
     "bands": d["bands"],
     "views": d["views"],
     "rank": d["rank"],
-    "experiments": [{k: e.get(k) for k in ("id", "title", "status", "started", "planned", "days", "verdict", "detail")} for e in d["experiments"]],
+    "experiments": [{k: e.get(k) for k in ("id", "title", "status", "started", "planned", "days", "verdict", "detail", "judge_on", "owner")} for e in d["experiments"]],
     "tatekae": mask_tatekae(d["tatekae"]),
     "cash": d.get("cash"),
     "guests": d.get("guests"),  # 国・人数・年代の集計のみ（名前・予約コードなし）
