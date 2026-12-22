@@ -3325,14 +3325,14 @@
   {
    "id": "E14",
    "title": "ゲスト推薦の獲得：滞在後レビューのお願い文に「ご家族・グループでの滞在の様子」を1行足し、満足度の高い宿泊後に高評価ゲストへ個別でお礼メッセージを送る",
-   "status": "queued",
+   "status": "dropped",
    "started": null,
-   "planned": "2027-04-08",
+   "planned": null,
    "days": 21,
    "verdict": null,
    "detail": null,
-   "judge_on": "2027-04-29",
-   "owner": "集客係（AI）が開始日に自動で始める"
+   "judge_on": null,
+   "owner": null
   }
  ]
 }
