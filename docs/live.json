@@ -3229,14 +3229,14 @@
   {
    "id": "E12",
    "title": "定員を10名→12〜14名に（布団を足す）",
-   "status": "queued",
+   "status": "dropped",
    "started": null,
    "planned": "2027-03-23",
    "days": 28,
    "verdict": null,
    "detail": null,
    "judge_on": null,
-   "owner": "オーナー判断待ち（布団の費用・届出の定員）"
+   "owner": null
   },
   {
    "id": "M12",
