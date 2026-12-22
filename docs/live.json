@@ -3003,11 +3003,11 @@
    "title": "「今すぐ予約」を「良好な利用実績のあるゲストのみ」に絞る",
    "status": "queued",
    "started": null,
-   "planned": "2027-02-16",
-   "days": 14,
+   "planned": "2027-01-17",
+   "days": 7,
    "verdict": null,
    "detail": null,
-   "judge_on": "2027-03-02",
+   "judge_on": "2027-01-24",
    "owner": "集客係（AI）が開始日に自動で始める"
   },
   {
@@ -3016,10 +3016,10 @@
    "status": "queued",
    "started": null,
    "planned": "2027-01-03",
-   "days": 14,
+   "days": 7,
    "verdict": null,
    "detail": null,
-   "judge_on": "2027-01-17",
+   "judge_on": "2027-01-10",
    "owner": "集客係（AI）が開始日に自動で始める"
   },
   {
@@ -3039,11 +3039,11 @@
    "title": "2泊以上を10%引き（2泊・3泊の検索で10位以内を狙う）",
    "status": "queued",
    "started": null,
-   "planned": "2027-03-02",
-   "days": 21,
+   "planned": "2027-02-16",
+   "days": 7,
    "verdict": null,
    "detail": null,
-   "judge_on": "2027-03-23",
+   "judge_on": "2027-02-23",
    "owner": "集客係（AI）が開始日に自動で始める"
   },
   {
@@ -3315,11 +3315,11 @@
    "title": "タイトル：「海庭 うみにわ｜別府湾一望の高台古民家｜2家族・三世代で最大10名｜東別府駅徒歩6分」に変更（駐車場の語は外す）",
    "status": "queued",
    "started": null,
-   "planned": "2027-03-24",
-   "days": 14,
+   "planned": "2027-01-10",
+   "days": 7,
    "verdict": null,
    "detail": null,
-   "judge_on": "2027-04-07",
+   "judge_on": "2027-01-17",
    "owner": "集客係（AI）が開始日に自動で始める"
   },
   {
