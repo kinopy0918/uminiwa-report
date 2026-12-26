@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 08:35",
+ "generated": "2026-12-26 13:35",
  "months": [
   {
    "month": "2026-12",
@@ -3589,6 +3589,18 @@
    "detail": "開始2026-12-26（0日目）　問い合わせスレッド 前6件→後0件　⚠️同じ時期に別の変更あり＝効果を分けられない",
    "judge_on": null,
    "owner": null
+  },
+  {
+   "id": "E15",
+   "title": "Googleビジネスプロフィールの紹介文を書き込む",
+   "status": "queued",
+   "started": null,
+   "planned": null,
+   "days": 7,
+   "verdict": null,
+   "detail": null,
+   "judge_on": null,
+   "owner": "FOXが紹介文の案を作成→オーナー確認後に掲載"
   }
  ]
 }
