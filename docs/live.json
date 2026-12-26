@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-26 13:35",
+ "generated": "2026-12-26 19:35",
  "months": [
   {
    "month": "2026-12",
    "days": 31,
-   "nights": 11,
-   "bookings": 7,
-   "occupancy": 0.3548387096774194,
-   "adr": 41254.545454545456,
-   "gross": 453800,
-   "fee": 70339,
-   "net": 383461,
+   "nights": 12,
+   "bookings": 8,
+   "occupancy": 0.3870967741935484,
+   "adr": 42566.666666666664,
+   "gross": 510800,
+   "fee": 79174,
+   "net": 431626,
    "rent": 65000,
    "internet": 5813,
-   "linen": 32714,
-   "cleaning": 17500,
+   "linen": 35420,
+   "cleaning": 20000,
    "other_cost": 0,
-   "cost": 121027,
-   "profit": 262434,
+   "cost": 126233,
+   "profit": 305393,
    "status": "今月",
    "ledger_complete": false,
    "market": {
@@ -344,10 +344,10 @@
   }
  ],
  "on_books": {
-  "stays": 22,
-  "nights": 27,
-  "gross": 1011300.0,
-  "net": 860548.0
+  "stays": 23,
+  "nights": 28,
+  "gross": 1068300.0,
+  "net": 908713.0
  },
  "heatmap": {
   "days": [
@@ -394,8 +394,7 @@
      "pos": "booked"
     },
     {
-     "pos": "3",
-     "ratio": 0.73
+     "pos": "booked"
     },
     {
      "pos": "booked"
@@ -508,8 +507,7 @@
      "pos": "booked"
     },
     {
-     "pos": "3",
-     "ratio": 0.6
+     "pos": "booked"
     },
     {
      "pos": "booked"
@@ -622,8 +620,7 @@
      "pos": "booked"
     },
     {
-     "pos": "3",
-     "ratio": 0.65
+     "pos": "booked"
     },
     {
      "pos": "booked"
@@ -3593,8 +3590,8 @@
   {
    "id": "E15",
    "title": "Googleビジネスプロフィールの紹介文を書き込む",
-   "status": "queued",
-   "started": null,
+   "status": "running",
+   "started": "2026-12-26",
    "planned": null,
    "days": 7,
    "verdict": null,
