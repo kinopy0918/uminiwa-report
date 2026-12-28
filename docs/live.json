@@ -3708,6 +3708,30 @@
    "detail": "開始2026-12-28（0日目）　問い合わせスレッド 前7件→後0件　⚠️同じ時期に別の変更あり＝効果を分けられない",
    "judge_on": null,
    "owner": null
+  },
+  {
+   "id": "E16",
+   "title": "寝床の登録：寝室ごとのベッド・布団の登録数を合計8から実数（定員10名分）に直す",
+   "status": "queued",
+   "started": null,
+   "planned": "2027-02-24",
+   "days": 7,
+   "verdict": null,
+   "detail": null,
+   "judge_on": "2027-03-03",
+   "owner": "集客係（AI）が開始日に自動で始める"
+  },
+  {
+   "id": "E17",
+   "title": "写真の説明文：寝室4室と浴室2か所の全写真に、寝られる人数・寝具の数・使える設備を1行ずつ入れる",
+   "status": "queued",
+   "started": null,
+   "planned": "2027-03-04",
+   "days": 7,
+   "verdict": null,
+   "detail": null,
+   "judge_on": "2027-03-11",
+   "owner": "集客係（AI）が開始日に自動で始める"
   }
  ]
 }
