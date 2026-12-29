@@ -467,7 +467,9 @@ let D, DONE, T;
 const UTIL="電気は11月分まで、水道は10月分まで入っています。7月の電気・ガスは、開業前の分として初期投資に入っています。";
 const PRE="経費の記帳と確認が終わっていない速報です。利益は高めに出ます。利回り・回収率・累計には入れていません。";
 const pendingTk=t=>(t.line||[]).filter(i=>!i.in_ledger&&i.status!=="口座払い"&&i.status!=="精算済み").reduce((a,i)=>a+i.amount,0); // 領収書は届いたが、まだ帳簿に入っていない立替
-const mixNote=(d)=>d.generated.slice(0,10)>d.cash.bank_date.replaceAll("/","-")?`口座は ${d.cash.bank_date.slice(5)} 時点、預かり中は ${d.generated.slice(5,10).replace("-","/")} 時点の額です。${d.cash.bank_date.slice(5)} より後に口座から出たお金（家賃など）はまだ引いていないため、実際より多く見えます。`:"";
+const cashBase=(C)=>C.moved?`${C.bank_date.slice(5)} の通帳の額に、そのあと（${C.moved_dates.map(x=>x.slice(5)).join("・")}）の入金と出金の差し引き ${yen(C.moved)} を足した額`:"";
+const mixNote=(d)=>{const C=d.cash,b=C.bank_date.slice(5),g=d.generated.slice(5,10).replace("-","/");
+  return d.generated.slice(0,10)>C.bank_date.replaceAll("/","-")?`口座は${C.moved?cashBase(C)+"です。":` ${b} 時点、`}預かり中は ${g} 時点の額です。${b} より後に口座から出たお金（家賃など）は${C.moved?"、台帳につけた分しか":"まだ"}引いていないため、実際より多く見えます。`:""};
 // 月末にまだ滞在中の組（売上と泊数には泊まった夜の分だけ入り、組数の平均・人数別には入らない）
 const stayNote=ms=>{const n=ms.reduce((a,m)=>a+(m.bookings||0)-(m.stays||0),0); return n>0?`月末に滞在中の${n}組は、泊まった夜の分だけ売上と泊数に入り、1組の平均と人数別の表には入っていません。`:""};
 function total(ms){
@@ -581,9 +583,9 @@ function renderStatic(){
   const C=d.cash;
   if(C){
     const own=C.bank+C.held, tkOpen=d.tatekae.people.reduce((a,p)=>a+Math.max(p.open,0),0), net=own-tkOpen, U=d.unconfirmed_total||0, uIf=v=>U?`／用途確認中の ${yen(U)} が立替の精算なら ${yen(v)}`:"";
-    $("cash-lead").textContent=`海庭の口座の残高は ${esc(C.bank_date)} の取引まで記帳した通帳の金額です。${mixNote(d)}`;
+    $("cash-lead").textContent=`${C.moved?"":`海庭の口座の残高は ${esc(C.bank_date)} の取引まで記帳した通帳の金額です。`}${mixNote(d)}`;
     $("cash").innerHTML=[
-      ["海庭の口座",yen(C.bank),`${esc(C.bank_date)} 時点`],
+      [C.moved?"海庭の口座（見込み）":"海庭の口座",yen(C.bank),C.moved?esc(cashBase(C)):`${esc(C.bank_date)} 時点`],
       ["預かり中",yen(C.held),"キノシタの口座に届いたAirbnb入金のうち、まだ海庭の口座に移していない額"],
       ["現預金の合計",yen(own),"上の2つの合計","key"],
       ["入金予定",yen(C.incoming),C.incoming_dates.length?`${C.incoming_dates.map(x=>esc(x.slice(5).replace("-","/"))).join("・")} にAirbnbから着金予定`:"なし"],
@@ -593,7 +595,7 @@ function renderStatic(){
     $("cash-notes").innerHTML=[
       ...(pendingTk(d.tatekae)?[`このほかに、領収書が届いていてまだ帳簿に入っていない立替が ${yen(pendingTk(d.tatekae))} あります（自動読み取り・確認前）。「立替の未精算」と「差し引き」には入っていません。`]:[]),
       `Airbnbの売上はいったんキノシタの個人口座に入り、まとめて海庭の口座に移しています。そのため「預かり中」の額があります。`,
-      `「預かり中」＝Airbnbの送金のうち着金日を過ぎた合計から、海庭の口座に入ったAirbnbの売上を引いた額です。着金予定日より早く届いて移し終えた分は「入金予定」から外します。`,
+      `「預かり中」＝Airbnbから届いた送金の合計から、海庭の口座に入ったAirbnbの売上を引いた額です（10月に移さなかった ¥2,793 は除く）。送金は、次の銀行営業日に届いたものとして数えています。海庭の口座への入金を確認できた分から、「海庭の口座」に移して表示します。`,
       ...(d.unconfirmed_total?[`海庭の口座から出た ${yen(d.unconfirmed_total)} は用途を確認中です。口座の残高からは引かれていますが、経費にも立替の精算にも入れていません。`]:[]),
       `「差し引き」は今ある現預金と立替の未精算だけの比較です。これからの家賃・電気水道・ネット代などの支払いと、これからの売上は含みません。`,
     ].map(s=>`<li>${s}</li>`).join("");
@@ -727,7 +729,7 @@ function renderStatic(){
     `経費に入れた電気は11月分まで、水道は10月分までです。電気・水道は使った月、ガスは支払った月の経費です。`,
     `Airbnbの手数料は9/16以降の予約から3%→15.5%に上がりました。家賃（月¥65,000）とインターネット（月¥5,813）は日割りせず毎月満額、リネンは単価表からの計算、清掃は自分たちで行っていて支払いが無いため¥0です（人に頼むようになれば、その分だけ利益は下がります）。リネン（全期間）は、請求書や支払いとまだ突き合わせが済んでいません。`,
     `初期投資は台帳に記帳した額で、開業前（6月まで）の家賃とインターネット代（2026年1月〜6月）を含みます。7月分の家賃・ネットは満額で7月の運営費です。請求書・通帳と照合済みなのは電気工事（¥1,167,100）と家賃の一部だけで、改装工事・家具などの多くは原本の確認が済んでいません。`,
-    `口座の記帳は${esc(d.cash.bank_date)}まで。`,
+    `口座の残高を通帳と合わせたのは${esc(d.cash.bank_date)}まで。`,
   ].map(s=>`<li>${s}</li>`).join("");
 }
 

@@ -88,5 +88,20 @@ class Merge(unittest.TestCase):
             self.assertEqual(self.run_js(page, None)["cash"], 1, page)
 
 
+class CashNote(unittest.TestCase):
+    """個人口座から移した分を台帳につけたら、口座の残高が通帳そのものではないと書く（2026-12-30）"""
+    def note(self, page, cash):
+        js = re.search(r"^const cashBase=.*?^  return .*?\n", (ROOT / page).read_text(), re.S | re.M).group(0)
+        code = 'const yen=v=>"¥"+v.toLocaleString();' + js + f'\nconsole.log(mixNote({json.dumps({"generated": "2026-12-30 09:00", "cash": cash})}))'
+        return subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout
+
+    def test_moved(self):
+        for page in PAGES:
+            a = self.note(page, {"bank_date": "2026/11/30", "moved": 336310, "moved_dates": ["2026/12/30"]})
+            self.assertIn("11/30 の通帳の額に、そのあと（12/30）の入金と出金の差し引き ¥336,310 を足した額です。預かり中は 12/30 時点", a)
+            b = self.note(page, {"bank_date": "2026/11/30"})
+            self.assertIn("口座は 11/30 時点、預かり中は 12/30 時点", b); self.assertNotIn("足した額", b)
+
+
 if __name__ == "__main__":
     unittest.main()
