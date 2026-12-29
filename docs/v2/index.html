@@ -375,7 +375,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
     <div data-w="6">
       <div class="bars" id="m-bars" aria-hidden="true"></div>
       <div class="barlbl" id="m-barlbl" aria-hidden="true"></div>
-      <p class="small" style="margin-top:6px">棒の上の数字＝その月の営業利益。斜線は予約済みの分だけの見込み。</p>
+      <p class="small" style="margin-top:6px">棒の上の数字＝その月の営業利益。斜線は速報の月と、予約済みの分だけの見込み。</p>
     </div>
     <div class="sec" data-w="6">
       <h2 class="h2">要点</h2>
@@ -460,7 +460,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
     <div class="row-between"><h1 class="h1">お金</h1><p class="chip" id="c-date"></p></div>
     <div class="greencard" data-w="5">
       <svg class="wave" width="220" height="120" viewBox="0 0 220 120" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.2" aria-hidden="true"><path d="M0 30c25-18 45-18 70 0s45 18 70 0 45-18 70 0M0 54c25-18 45-18 70 0s45 18 70 0 45-18 70 0M0 78c25-18 45-18 70 0s45 18 70 0 45-18 70 0"/></svg>
-      <div><p class="lbl">手元のお金（現預金）</p><p class="num" style="font-size:46px;line-height:1.1" id="c-own"></p></div>
+      <div><p class="lbl">手元のお金（現預金）</p><p class="num" style="font-size:46px;line-height:1.1" id="c-own"></p><p id="c-mix" style="font-size:12px;line-height:1.7;color:#F3EFE4;margin-top:8px"></p></div>
       <div class="two">
         <div><p class="lbl">海庭の口座</p><p class="num" style="font-size:22px" id="c-bank"></p></div>
         <div><p class="lbl">預かり中</p><p class="num" style="font-size:22px" id="c-held"></p></div>
@@ -560,7 +560,10 @@ const mo=k=>`${+k.slice(5)}月`, ym=k=>`${k.slice(0,4)}年${+k.slice(5)}月`, ym
 const md=s=>`${+s.slice(5,7)}/${+s.slice(8,10)}`;
 // 旧版（../index.html）と同じ条件・同じ注記。届いたら両方を直す
 const FEE_NOW=0.155, RENT_NOW=70000, RENT_OLD=65000, NET_FEE=5813;
-const UTIL="電気は9月分・水道は8月分までしか届いていないため、9〜11月の利益は高めです。";
+const UTIL="経費に入れた電気は9月分まで・水道は8月分までです。それより後の分は記帳前のため、9月以降の利益は高めです。";
+const PRE="経費の記帳と確認が終わっていない速報です。利益は高めに出ます。利回り・回収率・累計には入れていません。";
+const pendingTk=t=>(t.line||[]).filter(i=>!i.in_ledger&&i.status!=="口座払い"&&i.status!=="精算済み").reduce((a,i)=>a+i.amount,0); // 領収書は届いたが、まだ帳簿に入っていない立替
+const mixNote=(d)=>d.generated.slice(0,10)>d.cash.bank_date.replaceAll("/","-")?`口座は ${d.cash.bank_date.slice(5)} 時点、預かり中は ${d.generated.slice(5,10).replace("-","/")} 時点の額です。${d.cash.bank_date.slice(5)} より後に口座から出たお金（家賃など）はまだ引いていないため、実際より多く見えます。`:"";
 const stayNote=ms=>{const n=ms.reduce((a,m)=>a+(m.bookings||0)-(m.stays||0),0); return n>0?`月末に滞在中の${n}組は、泊まった夜の分だけ売上と泊数に入り、1組の平均と人数別の表には入っていません。`:""};
 function total(ms){
   const s=k=>ms.reduce((a,m)=>a+(m[k]||0),0);
@@ -597,7 +600,7 @@ addEventListener("hashchange",route); route();
 
 function render(d){
   const DONE=d.months.filter(m=>m.status==="実績"), T=total(DONE), last=DONE[DONE.length-1], init=d.initial.total;
-  const A=d.months.filter(m=>m.status!=="実績");
+  const A=d.months.filter(m=>m.status!=="実績"&&m.status!=="速報"), PR=d.months.filter(m=>m.status==="速報");
   $("stamp").textContent=`${mo(last.month)}末までの実績`;
   $("foot").textContent=`更新 ${d.generated} ／ 開業 ${d.opening}`;
 
@@ -606,7 +609,7 @@ function render(d){
   const annualRaw=(T.net-variable)*365/T.days-(RENT_OLD+NET_FEE)*12;
   const annual=(T.gross*(1-FEE_NOW)-variable)*365/T.days-(RENT_NOW+NET_FEE)*12, remain=Math.max(init-T.profit,0)/annual;
   $("h-profit").textContent=yen(T.profit);
-  $("h-span").textContent=`${ymd(d.opening)} 開業 〜 ${mo(last.month)}末（${T.days}日間）`;
+  $("h-span").textContent=`${ymd(d.opening)} 開業 〜 ${mo(last.month)}末（${T.days}日間）${PR.length?`。${PR.map(m=>mo(m.month)).join("・")}は速報（「収支」）`:""}`;
   $("h-meter").style.width=Math.min(pay*100,100)+"%";
   $("h-init").textContent=`初期投資 ${yen(init)} のうち`;
   $("h-pay").textContent=`${pct(pay,1)} 回収`;
@@ -626,7 +629,7 @@ function render(d){
   $("h-note").textContent=`${UTIL}回収率・利回り・回収までの見込みも、その分よく見えています。年換算利回りと回収見込みは、Airbnb手数料15.5%・家賃月7万円で計算した目安です。`;
 
   /* ---------- 収支 ---------- */
-  const MS=DONE.concat(A.slice(0,1)), max=Math.max(...MS.map(m=>Math.abs(m.profit)),1);
+  const MS=DONE.concat(PR,A.slice(0,1)), max=Math.max(...MS.map(m=>Math.abs(m.profit)),1);
   $("m-pills").innerHTML=`<button type="button" data-m="all">全期間</button>`+MS.map(m=>`<button type="button" data-m="${m.month}">${mo(m.month)}</button>`).join("");
   $("m-bars").innerHTML=MS.map(m=>`<div><p>${Math.round(m.profit/1000)}千</p><i data-m="${m.month}" class="${m.status!=="実績"?"plan ":""}${m.profit<0?"neg":""}" style="height:${Math.max(6,Math.round(110*Math.abs(m.profit)/max))}px"></i></div>`).join("");
   $("m-barlbl").innerHTML=MS.map(m=>`<p>${mo(m.month)}</p>`).join("");
@@ -650,9 +653,9 @@ function render(d){
     document.querySelectorAll("#m-bars i").forEach(i=>i.classList.toggle("on",all?false:i.dataset.m===k));
     document.querySelectorAll("#m-table [data-m]").forEach(c=>c.classList.toggle("sel",!all&&c.dataset.m===k));
     $("m-lbl").textContent=all?"開業からの営業利益":`${mo(k)}の営業利益`;
-    $("m-chip").textContent=all?`開業〜${mo(last.month)}末`:plan?(m.status==="今月"?"今月・途中":"予約済み"):"実績"; $("m-chip").className="chip "+(plan?"y":"g");
+    $("m-chip").textContent=all?`開業〜${mo(last.month)}末`:plan?(m.status==="今月"?"今月・途中":m.status==="速報"?"速報":"予約済み"):"実績"; $("m-chip").className="chip "+(plan?"y":"g");
     $("m-profit").textContent=yen(m.profit);
-    $("m-note").textContent=all?`${T.days}日間 ・ 営業利益率 ${pct(T.profit/T.gross)}`:plan?"予約済みの分だけで計算した見込み":(k===d.opening.slice(0,7)?`${+d.opening.slice(8)}日 開業 ・ ${m.days}日間`:`${m.days}日間`);
+    $("m-note").textContent=all?`${T.days}日間 ・ 営業利益率 ${pct(T.profit/T.gross)}`:plan?(m.status==="速報"?PRE:"予約済みの分だけで計算した見込み"):(k===d.opening.slice(0,7)?`${+d.opening.slice(8)}日 開業 ・ ${m.days}日間`:`${m.days}日間`);
     // 要点：推移の小グラフ（実績の月）と前月比
     const idx=all||plan?-1:DONE.findIndex(x=>x.month===k), prev=idx>0?DONE[idx-1]:null;
     const delta=(f,isPt)=>{if(!prev) return ""; const a=f(m),b=f(prev); if(!b) return "";
@@ -743,10 +746,11 @@ function render(d){
   /* ---------- お金 ---------- */
   const tk=d.tatekae, U=d.unconfirmed_total||0, own=C.bank+C.held, net=own-tkOpen;
   $("c-date").textContent=`口座は ${C.bank_date.slice(5)} まで記帳`;
-  $("c-own").textContent=yen(own); $("c-bank").textContent=yen(C.bank); $("c-held").textContent=yen(C.held);
+  $("c-mix").textContent=mixNote(d); $("c-own").textContent=yen(own); $("c-bank").textContent=yen(C.bank); $("c-held").textContent=yen(C.held);
   const r=(l,v,c="")=>`<div class="${c}"><p>${l}</p><p class="num">${v}</p></div>`;
   $("c-net").innerHTML=r("手元のお金",yen(own),"key")+r("立替の未精算（これから払い戻す）","−"+yen(tkOpen))+r("差し引き",yen(net),"total")
     +(C.incoming?r(`このあと届くAirbnbの入金（${C.incoming_dates.map(md).join("・")}）`,yen(C.incoming)):"")
+    +(pendingTk(tk)?r("記帳前の立替（領収書の自動読み取り・差し引きには未算入）",yen(pendingTk(tk))):"")
     +(U?r("用途確認中（立替の精算なら差し引きが増える）",yen(U)):"");
   $("c-cashnotes").innerHTML=[
     `海庭の口座の残高は ${esc(C.bank_date)} の取引まで記帳した通帳の金額です。`,
@@ -807,7 +811,7 @@ function render(d){
     `実績は開業日（${esc(d.opening)}）から${ym(last.month)}末まで。7月の売上は${DONE[0].days}日分ですが、家賃とインターネットは7月も満額です。夏休み（7〜8月）を含むため、年換算の数字は冬の閑散期が入ると下がる見込みです。`,
     `年換算利回りと回収見込みは、Airbnb手数料を全予約15.5%、家賃を2027年1月からの月¥70,000に置き換えて計算した目安です。`,
     `一度きりの大きな支出を含む月があります：7月 トイレ修理 ¥51,920／8月 掃除機などの備品 ¥45,108／10月 使い捨て歯ブラシ2000セット ¥30,800（数年分を一括で計上）と玄関の電子錠 ¥11,386。`,
-    `電気・水道はLINEで届いた領収書の分だけ入っています（電気は9月分まで・水道は8月分まで）。それより後の分が届くまで、9月以降の利益は高めに出ます。ガスは支払った月の経費です。`,
+    `経費に入れた電気は9月分まで、水道は8月分までです。それより後の分を記帳するまで、9月以降の利益は高めに出ます。ガスは支払った月の経費です。`,
     `Airbnbの手数料は9/16以降の予約から3%→15.5%に上がりました。家賃（月¥65,000）とインターネット（月¥5,813）は日割りせず毎月満額、リネンは単価表からの計算、清掃は10月から1回¥2,500です。リネン（全期間）と10月以降の清掃は、請求書や支払いとまだ突き合わせが済んでいません。`,
     `初期投資は台帳に記帳した額で、開業前（6月まで）の家賃とインターネット代（2026年1月〜6月）を含みます。7月分の家賃・ネットは満額で7月の運営費です。請求書・通帳と照合済みなのは電気工事（¥1,167,100）と家賃の一部だけで、改装工事・家具などの多くは原本の確認が済んでいません。`,
     `口座の記帳は${esc(d.ledger_until)}まで。`,
@@ -833,17 +837,16 @@ function history(daily,exps){
     <polyline points="${pts}" fill="none" stroke="#1C4433" stroke-width="1.8"/>${marks}${lbl}</svg>`;
 }
 
-// 予約まわりは live.json（Airbnb同期のたびに更新）で上書きする。お金の確定値（実績月・台帳・立替・現預金）は data.json のまま
-const mergeLive=(d,l)=>{ if(!l||!l.months) return d; const by=Object.fromEntries(l.months.map(m=>[m.month,m]));
-  const seen=new Set(); d.months=d.months.map(m=>{seen.add(m.month);return by[m.month]?Object.assign({},m,by[m.month]):m});
-  l.months.forEach(m=>{ if(!seen.has(m.month)) d.months.push(m) }); d.months.sort((a,b)=>a.month<b.month?-1:1);
-  ["on_books","heatmap","rank","views","experiments"].forEach(k=>{ if(l[k]!==undefined) d[k]=l[k] }); d.live_generated=l.generated; return d };
+// live.json（Airbnb同期のたびに mini が作る・1日3回）で、新しい月・現預金・立替・泊まった人・集客を最新にする（2026-12-30〜）。
+// data.json＝最後に監査を通した版。監査を通した月・初期投資・人数帯は必ずこちらを使い、それより後の終わった月は「速報」＝利回りや累計に入れない
+const mergeLive=(d,l)=>{ if(!l||!l.tatekae) return d; const B=Object.fromEntries(d.months.filter(m=>m.status==="実績").map(m=>[m.month,m]));
+  return Object.assign({},d,l,{initial:d.initial,bands:d.bands,months:l.months.map(m=>B[m.month]||(m.status==="実績"?Object.assign({},m,{status:"速報"}):m))}) };
 const getJSON=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 const getLive=u=>getJSON(u).catch(()=>null);
 let BASE=null, LIVE_AT=null;
 const load=first=>Promise.all([BASE?Promise.resolve(BASE):getJSON("../data.json"),getLive("../live.json?t="+Date.now())]).then(([b,l])=>{
   if(!first&&l&&l.generated===LIVE_AT) return; BASE=b; LIVE_AT=l&&l.generated;
-  render(mergeLive(JSON.parse(JSON.stringify(b)),l)); route(); const f=$("foot"); if(f&&l) f.textContent+=` ／ 予約 ${l.generated}（自動で更新）` })
+  render(mergeLive(JSON.parse(JSON.stringify(b)),l)); route(); const f=$("foot"); if(f&&l&&l.tatekae) f.textContent+=`（1日3回 自動で更新・実績の月は確認後に手動）` })
 load(true)
   .catch(e=>{document.querySelector(".app").insertAdjacentHTML("beforeend",`<div class="err">数字を読み込めませんでした（${esc(e.message)}）。少し待って開き直してください。</div>`)});
 setInterval(()=>load(false).catch(()=>{}),300000); document.addEventListener("visibilitychange",()=>{if(!document.hidden)load(false).catch(()=>{})});

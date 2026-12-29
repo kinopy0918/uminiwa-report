@@ -464,7 +464,10 @@ function decorate(){
 
 let D, DONE, T;
 // 電気は9月分・水道は8月分まで届いている（届いたらここと下の注記を直す）
-const UTIL="電気は9月分・水道は8月分までしか届いていないため、9〜11月の利益は高めです。";
+const UTIL="経費に入れた電気は9月分まで・水道は8月分までです。それより後の分は記帳前のため、9月以降の利益は高めです。";
+const PRE="経費の記帳と確認が終わっていない速報です。利益は高めに出ます。利回り・回収率・累計には入れていません。";
+const pendingTk=t=>(t.line||[]).filter(i=>!i.in_ledger&&i.status!=="口座払い"&&i.status!=="精算済み").reduce((a,i)=>a+i.amount,0); // 領収書は届いたが、まだ帳簿に入っていない立替
+const mixNote=(d)=>d.generated.slice(0,10)>d.cash.bank_date.replaceAll("/","-")?`口座は ${d.cash.bank_date.slice(5)} 時点、預かり中は ${d.generated.slice(5,10).replace("-","/")} 時点の額です。${d.cash.bank_date.slice(5)} より後に口座から出たお金（家賃など）はまだ引いていないため、実際より多く見えます。`:"";
 // 月末にまだ滞在中の組（売上と泊数には泊まった夜の分だけ入り、組数の平均・人数別には入らない）
 const stayNote=ms=>{const n=ms.reduce((a,m)=>a+(m.bookings||0)-(m.stays||0),0); return n>0?`月末に滞在中の${n}組は、泊まった夜の分だけ売上と泊数に入り、1組の平均と人数別の表には入っていません。`:""};
 function total(ms){
@@ -578,7 +581,7 @@ function renderStatic(){
   const C=d.cash;
   if(C){
     const own=C.bank+C.held, tkOpen=d.tatekae.people.reduce((a,p)=>a+Math.max(p.open,0),0), net=own-tkOpen, U=d.unconfirmed_total||0, uIf=v=>U?`／用途確認中の ${yen(U)} が立替の精算なら ${yen(v)}`:"";
-    $("cash-lead").textContent=`海庭の口座の残高は ${esc(C.bank_date)} の取引まで記帳した通帳の金額です。`;
+    $("cash-lead").textContent=`海庭の口座の残高は ${esc(C.bank_date)} の取引まで記帳した通帳の金額です。${mixNote(d)}`;
     $("cash").innerHTML=[
       ["海庭の口座",yen(C.bank),`${esc(C.bank_date)} 時点`],
       ["預かり中",yen(C.held),"キノシタの口座に届いたAirbnb入金のうち、まだ海庭の口座に移していない額"],
@@ -588,6 +591,7 @@ function renderStatic(){
       ["差し引き",yen(net),`現預金−未精算。${C.incoming?`届く予定の入金を足すと ${yen(net+C.incoming)}`:""}${uIf(net+U)}`],
     ].map(fig).join("");
     $("cash-notes").innerHTML=[
+      ...(pendingTk(d.tatekae)?[`このほかに、領収書が届いていてまだ帳簿に入っていない立替が ${yen(pendingTk(d.tatekae))} あります（自動読み取り・確認前）。「立替の未精算」と「差し引き」には入っていません。`]:[]),
       `Airbnbの売上はいったんキノシタの個人口座に入り、まとめて海庭の口座に移しています。そのため「預かり中」の額があります。`,
       `「預かり中」＝Airbnbの送金のうち着金日を過ぎた合計から、海庭の口座に入ったAirbnbの売上を引いた額です。着金予定日より早く届いて移し終えた分は「入金予定」から外します。`,
       ...(d.unconfirmed_total?[`海庭の口座から出た ${yen(d.unconfirmed_total)} は用途を確認中です。口座の残高からは引かれていますが、経費にも立替の精算にも入れていません。`]:[]),
@@ -661,9 +665,9 @@ function renderStatic(){
   ].map(s=>`<li>${s}</li>`).join("");
 
   // この先
-  const A=d.months.filter(m=>m.status!=="実績").slice(0,4);
-  $("ahead-lead").textContent=`${d.generated.slice(0,10)}時点で入っている予約だけの数字です。これから予約が増えます。`;
-  $("ahead").innerHTML=A.map(m=>`<div class="fig"><span class="k">${ym(m.month)}<span class="chip ${m.status==="今月"?"run":""}">${m.status==="今月"?"今月・途中":"予約済み"}</span></span><span class="v">${man(m.gross)}</span><span class="s">${m.nights}泊・${m.bookings}組・手取り${man(m.net)}</span></div>`).join("");
+  const A=d.months.filter(m=>m.status!=="実績").slice(0,4), PR=A.filter(m=>m.status==="速報");
+  $("ahead-lead").textContent=`${d.generated.slice(0,10)}時点で入っている予約だけの数字です。これから予約が増えます。${PR.length?`${PR.map(m=>mo(m.month)).join("・")}は${PRE}`:""}`;
+  $("ahead").innerHTML=A.map(m=>`<div class="fig"><span class="k">${ym(m.month)}<span class="chip ${m.status==="今月"?"run":""}">${m.status==="今月"?"今月・途中":m.status==="速報"?"速報":"予約済み"}</span></span><span class="v">${man(m.gross)}</span><span class="s">${m.nights}泊・${m.bookings}組・手取り${man(m.net)}</span></div>`).join("");
 
   // 集客
   const v=d.views;
@@ -720,7 +724,7 @@ function renderStatic(){
     `実績は開業日（${esc(d.opening)}）から${ym(last)}末まで。7月の売上は${ms[0].days}日分ですが、家賃とインターネットは7月も満額です。夏休み（7〜8月）を含むため、年換算の数字は冬の閑散期が入ると下がる見込みです。`,
     `年換算利回りと回収見込みは、Airbnb手数料を全予約15.5%、家賃を2027年1月からの月¥70,000に置き換えて計算した目安です。`,
     `一度きりの大きな支出を含む月があります：7月 トイレ修理 ¥51,920／8月 掃除機などの備品 ¥45,108／10月 使い捨て歯ブラシ2000セット ¥30,800（数年分を一括で計上）と玄関の電子錠 ¥11,386。`,
-    `電気・水道はLINEで届いた領収書の分だけ入っています（電気は9月分まで・水道は8月分まで）。それより後の分が届くまで、9月以降の利益は高めに出ます。ガスは支払った月の経費です。`,
+    `経費に入れた電気は9月分まで、水道は8月分までです。それより後の分を記帳するまで、9月以降の利益は高めに出ます。ガスは支払った月の経費です。`,
     `Airbnbの手数料は9/16以降の予約から3%→15.5%に上がりました。家賃（月¥65,000）とインターネット（月¥5,813）は日割りせず毎月満額、リネンは単価表からの計算、清掃は10月から1回¥2,500です。リネン（全期間）と10月以降の清掃は、請求書や支払いとまだ突き合わせが済んでいません。`,
     `初期投資は台帳に記帳した額で、開業前（6月まで）の家賃とインターネット代（2026年1月〜6月）を含みます。7月分の家賃・ネットは満額で7月の運営費です。請求書・通帳と照合済みなのは電気工事（¥1,167,100）と家賃の一部だけで、改装工事・家具などの多くは原本の確認が済んでいません。`,
     `口座の記帳は${esc(d.ledger_until)}まで。`,
@@ -760,17 +764,16 @@ function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.sli
   document.querySelectorAll("[data-view]").forEach(a=>a.classList.toggle("on",a.dataset.view===v));
   window.scrollTo(0,0);}
 window.addEventListener("hashchange",show); show();
-// 予約まわりは live.json（Airbnb同期のたびに更新）で上書きする。お金の確定値（実績月・台帳・立替・現預金）は data.json のまま
-const mergeLive=(d,l)=>{ if(!l||!l.months) return d; const by=Object.fromEntries(l.months.map(m=>[m.month,m]));
-  const seen=new Set(); d.months=d.months.map(m=>{seen.add(m.month);return by[m.month]?Object.assign({},m,by[m.month]):m});
-  l.months.forEach(m=>{ if(!seen.has(m.month)) d.months.push(m) }); d.months.sort((a,b)=>a.month<b.month?-1:1);
-  ["on_books","heatmap","rank","views","experiments"].forEach(k=>{ if(l[k]!==undefined) d[k]=l[k] }); d.live_generated=l.generated; return d };
+// live.json（Airbnb同期のたびに mini が作る・1日3回）で、新しい月・現預金・立替・泊まった人・集客を最新にする（2026-12-30〜）。
+// data.json＝最後に監査を通した版。監査を通した月・初期投資・人数帯は必ずこちらを使い、それより後の終わった月は「速報」＝利回りや累計に入れない
+const mergeLive=(d,l)=>{ if(!l||!l.tatekae) return d; const B=Object.fromEntries(d.months.filter(m=>m.status==="実績").map(m=>[m.month,m]));
+  return Object.assign({},d,l,{initial:d.initial,bands:d.bands,months:l.months.map(m=>B[m.month]||(m.status==="実績"?Object.assign({},m,{status:"速報"}):m))}) };
 const getJSON=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 const getLive=u=>getJSON(u).catch(()=>null);
 let BASE=null, LIVE_AT=null;
 const load=first=>Promise.all([BASE?Promise.resolve(BASE):getJSON("data.json"),getLive("live.json?t="+Date.now())]).then(([b,l])=>{
   if(!first&&l&&l.generated===LIVE_AT) return; BASE=b; LIVE_AT=l&&l.generated;
-  render(mergeLive(JSON.parse(JSON.stringify(b)),l)); const f=$("foot"); if(f&&l) f.textContent+=` ／ 予約 ${l.generated}（自動で更新）` })
+  render(mergeLive(JSON.parse(JSON.stringify(b)),l)); const f=$("foot"); if(f&&l&&l.tatekae) f.textContent+=`（1日3回 自動で更新・実績の月は確認後に手動）` })
 load(true)
   .catch(e=>{$("stamp").innerHTML=`<span class="err">数字を読み込めませんでした（${esc(e.message)}）</span>`});
 setInterval(()=>load(false).catch(()=>{}),300000); document.addEventListener("visibilitychange",()=>{if(!document.hidden)load(false).catch(()=>{})});

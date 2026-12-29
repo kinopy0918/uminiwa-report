@@ -2,8 +2,6 @@
 出さないもの: 個人名・取引先名・口座の個別の動き・注文番号（unconfirmed は件数と金額だけ）。
 使い方: python3 make_public.py <非公開data.json> <docs/data.json>"""
 import json, sys
-src, dst = sys.argv[1], sys.argv[2]
-d = json.load(open(src))
 keep = ("month", "status", "days", "nights", "bookings", "occupancy", "adr", "gross", "fee", "net",
         "rent", "internet", "linen", "cleaning", "other_cost", "cost", "profit")
 def mask_tatekae(t):
@@ -19,24 +17,37 @@ def mask_tatekae(t):
     return t
 
 
-months = []
-for m in d["months"]:
-    x = d["detail"].get(m["month"], {})
-    row = {k: m[k] for k in keep}
-    row.update({k: x.get(k) for k in ("stays", "net_per_turnover", "guests", "bands", "views", "view_days", "bookings_made", "cvr", "rank_avg")})
-    months.append(row)
-out = {
-    "generated": d["generated"], "opening": d["opening"], "ledger_until": d["ledger_until"],
-    "initial": d["initial"],                     # 科目別の合計のみ（取引先名なし）
-    "months": months,
-    "bands": d["bands"],
-    "views": d["views"],
-    "rank": d["rank"],
-    "experiments": [{k: e.get(k) for k in ("id", "title", "status", "started", "planned", "days", "verdict", "detail", "judge_on", "owner")} for e in d["experiments"]],
-    "tatekae": mask_tatekae(d["tatekae"]),
-    "cash": d.get("cash"),
-    "guests": d.get("guests"),  # 国・人数・年代の集計のみ（名前・予約コードなし）
-    "heatmap": d.get("heatmap"),  # 明日から30日の検索順位と相場比（倍率）だけ
-    "unconfirmed_total": sum(u["amount"] for u in d.get("unconfirmed", [])),
-}
-json.dump(out, open(dst, "w"), ensure_ascii=False, indent=1)
+def public(d, shown=None):
+    """shown＝内容の文章を出してよい領収書（監査済みの版に載っているもの）。None なら全部出す。
+    領収書の文章は自動読み取りなので、店名・個人名が混ざる。新しいものは監査まで伏せる（2026-12-30）"""
+    months = []
+    for m in d["months"]:
+        x = d["detail"].get(m["month"], {})
+        row = {k: m[k] for k in keep}
+        row.update({k: x.get(k) for k in ("stays", "net_per_turnover", "guests", "bands", "views", "view_days", "bookings_made", "cvr", "rank_avg")})
+        months.append(row)
+    tk = mask_tatekae(d["tatekae"])
+    if shown is not None:
+        for i in tk["line"] or []:
+            if i["what"] not in shown:
+                i["what"] = "（内容は確認後に表示）"
+    return {
+        "generated": d["generated"], "opening": d["opening"], "ledger_until": d["ledger_until"],
+        "initial": d["initial"],                     # 科目別の合計のみ（取引先名なし）
+        "months": months,
+        "on_books": d.get("on_books"),
+        "bands": d["bands"],
+        "views": d["views"],
+        "rank": d["rank"],
+        "experiments": [{k: e.get(k) for k in ("id", "title", "status", "started", "planned", "days", "verdict", "detail", "judge_on", "owner")} for e in d["experiments"]],
+        "tatekae": tk,
+        "cash": d.get("cash"),
+        "guests": d.get("guests"),  # 国・人数・年代の集計のみ（名前・予約コードなし）
+        "heatmap": d.get("heatmap"),  # 明日から30日の検索順位と相場比（倍率）だけ
+        "unconfirmed_total": sum(u["amount"] for u in d.get("unconfirmed", [])),
+    }
+
+
+if __name__ == "__main__":
+    src, dst = sys.argv[1], sys.argv[2]
+    json.dump(public(json.load(open(src))), open(dst, "w"), ensure_ascii=False, indent=1)
