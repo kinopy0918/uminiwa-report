@@ -35,6 +35,20 @@ class Receipt(unittest.TestCase):
         self.assertIn("洗剤", json.dumps(make_public.public(src(), shown={"洗剤"}), ensure_ascii=False))
 
 
+class Audited(unittest.TestCase):
+    """監査ずみの版(data.json)を作るとき：指定した月より後は「実績」にしない・新しい領収書の文は許した分だけ出す"""
+    def test_until_and_mask(self):
+        import make_public
+        d = src(); d["months"].insert(0, dict(d["months"][0], month="2026-11"))
+        d["tatekae"]["line"].append({"payer": "樹下", "what": "秘密の協会", "amount": 1})
+        base = {"tatekae": {"line": [{"what": "洗剤"}]}}
+        out = make_public.audited(d, base, "2026-11", [])
+        self.assertEqual([(m["month"], m["status"]) for m in out["months"]], [("2026-11", "実績"), ("2026-12", "今月")])
+        s = json.dumps(out, ensure_ascii=False)
+        self.assertIn("洗剤", s); self.assertNotIn("秘密の協会", s)
+        self.assertIn("秘密の協会", json.dumps(make_public.audited(d, base, "2026-11", ["秘密の協会"]), ensure_ascii=False))
+
+
 class Merge(unittest.TestCase):
     """利回りなどの元になる「実績」は監査を通した月だけ。新しい月は最新の数字を「速報」で出す"""
     def run_js(self, page, live):

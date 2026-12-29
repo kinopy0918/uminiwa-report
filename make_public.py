@@ -1,6 +1,6 @@
 """非公開の data.json から、公開ページに出してよい数字だけを抜いて docs/data.json を作る。
 出さないもの: 個人名・取引先名・口座の個別の動き・注文番号（unconfirmed は件数と金額だけ）。
-使い方: python3 make_public.py <非公開data.json> <docs/data.json>"""
+使い方: python3 make_public.py <非公開data.json> <docs/data.json> <監査を通した最後の月 2026-11> [出してよい領収書の内容文 …]"""
 import json, sys
 keep = ("month", "status", "days", "nights", "bookings", "occupancy", "adr", "gross", "fee", "net",
         "rent", "internet", "linen", "cleaning", "other_cost", "cost", "profit")
@@ -48,6 +48,16 @@ def public(d, shown=None):
     }
 
 
+def audited(d, base, until, extra):
+    """監査ずみの版。until（例 2026-11）より後の月は「実績」にしない。領収書の文は、前の版にあるものと extra だけ出す（2026-12-30 監査）"""
+    out = public(d, shown={i["what"] for i in base["tatekae"]["line"] or []} | set(extra))
+    for m in out["months"]:
+        if m["month"] > until and m["status"] == "実績":
+            m["status"] = "今月"
+    return out
+
+
 if __name__ == "__main__":
-    src, dst = sys.argv[1], sys.argv[2]
-    json.dump(public(json.load(open(src))), open(dst, "w"), ensure_ascii=False, indent=1)
+    src, dst, until, *extra = sys.argv[1:]
+    out = audited(json.load(open(src)), json.load(open(dst)), until, extra)
+    json.dump(out, open(dst, "w"), ensure_ascii=False, indent=1)
