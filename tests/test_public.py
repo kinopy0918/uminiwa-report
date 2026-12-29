@@ -7,7 +7,7 @@ PAGES = ("docs/index.html", "docs/v2/index.html")
 
 def src():
     row = {k: 0 for k in ("days", "nights", "bookings", "occupancy", "adr", "gross", "fee", "net", "rent", "internet",
-                          "linen", "cleaning", "other_cost", "cost", "profit")}
+                          "linen", "cleaning", "utility", "misc", "other_cost", "cost", "profit")}
     return {"generated": "g", "opening": "o", "ledger_until": "l", "initial": {}, "bands": [], "views": {}, "rank": {},
             "months": [dict(row, month="2026-12", status="実績", market={"diff": 1}, secret="x")], "detail": {"2026-12": {"stays": 6}},
             "experiments": [], "on_books": {"stays": 1}, "cash": {"bank": 1}, "guests": {}, "heatmap": {},
@@ -33,6 +33,24 @@ class Receipt(unittest.TestCase):
         import make_public
         self.assertNotIn("洗剤", json.dumps(make_public.public(src(), shown=set()), ensure_ascii=False))
         self.assertIn("洗剤", json.dumps(make_public.public(src(), shown={"洗剤"}), ensure_ascii=False))
+
+
+class Split(unittest.TestCase):
+    """光熱費と消耗品ほかを分けて出す。足すと元の合計（利益の計算に使う other_cost）に戻ること"""
+    def test_published_data_adds_up(self):
+        for f in ("data.json", "live.json"):
+            for m in json.loads((ROOT / "docs" / f).read_text())["months"]:
+                self.assertEqual((m.get("utility") or 0) + (m.get("misc") or 0), m["other_cost"], f + m["month"])
+
+    def test_pages_show_both(self):
+        for page in PAGES:
+            s = (ROOT / page).read_text()
+            self.assertNotIn("光熱・消耗品ほか", s)
+            self.assertNotIn("請求がまだ", s)  # 請求の有無は台帳から分からない（2026-12-30 監査）
+            self.assertNotRegex(s, "まだ届いていない|未着")  # 10月分の電気は 12/15 に受領ずみだった
+            self.assertIn("7月の電気・ガスは、開業前の分として初期投資に入っています", s)
+            for w in ('["光熱費","utility"', '["消耗品ほか","misc"', '["光熱費",-', '["消耗品ほか",-', 'utility:s("utility")', 'misc:s("misc")'):
+                self.assertIn(w, s, page)
 
 
 class Audited(unittest.TestCase):

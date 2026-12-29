@@ -3,7 +3,7 @@
 使い方: python3 make_public.py <非公開data.json> <docs/data.json> <監査を通した最後の月 2026-11> [出してよい領収書の内容文 …]"""
 import json, sys
 keep = ("month", "status", "days", "nights", "bookings", "occupancy", "adr", "gross", "fee", "net",
-        "rent", "internet", "linen", "cleaning", "other_cost", "cost", "profit")
+        "rent", "internet", "linen", "cleaning", "utility", "misc", "other_cost", "cost", "profit")
 def mask_tatekae(t):
     """公開ページでは立替者をカタカナの苗字にする（2026-11-15 本人「カタカナで身内だけ」）。店名は出さない"""
     kana = t.get("kana", {})
