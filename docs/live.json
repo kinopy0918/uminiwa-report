@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29 13:35",
+ "generated": "2026-12-29 19:35",
  "months": [
   {
    "month": "2026-12",
@@ -35,20 +35,20 @@
   {
    "month": "2027-01",
    "days": 31,
-   "nights": 5,
-   "bookings": 4,
-   "occupancy": 0.16129032258064516,
-   "adr": 36240.0,
-   "gross": 181200,
-   "fee": 28086,
-   "net": 153114,
+   "nights": 4,
+   "bookings": 3,
+   "occupancy": 0.12903225806451613,
+   "adr": 36250.0,
+   "gross": 145000,
+   "fee": 22475,
+   "net": 122525,
    "rent": 70000,
    "internet": 5813,
-   "linen": 18359,
-   "cleaning": 12500,
+   "linen": 13145,
+   "cleaning": 10000,
    "other_cost": 0,
-   "cost": 106672,
-   "profit": 46442,
+   "cost": 98958,
+   "profit": 23567,
    "status": "予約済み",
    "ledger_complete": false,
    "market": {
@@ -344,10 +344,10 @@
   }
  ],
  "on_books": {
-  "stays": 21,
-  "nights": 26,
-  "gross": 981300.0,
-  "net": 835198.0
+  "stays": 20,
+  "nights": 25,
+  "gross": 945100.0,
+  "net": 804609.0
  },
  "heatmap": {
   "days": [
@@ -456,7 +456,8 @@
      "ratio": 1.03
     },
     {
-     "pos": "booked"
+     "pos": "booked",
+     "ratio": null
     },
     {
      "pos": "24",
@@ -568,7 +569,8 @@
      "ratio": 1.02
     },
     {
-     "pos": "booked"
+     "pos": "booked",
+     "ratio": null
     },
     {
      "pos": "28",
@@ -680,7 +682,8 @@
      "ratio": 0.92
     },
     {
-     "pos": "booked"
+     "pos": "booked",
+     "ratio": null
     },
     {
      "pos": "12",
