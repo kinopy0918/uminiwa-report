@@ -182,7 +182,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--track)}
 .seg a{min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:14px;color:var(--sub);text-decoration:none}
 .seg a[aria-current="page"]{background:var(--card);color:var(--green);font-weight:700}
-#d-pl,#d-plan{width:100%} #d-plan th{white-space:normal} #d-pl td:first-child{white-space:normal}
+#d-pl,#d-plan{width:100%} #d-plan th{white-space:normal} #d-plan th.grp{text-align:left;background:none;color:var(--ink);font-weight:600;font-size:13px;padding-top:24px} #d-pl td:first-child{white-space:normal}
 
 /* PC（960px以上）：メニューを左に、中身を12列の格子に並べる。data-w＝何列ぶん使うか。スマホは上のまま */
 @media (min-width:960px){
@@ -480,7 +480,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
       </div>
     </div>
     <div class="sec" id="d-plansec">
-      <h2 class="h2">月末ごとの配当の見込み（1人あたり）</h2>
+      <h2 class="h2">月末ごとの見込み（手取り・残るお金・配当）</h2>
       <div class="tblwrap"><table class="t" id="d-plan"></table></div>
     </div>
     <div class="panel pl" id="d-calc"></div>
@@ -583,8 +583,14 @@ const divCalc=V=>{const x=V.next,m=mo(x.month);
 const divPl=V=>[["手取り","net",""],["家賃","rent","−"],["インターネット","internet","−"],["リネン","linen","−"],["光熱費（見込み）","utility","−"],["消耗品ほか（見込み）","misc","−"],["営業利益","profit","p"]]
     .map(([k,key,f])=>[k,...[V.pl,V.pl_avg].map(c=>f==="−"?minus(c[key]):yen(c[key])),f])
   .concat([[`${mo(V.next.month)}末に残るお金`,yen(V.next.left),yen(V.next_avg.left),""],["配当の合計",yen(V.next.total),yen(V.next_avg.total),""],["1人あたりの配当",yen(V.next.each),yen(V.next_avg.each),"p"]]);
-const divPlan=(V,n)=>`<thead><tr><th>月末</th><th>残るお金</th><th>予約済みだけ</th><th>参考：3か月平均</th></tr></thead><tbody>`+
-  V.plan.map(x=>`<tr><td>${x.month.slice(0,4)}年${mo(x.month)}</td><td${n}>${yen(x.left)}</td><td${n}><b>${x.each?yen(x.each):"なし"}</b></td><td${n}>${x.each_avg?yen(x.each_avg):"なし"}</td></tr>`).join("")+`</tbody>`;
+const divRef=V=>{const r=V.ref.map(mo);return r.length>1?`${r[0].replace("月","")}〜${r[r.length-1]}`:(r[0]||"直近")};
+const divPlan=(V,n)=>{
+  const row=(x,net,left,each)=>`<tr><td>${x.month.slice(0,4)}年${mo(x.month)}</td><td${n}>${yen(net)}</td><td${n}>${yen(left)}</td><td${n}><b>${each?yen(each):"なし"}</b></td></tr>`;
+  const grp=t=>`<tr><th colspan="4" class="grp">${t}</th></tr>`;
+  return `<thead><tr><th>月末</th><th>その月の手取り</th><th>月末に残るお金</th><th>1人の配当</th></tr></thead><tbody>`+
+    grp("いま入っている予約だけの場合")+V.plan.map(x=>row(x,x.net,x.left,x.each)).join("")+
+    grp(`${divRef(V)}の平均（月 ${yen(V.avg_net)}）まで予約が入った場合`)+V.plan.map(x=>row(x,x.net_avg,x.left_avg,x.each_avg)).join("")+`</tbody>`;
+};
 const divPaid=(V,n)=>V.paid.filter(x=>x.name===n).reduce((a,x)=>a+x.amount,0);
 const divNotes=(V,at)=>[
   `月末に、立替を払い戻したあとのお金が${V.keep/10000}万円以上残っていれば、${V.keep/10000}万円を超えた分を${V.n}人で等分して振り込みます。1円未満は口座に残します。`,
@@ -594,8 +600,10 @@ const divNotes=(V,at)=>[
   `リネン代は、2026年12月の分まで支払い済みです。そのあとの分は、使用額の見積もりで引いています。`,
   `領収書待ちの立替（2026年1・2・4・5月の電気代など）は入っていません。記帳すると、配当はその分減ります。`,
   `「預かり中」のお金（キノシタの口座に届いたAirbnbの売上）も含めています。配当は、海庭の口座に移してから振り込みます。`,
-  `先の月ほど予約がまだ少ないため、「予約済みだけ」の額は低く出ます。予約が入るたびに増えます。前の月の配当は、振り込んだものとして引いています。`,
-  `「参考：3か月平均」は、来月からの手取りが少なくとも直近3か月の平均（${yen(V.pl_avg.net)}）になり、全額が月内に届いた場合の仮の額です。今月は、残りの日数の分だけ増えるものとして計算します。開業が2026年7月で、前の年の同じ月の数字がまだないため、季節による違いは入れていません。`,
+  `「その月の手取り」は、その月に泊まる予約の売上から、Airbnbの手数料を引いた額です。入金はチェックインの翌日以降なので、月末近くの宿泊分は、次の月の「残るお金」に入ります。`,
+  `「月末に残るお金」は、前の月末の残りから、払った配当と、家賃・リネン代・光熱費などを引き、その月に届く入金を足した額です。${V.keep/10000}万円を超えた分を${V.n}人で分けます。`,
+  `先の月ほど予約がまだ少ないため、「いま入っている予約だけの場合」の額は低く出ます。予約が入るたびに増えます。`,
+  `「${divRef(V)}の平均まで予約が入った場合」は、毎月の手取りが少なくとも${divRef(V)}の平均（${yen(V.avg_net)}）になり、全額が月内に届いたときの仮の額です。増える予約のリネン代は引いています。今月は、残りの日数の分だけ増えるものとして計算します。開業が2026年7月で、前の年の同じ月の数字がまだないため、季節による違いは入れていません。`,
 ];
 function total(ms){
   const s=k=>ms.reduce((a,m)=>a+(m[k]||0),0);
@@ -831,7 +839,7 @@ function render(d){
     $("d-calc").innerHTML=divCalc(DV).map(([l,v,c])=>r(l,v,c)).join("");
     $("d-plan").innerHTML=divPlan(DV,' class="n"');
     $("d-plh").textContent=`${m}の収益と配当の見込み`;
-    $("d-pl").innerHTML=`<thead><tr><th></th><th>予約済みだけ</th><th>参考：3か月平均</th></tr></thead><tbody>`+
+    $("d-pl").innerHTML=`<thead><tr><th></th><th>いまの予約だけ</th><th>${divRef(DV)}の平均並み</th></tr></thead><tbody>`+
       divPl(DV).map(([k,a,b,f])=>`<tr${f==="p"?' class="sum"':""}><td>${k}</td><td class="n">${a}</td><td class="n">${b}</td></tr>`).join("")+`</tbody>`;
     $("d-paid").innerHTML=DV.paid.length?`<div class="tblwrap"><table class="t"><thead><tr><th>振込日</th><th style="text-align:left">受け取った人</th><th>金額</th></tr></thead><tbody>${DV.paid.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td style="text-align:left">${esc(x.name)}</td><td class="n">${yen(x.amount)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="lead">まだありません。</p>`;
     $("d-notes").innerHTML=divNotes(DV,d.generated).map(x=>`<li>${esc(x)}</li>`).join("");

@@ -134,5 +134,15 @@ class Dividend(unittest.TestCase):
         self.assertEqual(num(rows[k + 2][1]) // 4, num(rows[k + 3][1]))
 
 
+    def test_plan_table_shows_sales_left_and_dividend_for_both_cases(self):
+        block = re.search(r"^// 配当（額の計算.*?^];\n", (ROOT / PAGES[0]).read_text(), re.S | re.M).group(0)
+        js = 'const yen=n=>(n<0?"−":"")+"¥"+Math.round(Math.abs(n)).toLocaleString("ja-JP"),mo=k=>`${+k.slice(5)}月`;' + block
+        V = dict(self.V, ref=["2026-09", "2026-10", "2026-11"], avg_net=256804, plan=[{"month": "2027-01", "net": 122525, "net_avg": 256804, "left": 332019, "each": 8004, "left_avg": 454846, "each_avg": 38711}])
+        html = subprocess.run(["node", "-e", js + f"\nconsole.log(divPlan({json.dumps(V)},''))"], capture_output=True, text=True, check=True).stdout
+        rows = re.findall(r"<tr><td>2027年1月</td><td>(.*?)</td><td>(.*?)</td><td><b>(.*?)</b></td></tr>", html)
+        self.assertEqual(rows, [("¥122,525", "¥332,019", "¥8,004"), ("¥256,804", "¥454,846", "¥38,711")])
+        self.assertIn("9〜11月の平均（月 ¥256,804）まで予約が入った場合", html)
+
+
 if __name__ == "__main__":
     unittest.main()
