@@ -263,7 +263,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
 .view p:empty::before,.view .lead:empty::before{content:"\00a0"}
 </style>
 </head>
-<body>
+<body class="loading first">
 
 <main class="app">
   <header class="top">
@@ -777,11 +777,11 @@ const getLive=u=>getJSON(u).catch(()=>null);
 let BASE=null, LIVE_AT=null;
 const load=first=>Promise.all([BASE?Promise.resolve(BASE):getJSON("../data.json"),getLive("../live.json?t="+Date.now())]).then(([b,l])=>{
   if(!first&&l&&l.generated===LIVE_AT) return; BASE=b; LIVE_AT=l&&l.generated;
-  const m=mergeLive(JSON.parse(JSON.stringify(b)),l); try{localStorage.setItem(SHAPE,JSON.stringify(m))}catch(e){}
+  const m=mergeLive(JSON.parse(JSON.stringify(b)),l); try{sessionStorage.setItem(SHAPE,JSON.stringify(m))}catch(e){}
   render(m); busy(false); document.body.classList.remove("first"); if(first) route(); const f=$("foot"); if(f&&l&&l.tatekae) f.textContent+=`（1日3回 自動で更新・実績の月は確認後に手動）` })
-// 前回の数字の「形」だけを使って、読み込み中の枠を表示後と同じ高さ・行数にする（数字は .loading で隠す）
+// 前回（同じタブで開いたとき）の数字の「形」だけを使って、読み込み中の枠を表示後と同じ高さ・行数にする（数字は .loading で隠す）
 const SHAPE="umi-shape-1", busy=b=>{document.body.classList.toggle("loading",b);document.querySelector("main").setAttribute("aria-busy",b)};
-busy(true); try{const s=localStorage.getItem(SHAPE); if(s) render(JSON.parse(s)); else document.body.classList.add("first")}catch(e){try{localStorage.removeItem(SHAPE)}catch(_){}}
+busy(true); try{const s=sessionStorage.getItem(SHAPE); if(s){render(JSON.parse(s)); SELM=null; document.body.classList.remove("first")}}catch(e){try{sessionStorage.removeItem(SHAPE)}catch(_){}}
 load(true)
   .catch(e=>{document.querySelector(".app").querySelector(".top").insertAdjacentHTML("afterend",`<div class="err" role="alert">数字を読み込めませんでした（${esc(e.message)}）。少し待って開き直してください。</div>`)});
 setInterval(()=>load(false).catch(()=>{}),300000); document.addEventListener("visibilitychange",()=>{if(!document.hidden)load(false).catch(()=>{})});
