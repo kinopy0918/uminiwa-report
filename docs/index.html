@@ -18,7 +18,6 @@
   --bg:#ffffff; --side:#fafbfc; --card:#ffffff; --ink:#0d253d; --ink-2:#273951; --muted:#64748d; --faint:#8792a2; --line:#e3e8ee;
   --accent:#533afd; --accent-2:#b9b9f9; --accent-soft:#f0eeff; --good:#0e8a5f; --good-soft:#e3f6ee; --bad:#df1b41; --bad-soft:#fde8ec;
   --track:#f1f4f8; --seg:#eef2f7; --seg-on:#ffffff;
-  --shadow:0 2px 5px rgba(50,50,93,.06),0 1px 1px rgba(0,0,0,.04);
   --font:"Inter","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -26,51 +25,45 @@
 
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;background:var(--side);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
-.logo{display:flex;align-items:center;gap:10px;padding:2px 10px 18px;font-weight:700;font-size:15px}
-.logo i{width:22px;height:22px;border-radius:6px;background:var(--accent);display:inline-block}
+.side{position:sticky;top:0;height:100vh;background:var(--side);border-right:1px solid var(--line);padding:16px 16px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:8px;padding:2px 8px 16px;font-weight:700;font-size:15px}
 .logo small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.04em}
-.side a{color:var(--muted);text-decoration:none;font-weight:500;padding:7px 10px;border-radius:6px;font-size:13.5px}
+.side a{color:var(--muted);text-decoration:none;font-weight:500;padding:8px 8px;border-radius:6px;font-size:13.5px}
 .side a:hover{background:var(--track);color:var(--ink)}
 .side a.on{background:var(--accent-soft);color:var(--accent)}
-.side .foot{margin-top:auto;font-size:11.5px;color:var(--faint);padding:10px}
-.topbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1200px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.side .foot{margin-top:auto;font-size:11.5px;color:var(--faint);padding:8px}
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .topbar h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
 .topbar .meta{display:block;font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0}
-.seg{display:inline-flex;gap:2px;padding:3px;border-radius:8px;background:var(--seg);overflow-x:auto;max-width:100%}
-.seg button{font:inherit;font-size:13px;font-weight:500;color:var(--muted);background:transparent;border:0;border-radius:6px;padding:5px 12px;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,color .15s ease}
-.seg button:hover{color:var(--ink)}
-.seg button:active{transform:scale(.97)}
-.seg button[aria-pressed="true"]{background:var(--seg-on);color:var(--ink);box-shadow:0 1px 2px rgba(13,37,61,.12)}
-.seg button:focus-visible,.side a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.content{max-width:1200px;margin:0 auto;padding:22px 28px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.side a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.content{max-width:1200px;margin:0 auto;padding:24px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}
 .row.even{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:1060px){.row,.row.even{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}}
-@media (max-width:620px){.topbar-in{padding:10px 16px}.content{padding:16px 16px 48px}}
-.block{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:18px 20px 20px;min-width:0}
-.block h2{margin:0 0 2px;font-size:15px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+@media (max-width:620px){.topbar-in{padding:8px 16px}.content{padding:16px 16px 48px}}
+.block{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 16px 16px;min-width:0}
+.block h2{margin:0 0 2px;font-size:15px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .block h2 .no{display:none}
 .block h3{font-size:13.5px;font-weight:600;margin:0 0 4px}
-.lead{color:var(--muted);font-size:12.5px;margin:0 0 14px}
-#sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lead{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+#sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media (max-width:900px){#sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#sum .fig{border:1px solid var(--line);border-radius:8px;padding:12px 14px 8px}
+#sum .fig{border:1px solid var(--line);border-radius:8px;padding:16px 16px 8px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
 .fig{display:grid;gap:1px;align-content:start;min-width:0}
-.fig .k{font-size:12px;color:var(--muted);font-weight:500;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.fig .k{font-size:12px;color:var(--muted);font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .fig .v{font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--ink)}
 .fig .s{font-size:11.5px;color:var(--faint);line-height:1.5}
 .fig.key .v{color:var(--accent)}
-.fig svg.sp{width:100%;height:36px;display:block;margin-top:6px}
-.delta{font-size:11px;font-weight:600;padding:0 7px;border-radius:99px;white-space:nowrap}
+.fig svg.sp{width:100%;height:36px;display:block;margin-top:8px}
+.delta{font-size:11px;font-weight:600;padding:0 8px;border-radius:99px;white-space:nowrap}
 .delta.up{background:var(--good-soft);color:var(--good)} .delta.dn{background:var(--bad-soft);color:var(--bad)}
 .bar{height:6px;background:var(--track);border-radius:99px;margin:8px 0 2px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
-.flow{display:grid;gap:8px}
-.flow-row{display:grid;grid-template-columns:8.5em 1fr 7em;gap:12px;align-items:center;font-size:13px}
+.flow{display:grid;gap:8px;margin-top:8px}
+.flow-row{display:grid;grid-template-columns:8.5em 1fr 7em;gap:8px;align-items:center;font-size:13px}
 .flow-row .track{height:16px;background:var(--track);border-radius:4px;position:relative;overflow:hidden}
 .flow-row .track i{position:absolute;top:0;bottom:0;border-radius:4px;transition:left .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)}
 .flow-row .amt{text-align:right;font-variant-numeric:tabular-nums}
@@ -78,12 +71,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 @media (max-width:520px){.flow-row{grid-template-columns:6.5em 1fr 6.2em;font-size:12px;gap:8px}}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px;min-width:600px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left;padding-left:0}
 thead th{font-size:11.5px;color:var(--muted);font-weight:500;text-transform:none}
 td{font-variant-numeric:tabular-nums;color:var(--ink-2)}
 td:first-child{color:var(--ink)}
-td.grp{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;padding-top:18px}
+td.grp{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;padding-top:16px}
 tr.sum td{font-weight:600;color:var(--ink)}
 th.sel,td.sel{background:var(--accent-soft)}
 .neg{color:var(--bad)!important} .pos{color:var(--good)!important}
@@ -93,38 +86,38 @@ table.hm th{font-size:11px;font-weight:500;color:var(--muted);line-height:1.2}
 table.hm th.rl{width:auto;min-width:0;padding:0 8px 0 0;text-align:right;color:var(--ink);font-size:12.5px;position:sticky;left:0;background:var(--card);z-index:1}
 table.hm th.sat{color:#256abf;font-weight:700} table.hm th.sun{color:var(--bad)}
 table.hm td.bk{background:#d5d9df;color:var(--ink-2)} table.hm td.out{background:var(--track);color:var(--faint)} table.hm td.na{color:#c9ced6}
-.hm-t{font-size:13px;margin:14px 0 4px;color:var(--ink)}
-.hm-lg{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:12px;margin:0 0 6px}
+.hm-t{font-size:13px;margin:16px 0 4px;color:var(--ink)}
+.hm-lg{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12px;margin:0 0 8px}
 .hm-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
 .two>div{min-width:0}
 .chip{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--track);color:var(--muted);white-space:nowrap}
-.chip.good{background:var(--good-soft);color:var(--good)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.run{background:var(--accent-soft);color:var(--accent)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.run{background:var(--accent-soft);color:var(--accent)}
 td.wrap{white-space:normal;min-width:16em;text-align:left;line-height:1.55}
 #exps td{vertical-align:top}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:4px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px}
 svg text{fill:var(--faint);font-family:var(--font);font-size:11px}
-dl.gloss{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0;font-size:12.5px}
+dl.gloss{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:12.5px}
 dl.gloss dt{font-weight:600} dl.gloss dd{margin:0;color:var(--muted)}
-.notes{font-size:12px;color:var(--muted);display:grid;gap:5px;margin:14px 0 0;padding-left:1.2em}
+.notes{font-size:12px;color:var(--muted);display:grid;gap:4px;margin:16px 0 0;padding-left:1.2em}
 .err{color:var(--bad)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-@media print{.side,.topbar .seg{display:none}.app{display:block}.block{break-inside:avoid;box-shadow:none}}
+@media print{.side,.topbar .pick{display:none}.app{display:block}.block{break-inside:avoid}}
 .view[hidden]{display:none!important}
 .view{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .mtabs{display:none}
-@media (max-width:820px){.mtabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 2px}.mtabs a{flex:none;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:99px;background:var(--track)}.mtabs a.on{background:var(--accent-soft);color:var(--accent)}}
-#sum{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:820px){.mtabs{display:flex;gap:8px;overflow-x:auto;padding:0 0 2px}.mtabs a{flex:none;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:8px 16px;border-radius:99px;background:var(--track)}.mtabs a.on{background:var(--accent-soft);color:var(--accent)}}
+#sum{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 @media (max-width:1320px){#sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:620px){#sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#sum .fig{padding:10px 12px 6px}
+#sum .fig{padding:8px 16px 8px}
 #sum .fig{grid-template-columns:minmax(0,1fr)} #sum .fig .k{position:relative} #sum .fig .delta{position:absolute;right:-4px;top:26px}
 #sum .fig .v{font-size:21px}
 #sum .fig svg.sp{height:26px;margin-top:4px}
-#s-sum .lead{margin-bottom:10px}
+#s-sum .lead{margin-bottom:8px}
 #invest{grid-template-columns:minmax(0,1fr);gap:0}
-#invest .fig{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+#invest .fig{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 #invest .fig:last-child{border-bottom:0}
 #invest .fig .k{grid-column:1;grid-row:1;font-size:13px;color:var(--ink-2)}
 #invest .fig .v{grid-column:2;grid-row:1;font-size:19px;text-align:right}
@@ -132,23 +125,23 @@ dl.gloss dt{font-weight:600} dl.gloss dd{margin:0;color:var(--muted)}
 #s-chart svg{width:100%;height:auto;max-height:260px}
 #invest .fig .s{display:none}
 #invest .fig.key .s,#invest .fig:nth-child(4) .s{display:block}
-#invest .fig{padding:7px 0}
+#invest .fig{padding:8px 0}
 #v-overview .row{align-items:start}
 .row.tri{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.95fr)}
 @media (max-width:1320px){.row.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.row.tri #s-chart{grid-column:1/-1}}
 @media (max-width:1060px){.row.tri{grid-template-columns:minmax(0,1fr)}}
 .row.tri .flow-row{grid-template-columns:8.6em 1fr 6.5em;gap:8px;font-size:12.5px}
-#ahead{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#ahead{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (max-width:900px){#ahead{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#ahead .fig{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+#ahead .fig{border:1px solid var(--line);border-radius:8px;padding:8px 16px}
 #ahead .fig .v{font-size:20px}
-#s-ahead .lead{margin-bottom:10px}
-#v-overview .lead{margin-bottom:10px}
+#s-ahead .lead{margin-bottom:8px}
+#v-overview .lead{margin-bottom:8px}
 .pick{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-weight:500}
-.pick select{font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);background-color:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 32px 6px 10px;appearance:none;cursor:pointer;box-shadow:0 1px 2px rgba(13,37,61,.06);min-width:210px;
+.pick select{font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);background-color:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 32px 8px 8px;appearance:none;cursor:pointer;min-width:210px;
   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 .pick select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.btn{font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px;white-space:nowrap}
+.btn{font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;white-space:nowrap}
 .btn:hover{background:var(--accent-soft)}
 #tk{grid-template-columns:repeat(4,minmax(0,1fr))}
 #cash{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -162,85 +155,85 @@ dl.gloss dt{font-weight:600} dl.gloss dd{margin:0;color:var(--muted)}
 #v-tatekae .row{align-items:start}
 #tk-month td small{font-size:11px}
 #init-month tfoot td{border-top:1px solid var(--ink);font-weight:600}
-#init-month td,#init-month th{padding:7px 8px;font-size:12.5px}
+#init-month td,#init-month th{padding:8px 8px;font-size:12.5px}
 #tk-month tfoot td{border-top:1px solid var(--ink);font-weight:600}
 
 /* ===== スマホ（620px以下） ===== */
 @media (max-width:620px){
   body{font-size:13.5px}
-  .topbar-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:8px 14px 6px;align-items:center}
+  .topbar-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 8px;padding:8px 16px 8px;align-items:center}
   .topbar h1{font-size:16px}
   .topbar .meta{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .topbar h1{min-width:0}
   .pick span{display:none}
-  .pick select{min-width:0;font-size:12.5px;padding:5px 26px 5px 8px;max-width:46vw}
-  .mtabs{grid-column:1/-1;margin:0 -14px;padding:2px 14px 4px}
-  .mtabs a{padding:5px 11px;font-size:12.5px}
-  .content{padding:12px 12px 40px;gap:12px}
-  .block{padding:14px 14px 16px;border-radius:10px}
+  .pick select{min-width:0;font-size:12.5px;padding:4px 24px 4px 8px;max-width:46vw}
+  .mtabs{grid-column:1/-1;margin:0 -16px;padding:2px 16px 4px}
+  .mtabs a{padding:4px 8px;font-size:12.5px}
+  .content{padding:16px 16px 40px;gap:8px}
+  .block{padding:16px 16px 16px;border-radius:10px}
   .block h2{font-size:14.5px;flex-wrap:wrap}
-  .lead{font-size:12px;margin-bottom:10px}
-  .figs{gap:12px}
+  .lead{font-size:12px;margin-bottom:8px}
+  .figs{gap:8px}
   .fig .v{font-size:20px}
   #sum{gap:8px}
-  #sum .fig{padding:9px 10px 5px}
+  #sum .fig{padding:8px 8px 4px}
   #sum .fig .v{font-size:19px}
   #sum .fig svg.sp{height:22px}
   .fig .k{flex-wrap:wrap;row-gap:2px}
-  #ahead .fig .k{display:grid;gap:3px;justify-items:start}
+  #ahead .fig .k{display:grid;gap:4px;justify-items:start}
   #ahead .fig .v{font-size:18px}
   table{font-size:12px}
-  th,td{padding:7px 6px}
+  th,td{padding:8px 8px}
   thead th{font-size:11px}
   /* 列の多い表は先頭列を固定して横スクロール */
   .scroll{position:relative;-webkit-overflow-scrolling:touch}
   .scroll table td:first-child,.scroll table th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
-  .scroll.wide::before{content:"← 横にスクロールできます →";display:block;font-size:11px;color:var(--faint);margin-bottom:4px}
   /* 大事な列が切れないように */
   #tk-people,#tk-equity,#ahead-table{min-width:0!important}
   #tk-equity td:nth-child(3){white-space:normal;font-size:11px;min-width:7em}
   #tk-equity th:nth-child(4),#tk-equity td:nth-child(4){display:none}
-  .flow-row{grid-template-columns:6em 1fr 5.8em;font-size:12px;gap:6px}
-  .btn{font-size:11.5px;padding:3px 8px}
+  .flow-row{grid-template-columns:6em 1fr 5.8em;font-size:12px;gap:8px}
+  .btn{font-size:11.5px;padding:4px 8px}
   dl.gloss{grid-template-columns:1fr;gap:2px 0}
-  dl.gloss dd{margin-bottom:6px}
+  dl.gloss dd{margin-bottom:8px}
 }
 
 /* アイコン */
 svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
-.side a{display:flex;align-items:center;gap:10px}
+.side a{display:flex;align-items:center;gap:8px}
 .side a svg.i{width:17px;height:17px;opacity:.85}
-.mtabs a{display:inline-flex;align-items:center;gap:5px}
+.mtabs a{display:inline-flex;align-items:center;gap:4px}
 .mtabs a svg.i{width:14px;height:14px}
 .block h2{align-items:center}
-.hic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);margin-right:2px;flex:none}
-.hic svg.i{width:16px;height:16px}
 .block h2{justify-content:flex-start}
 .block h2 > .btn,.block h2 > .lead{margin-left:auto}
-.kl{display:inline-flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.ic{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--accent-soft);color:var(--accent);flex:none}
-.ic svg.i{width:14px;height:14px}
-.ic.good{background:var(--good-soft);color:var(--good)}
-.ic.warn{background:#fff3e6;color:#c2410c}
+.kl{display:inline-flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .fig .v{margin-top:4px}
-#invest .ic{width:22px;height:22px}
-@media (max-width:620px){.hic{width:24px;height:24px;border-radius:7px}.hic svg.i{width:14px;height:14px}.ic{width:20px;height:20px;border-radius:6px}.ic svg.i{width:12px;height:12px}.kl{gap:5px}}
+@media (max-width:620px){.kl{gap:4px}}
 .exps{display:grid;gap:8px}
-.exp{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:start;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.exp{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:start;border:1px solid var(--line);border-radius:8px;padding:8px 16px}
 .exp .num{display:grid;place-items:center;width:24px;height:24px;border-radius:99px;background:var(--accent);color:#fff;font-size:12px;font-weight:600}
-.exp .num.next{background:var(--track);color:var(--muted)}
-.exp .num.next svg.i{width:13px;height:13px}
+.exp.next{grid-template-columns:minmax(0,1fr)!important}
 .exp .body{display:grid;gap:2px;min-width:0}
 .exp .body b{font-size:13.5px;font-weight:600}
 .exp .body small{font-size:12px;color:var(--muted);line-height:1.5}
 .exp .meta{font-size:11.5px;color:var(--faint)}
-@media (max-width:620px){.exp{grid-template-columns:22px minmax(0,1fr);}.exp>.chip{grid-column:2;justify-self:start}}
+@media (max-width:620px){.exp{grid-template-columns:22px minmax(0,1fr);}.exp>:is(.chip,.meta){grid-column:2;justify-self:start}}
+
+/* 読み込み中：前回と同じ形・行数の灰色の枠を出す（数字は隠す）。初めて開いたときは形が分からないので、そろうまで中身を出さない（途中で動かさない） */
+.first .view{visibility:hidden}
+.loading .view :not(h1):not(h2):not(h3):not(.err){color:transparent!important}
+.loading .view :is(.num,.v,.s,.k,.small,.lead,.lbl,.notes li,.amt,td){background:var(--track)!important;border-radius:4px}
+.loading .view :is(h1,h2,h3){color:var(--ink)!important}
+.loading .view svg,.loading .view i,.loading .view .chip,.loading .view .delta{visibility:hidden}
+.loading .view{pointer-events:none}
+.view p:empty::before,.view .lead:empty::before{content:"\00a0"}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side" aria-label="メニュー">
-  <div class="logo"><i></i><span>海庭<small>UMINIWA · BEPPU</small></span></div>
+  <div class="logo"><span>海庭<small>UMINIWA · BEPPU</small></span></div>
   <a href="#overview" data-view="overview" class="on">概要</a>
   <a href="#monthly" data-view="monthly">月ごとの収支</a>
   <a href="#tatekae" data-view="tatekae">現預金と立替</a>
@@ -273,7 +266,6 @@ svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
   </section>
   <section class="block" id="s-flow">
     <h2><span class="no">02</span><span id="flow-title">お金の流れ</span></h2>
-    <p class="lead">売上から何を引いて、いくらが営業利益として残ったか。</p>
     <div class="flow" id="flow"></div>
   </section>
   <section class="block" id="s-inv">
@@ -291,7 +283,7 @@ svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
   <div class="view" id="v-monthly">
   <section class="block" id="s-pl">
     <h2>月ごとの収支（明細）</h2>
-    <p class="lead">損益と運営の指標を月ごとに並べた明細。上で選んだ月の列に色がつきます。<span id="pl-note"></span></p>
+    <p class="lead"><span id="pl-note"></span></p>
     <div class="scroll wide"><table id="pl"></table></div>
   </section>
   </div>
@@ -303,14 +295,13 @@ svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
     <ul class="notes" id="cash-notes"></ul>
   </section>
   <section class="block" id="s-tk">
-    <h2>出資と立替<a class="btn" id="tk-link" href="#" target="_blank" rel="noopener">経費スプレッドシートを開く ↗</a></h2>
-    <p class="lead">出資はキノシタ・ハセガワ・クワバラ・カナザワの4名がそれぞれ75万円。備品などの買い物はLINE「海庭｜領収書」に送った領収書から経費に計上し、立て替えた人に口座から精算しています。</p>
+    <h2>出資と立替<a class="btn" id="tk-link" href="#" target="_blank" rel="noopener">経費スプレッドシートを開く</a></h2>
+    <p class="lead">備品などの買い物はLINE「海庭｜領収書」に送った領収書から経費に計上し、立て替えた人に口座から精算しています。</p>
     <div class="figs" id="tk"></div>
   </section>
   <div class="row even">
   <section class="block" id="s-tk-equity">
     <h2>出資者ごとの出資</h2>
-    <p class="lead">4名がそれぞれ¥750,000。</p>
     <div class="scroll"><table id="tk-equity" style="min-width:380px"></table></div>
   </section>
   <section class="block" id="s-tk-people">
@@ -320,7 +311,7 @@ svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
   </section>
   </div>
   <section class="block" id="s-tk-month">
-    <h2>いつ・いくら立て替えたか<span class="lead" style="margin:0">月ごと・立て替えた人ごと</span></h2>
+    <h2>月ごとの立替と精算</h2>
     <p class="lead">立替＝その月に立て替えた額（キノシタの出資75万円は、口座ができる前の支払いに充てた分として古い月から「出資」と表示し、立替から除いています）。精算＝その月に口座から払い戻した額。口座に入れたお金（7月の¥400,000と、現金不足のときの貸付¥100,000）も立替に入っています。未精算の残り＝その月末までの累計で、まだ払い戻していない額。</p>
     <div class="scroll wide"><table id="tk-month"></table></div>
   </section>
@@ -340,11 +331,11 @@ svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
     <div class="figs" id="g-figs"></div>
     <div class="row even" style="margin-top:16px">
       <div style="min-width:0">
-        <h3>どこから来たか（予約した人の居住地）</h3>
+        <h3>予約した人の居住地</h3>
         <div class="scroll"><table id="g-country" style="min-width:0"></table></div>
       </div>
       <div style="min-width:0">
-        <h3>何人で来たか</h3>
+        <h3>1組の人数</h3>
         <div id="g-sizes"></div>
         <h3 style="margin-top:16px">年代・男女</h3>
         <p class="lead" id="g-age" style="margin:0"></p>
@@ -368,15 +359,15 @@ svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
       <p class="lead" id="hm-lead"></p>
       <div id="hm"></div>
     </div>
-    <div class="row even" style="margin-top:20px">
-      <div style="min-width:0"><h3>やったこと</h3><p class="lead" style="margin-bottom:6px">番号はグラフの縦線と同じ。結果は「ページを見た人の数」が変わったかで判定。</p><div class="exps" id="exps-done"></div></div>
-      <div style="min-width:0"><h3>これからやること</h3><p class="lead" style="margin-bottom:6px">1回に1つずつ試して、効果を確かめます。</p><div class="exps" id="exps-next"></div></div>
+    <div class="row even" style="margin-top:16px">
+      <div style="min-width:0"><h3>やったこと</h3><p class="lead" style="margin-bottom:8px">番号はグラフの縦線と同じ。結果は「ページを見た人の数」が変わったかで判定。</p><div class="exps" id="exps-done"></div></div>
+      <div style="min-width:0"><h3>これからやること</h3><div class="exps" id="exps-next"></div></div>
     </div>
   </section>
   </div>
   <div class="view" id="v-initial">
   <section class="block" id="s-init-month">
-    <h2>いつ・何に使ったか<a class="btn" id="init-link" href="#" target="_blank" rel="noopener">初期費用の一覧（スプレッドシート）↗</a></h2>
+    <h2>月ごとの初期投資<a class="btn" id="init-link" href="#" target="_blank" rel="noopener">初期費用の一覧を開く</a></h2>
     <p class="lead" id="init-month-lead"></p>
     <div class="scroll wide"><table id="init-month"></table></div>
   </section>
@@ -413,7 +404,7 @@ const pct=(x,d=0)=>(x*100).toFixed(d)+"%";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ym=k=>`${k.slice(0,4)}年${+k.slice(5)}月`, mo=k=>`${+k.slice(5)}月`;
-const fig=([k,v,s,c,extra=""])=>`<div class="fig ${c||""}"><span class="k"><span class="kl">${iconFor(k)}${k}</span></span><span class="v">${v}</span>${extra}<span class="s">${s||""}</span></div>`;
+const fig=([k,v,s,c,extra=""])=>`<div class="fig ${c||""}"><span class="k"><span class="kl">${k}</span></span><span class="v">${v}</span>${extra}<span class="s">${s||""}</span></div>`;
 const FEE_NOW=0.155, RENT_NOW=70000, RENT_OLD=65000, NET_FEE=5720;
 
 
@@ -448,16 +439,7 @@ const IC={
  scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
 };
 const svgI=(n,cls="")=>IC[n]?`<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`:"";
-// 数字のカードのラベル → アイコンと色（good=緑・warn=橙・なし=青紫）
-const LABEL_IC=[["営業利益の累計","trend","good"],["営業利益","trend","good"],["売上","yen"],["稼働率","bed"],["1泊の平均単価","tag"],["1日あたり売上","sun"],["1組あたり手取り","user"],
- ["初期投資","building"],["回収率","target"],["年換算利回り","percent"],["回収までの見込み","clock"],
- ["海庭の口座","bank"],["預かり中","inbox"],["現預金の合計","wallet","good"],["入金予定","calendar"],["立替の未精算","alert","warn"],["差し引き","scale"],
- ["出資","users"],["泊まった人数","users"],["家族連れ","user"],["海外から","target"],["大人・子ども・乳幼児","users"],["立替の合計","receipt"],["精算済み","check","good"],["未精算の合計","alert","warn"]];
-const iconFor=k=>{const t=String(k).replace(/<[^>]*>/g,""); const h=LABEL_IC.find(([l])=>t.startsWith(l)); return h?`<span class="ic ${h[2]||""}">${svgI(h[1])}</span>`:""};
-const SEC_IC={"s-sum":"dashboard","s-chart":"bar","s-flow":"flow","s-inv":"target","s-ahead":"calendar","s-pl":"table","s-cash":"wallet","s-tk":"coins","s-tk-equity":"users","s-tk-people":"user","s-tk-notes":"info","s-tk-month":"calendar","s-tk-list":"receipt","s-mkt":"eye","s-guests":"users","s-init-month":"building","s-init":"pie","s-notes":"info"};
 function decorate(){
-  document.querySelectorAll("section.block[id]").forEach(sec=>{const h=sec.querySelector("h2"); const n=SEC_IC[sec.id];
-    if(h&&n&&!h.querySelector(".hic")) h.insertAdjacentHTML("afterbegin",`<span class="hic">${svgI(n)}</span>`)});
   const NAV={overview:"dashboard",monthly:"table",tatekae:"wallet",marketing:"eye",initial:"building"};
   document.querySelectorAll("[data-view]").forEach(a=>{if(!a.querySelector("svg")) a.insertAdjacentHTML("afterbegin",svgI(NAV[a.dataset.view]))});
 }
@@ -493,7 +475,7 @@ function render(d){
   const sel=$("period");
   sel.innerHTML=opts.map(([v,l])=>`<option value="${v}">${v==="all"?`全期間（開業〜${mo(last)}末）`:ym(v)}</option>`).join("");
   sel.value=cur;
-  sel.addEventListener("change",()=>{cur=sel.value; try{localStorage.setItem("uminiwa-report-period",cur)}catch(e){} renderPeriod(cur)});
+  sel.onchange=()=>{cur=sel.value; try{localStorage.setItem("uminiwa-report-period",cur)}catch(e){} renderPeriod(cur)};
   renderStatic(); renderPeriod(cur);
   decorate();
 }
@@ -501,14 +483,14 @@ function render(d){
 function renderPeriod(key){
   const all=key==="all", p=all?T:DONE.find(m=>m.month===key), label=all?`全期間（開業〜${mo(DONE[DONE.length-1].month)}末）`:ym(key);
   $("sum-title").textContent=`要点 ― ${label}`;
-  $("sum-lead").textContent=all?`開業から${T.days}日間の実績。小さなグラフは月ごとの推移です。${UTIL}${stayNote(DONE)}`:`${ym(key)}の実績（${p.days}日間）。右上は前月比、グラフの点がこの月です。${key==="2026-07"?UTIL:""}${stayNote([p])}`;
+  $("sum-lead").textContent=all?`開業から${T.days}日間の実績。${UTIL}${stayNote(DONE)}`:`${ym(key)}の実績（${p.days}日間）。右上は前月比、グラフの点がこの月です。${key==="2026-07"?UTIL:""}${stayNote([p])}`;
   // 各数字に、月ごとの推移（小グラフ）と前月比を添える。選んだ月は点で示す
   const idx=all?-1:DONE.findIndex(m=>m.month===key), prev=idx>0?DONE[idx-1]:null;
   const per={gross:m=>m.gross,profit:m=>m.profit,occ:m=>m.occupancy,adr:m=>m.adr,day:m=>m.gross/m.days,npt:m=>m.net_per_turnover||0};
   const delta=(f,isPt)=>{if(!prev) return ""; const a=f(p),b=f(prev); if(!b) return "";
     const d=isPt?(a-b)*100:(a/b-1)*100; const t=isPt?`${d>=0?"+":"−"}${Math.abs(d).toFixed(0)}pt`:`${d>=0?"+":"−"}${Math.abs(d).toFixed(0)}%`;
     return `<span class="delta ${d>=0?"up":"dn"}" title="前月比">${t}</span>`};
-  const tile=(k,v,s,f,c="",isPt=false)=>`<div class="fig ${c}"><span class="k"><span class="kl">${iconFor(k)}${k}</span>${delta(f,isPt)}</span><span class="v">${v}</span><span class="s">${s}</span>${spark(DONE.map(f),idx)}</div>`;
+  const tile=(k,v,s,f,c="",isPt=false)=>`<div class="fig ${c}"><span class="k"><span class="kl">${k}</span>${delta(f,isPt)}</span><span class="v">${v}</span><span class="s">${s}</span>${spark(DONE.map(f),idx)}</div>`;
   $("sum").innerHTML=[
     tile("売上",man(p.gross),`${p.nights}泊`,per.gross),
     tile("営業利益",man(p.profit),`営業利益率 ${p.gross?pct(p.profit/p.gross):"—"}`,per.profit,"key"),
@@ -556,7 +538,7 @@ function renderStatic(){
   ].map(fig).join("");
 
   // 月ごとの収支（グラフ＋表）
-  $("pl-lead").textContent=`${ms.length}か月で売上${man(T.gross)}、営業利益${man(T.profit)}（月平均${man(T.profit/ms.length)}）。${UTIL}`;
+  $("pl-lead").textContent=`${ms.length}か月で売上${man(T.gross)}、営業利益${man(T.profit)}（月平均${man(T.profit/ms.length)}）。`;
   const W=440,H=210,P={l:40,r:8,t:22,b:26}, n=ms.length, gw=(W-P.l-P.r)/n, bw=Math.min(gw*.28,42);
   const top=Math.ceil(Math.max(...ms.map(m=>Math.max(m.net,m.cost)))/100000)*100000||100000;
   const Y=v=>P.t+(1-v/top)*(H-P.t-P.b), base=Y(0);
@@ -652,7 +634,7 @@ function renderStatic(){
     return `<tr><td>${ym(m)}</td>${names.map(n=>`<td>${cellTk((MM[m]||{})[n])}</td>`).join("")}<td><b>${yen(paidM)}</b></td><td>${yen(left)}</td></tr>`}).join("");
   $("tk-month").innerHTML=`<thead><tr><th>月</th>${names.map(n=>`<th>${esc(n)}</th>`).join("")}<th>その月の立替</th><th>未精算の残り</th></tr></thead><tbody>${bodyM}</tbody>`+
     `<tfoot><tr class="sum"><td>合計</td>${ppl.map(p=>`<td>${yen(p.paid-p.equity_in_kind)}<br><small>精算 ${yen(p.settled)}</small></td>`).join("")}<td>${yen(ppl.reduce((a,p)=>a+p.paid-p.equity_in_kind,0))}</td><td>${yen(openAll)}</td></tr></tfoot>`;
-  const st=s=>s==="精算済み"?`<span class="chip good">精算済み</span>`:s==="未精算"?`<span class="chip bad">未精算</span>`:s==="口座払い"?`<span class="chip">口座払い</span>`:`<span class="chip run">${s==="本人の立替に合算"?"キノシタの立替に合算":esc(s)}</span>`;
+  const st=s=>s==="未精算"?`<span class="chip bad">未精算</span>`:s==="本人の立替に合算"?"キノシタの立替に合算":esc(s);
   if(lines){
     $("tk-count").textContent=`${lines.length}件・${yen(lines.reduce((a,i)=>a+i.amount,0))}`;
     $("tk-list").innerHTML=`<thead><tr><th>日付</th><th style="text-align:left">内容</th><th>金額</th><th>立て替えた人</th><th>精算</th><th>台帳</th></tr></thead><tbody>`+
@@ -671,7 +653,7 @@ function renderStatic(){
   // この先
   const A=d.months.filter(m=>m.status!=="実績").slice(0,4), PR=A.filter(m=>m.status==="速報");
   $("ahead-lead").textContent=`${d.generated.slice(0,10)}時点で入っている予約だけの数字です。これから予約が増えます。${PR.length?`${PR.map(m=>mo(m.month)).join("・")}は${PRE}`:""}`;
-  $("ahead").innerHTML=A.map(m=>`<div class="fig"><span class="k">${ym(m.month)}<span class="chip ${m.status==="今月"?"run":""}">${m.status==="今月"?"今月・途中":m.status==="速報"?"速報":"予約済み"}</span></span><span class="v">${man(m.gross)}</span><span class="s">${m.nights}泊・${m.bookings}組・手取り${man(m.net)}</span></div>`).join("");
+  $("ahead").innerHTML=A.map(m=>`<div class="fig"><span class="k">${ym(m.month)}${m.status==="今月"||m.status==="速報"?`<span class="chip run">${m.status==="今月"?"途中":"速報"}</span>`:""}</span><span class="v">${man(m.gross)}</span><span class="s">${m.nights}泊・${m.bookings}組・手取り${man(m.net)}</span></div>`).join("");
 
   // 集客
   const v=d.views;
@@ -706,15 +688,15 @@ function renderStatic(){
   const viewsChg=e=>{const m=String(e.detail||"").match(/閲覧 前\d+日(\d+)\/日→後\d+日(\d+)\/日（([+\-−]?\d+%)/); return m?`ページを見た人 1日${m[1]}人→${m[2]}人（${m[3]}）`:""};
   const doneE=EXP_DONE;
   $("exps-done").innerHTML=doneE.slice().reverse().map(e=>{const [h,t]=splitT(e.title),[vt,vc]=verdict(e),vc2=viewsChg(e),ov=String(e.detail||"").includes("同じ時期に別の変更");
-    return `<div class="exp"><span class="num">${e.no}</span><div class="body"><b>${esc(h)}</b>${t?`<small>${esc(t)}</small>`:""}<div class="meta">${esc(e.started.slice(5).replace("-","/"))}〜${vc2?` ・ ${esc(vc2)}`:""}${ov?` ・ <span style="color:var(--faint)">同じ時期に他の変更あり</span>`:""}</div></div><span class="chip ${vc}">${vt}</span></div>`}).join("");
+    return `<div class="exp"><span class="num">${e.no}</span><div class="body"><b>${esc(h)}</b>${t?`<small>${esc(t)}</small>`:""}<div class="meta">${esc(e.started.slice(5).replace("-","/"))}〜${vc2?` ・ ${esc(vc2)}`:""}${ov?` ・ <span style="color:var(--faint)">同じ時期に他の変更あり</span>`:""}</div></div><span class="${vc==="bad"?"chip bad":"meta"}">${vt}</span></div>`}).join("");
   $("exps-next").innerHTML=d.experiments.filter(e=>e.status==="queued").sort((a,b)=>(a.planned||"").localeCompare(b.planned||"")).map(e=>{const [h,t]=splitT(e.title);
-    return `<div class="exp"><span class="num next">${svgI("calendar")}</span><div class="body"><b>${esc(h)}</b>${t?`<small>${esc(t)}</small>`:""}<div class="meta">${esc((e.planned||"").slice(5).replace("-","/"))}〜 予定${e.owner?` ・ 担当：${esc(e.owner)}`:""}</div></div></div>`}).join("");
+    return `<div class="exp next"><div class="body"><b>${esc(h)}</b>${t?`<small>${esc(t)}</small>`:""}<div class="meta">${esc((e.planned||"").slice(5).replace("-","/"))}〜 予定${e.owner?` ・ 担当：${esc(e.owner)}`:""}</div></div></div>`}).join("");
 
   // 初期投資
   // 初期投資：月×科目
   const IM=d.initial.monthly||{}, imMonths=Object.keys(IM).sort(), cats=Object.keys(d.initial.by_cat);
   $("init-link").href=d.initial.sheet||"#";
-  $("init-month-lead").textContent=`開業前（${ym(imMonths[0]||"2025-09")}〜開業日の前日）に使ったお金を、月ごと・科目ごとに並べたもの。1件ずつの明細（日付・内容・支払先・払った人）は右上のスプレッドシートにあります。`;
+  $("init-month-lead").textContent=`開業前（${ym(imMonths[0]||"2025-09")}〜開業日の前日）の分。1件ずつの明細（日付・内容・支払先・払った人）は右上のスプレッドシートにあります。`;
   const imTot=m=>Object.values(IM[m]||{}).reduce((a,b)=>a+b,0);
   let cum=0;
   $("init-month").innerHTML=`<thead><tr><th>月</th>${cats.map(c=>`<th>${esc(c)}</th>`).join("")}<th>その月の計</th><th>累計</th></tr></thead><tbody>`+
@@ -777,7 +759,11 @@ const getLive=u=>getJSON(u).catch(()=>null);
 let BASE=null, LIVE_AT=null;
 const load=first=>Promise.all([BASE?Promise.resolve(BASE):getJSON("data.json"),getLive("live.json?t="+Date.now())]).then(([b,l])=>{
   if(!first&&l&&l.generated===LIVE_AT) return; BASE=b; LIVE_AT=l&&l.generated;
-  render(mergeLive(JSON.parse(JSON.stringify(b)),l)); const f=$("foot"); if(f&&l&&l.tatekae) f.textContent+=`（1日3回 自動で更新・実績の月は確認後に手動）` })
+  const m=mergeLive(JSON.parse(JSON.stringify(b)),l); try{localStorage.setItem(SHAPE,JSON.stringify(m))}catch(e){}
+  render(m); busy(false); document.body.classList.remove("first"); const f=$("foot"); if(f&&l&&l.tatekae) f.textContent+=`（1日3回 自動で更新・実績の月は確認後に手動）` })
+// 前回の数字の「形」だけを使って、読み込み中の枠を表示後と同じ高さ・行数にする（数字は .loading で隠す）
+const SHAPE="umi-shape-1", busy=b=>{document.body.classList.toggle("loading",b);document.querySelector("main").setAttribute("aria-busy",b)};
+busy(true); try{const s=localStorage.getItem(SHAPE); if(s) render(JSON.parse(s)); else document.body.classList.add("first")}catch(e){try{localStorage.removeItem(SHAPE)}catch(_){}}
 load(true)
   .catch(e=>{$("stamp").innerHTML=`<span class="err">数字を読み込めませんでした（${esc(e.message)}）</span>`});
 setInterval(()=>load(false).catch(()=>{}),300000); document.addEventListener("visibilitychange",()=>{if(!document.hidden)load(false).catch(()=>{})});
