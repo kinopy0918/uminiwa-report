@@ -134,14 +134,29 @@ class Dividend(unittest.TestCase):
         self.assertEqual(num(rows[k + 2][1]) // 4, num(rows[k + 3][1]))
 
 
-    def test_plan_table_shows_sales_left_and_dividend_for_both_cases(self):
+    def test_range_of_dividend_and_yield_low_to_high(self):
+        """配当と利回りを「低い場合〜高い場合」の幅で見せる（2026-12-30 樹下さん）。内訳の表は 手取り→残るお金→配当"""
         block = re.search(r"^// 配当（額の計算.*?^];\n", (ROOT / PAGES[0]).read_text(), re.S | re.M).group(0)
         js = 'const yen=n=>(n<0?"−":"")+"¥"+Math.round(Math.abs(n)).toLocaleString("ja-JP"),mo=k=>`${+k.slice(5)}月`;' + block
-        V = dict(self.V, ref=["2026-09", "2026-10", "2026-11"], avg_net=256804, plan=[{"month": "2027-01", "net": 122525, "net_avg": 256804, "left": 332019, "each": 8004, "left_avg": 454846, "each_avg": 38711}])
-        html = subprocess.run(["node", "-e", js + f"\nconsole.log(divPlan({json.dumps(V)},''))"], capture_output=True, text=True, check=True).stdout
+        V = dict(self.V, ref=["2026-09", "2026-10", "2026-11"], avg_net=256804,
+                 **{"yield": {"months": 2, "equity_each": 750000, "booked": {"sum": 8004, "year": 48024, "rate": 6.4}, "avg": {"sum": 58996, "year": 353976, "rate": 47.0}}},
+                 plan=[{"month": "2027-01", "net": 122525, "net_avg": 256804, "left": 332019, "each": 8004, "left_avg": 454846, "each_avg": 38711},
+                       {"month": "2027-02", "net": 50700, "net_avg": 256804, "left": 192616, "each": 0, "left_avg": 381142, "each_avg": 20285}])
+        run = lambda call: subprocess.run(["node", "-e", js + f"\nconst V={json.dumps(V)};console.log(JSON.stringify({call}))"], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(run("divTop(V)")), [
+            ["年の利回り（想定）", "6.4% 〜 47.0%", "1人の出資 ¥750,000 に対して"],  # 小数1桁（47 でなく 47.0）
+            ["1月末の配当（1人）", "¥8,004 〜 ¥38,711", "4人で ¥32,016 〜 ¥154,844"],
+            ["1月〜2月の2か月の配当（1人）", "¥8,004 〜 ¥58,996", "4人で ¥32,016 〜 ¥235,984"]])  # 年に直した額は出さない（12か月を積み上げる・2026-12-30 監査）
+        self.assertNotIn("1年に直すと", json.loads(run("divCases(V,'')")))
+        bars = json.loads(run("divRange(V)"))
+        self.assertEqual(re.findall(r'left:([\d.]+)%;width:([\d.]+)%.*?rg-v">(.*?)<', bars), [("20.7", "79.3", "¥8,004 〜 ¥38,711"), ("0.0", "52.4", "¥0 〜 ¥20,285")])
+        cases = json.loads(run("divCases(V,'')"))
+        self.assertIn("<td>年の利回り</td><td>6.4%</td><td>47.0%</td>", cases)
+        self.assertIn("<td>2か月の配当（1人）</td><td>¥8,004</td><td>¥58,996</td>", cases)
+        html = json.loads(run("divPlan(V,'')"))
         rows = re.findall(r"<tr><td>2027年1月</td><td>(.*?)</td><td>(.*?)</td><td><b>(.*?)</b></td></tr>", html)
         self.assertEqual(rows, [("¥122,525", "¥332,019", "¥8,004"), ("¥256,804", "¥454,846", "¥38,711")])
-        self.assertIn("9〜11月の平均（月 ¥256,804）まで予約が入った場合", html)
+        self.assertIn("高い場合（毎月の手取りが9〜11月の平均 ¥256,804 以上）", html)
 
 
 if __name__ == "__main__":
