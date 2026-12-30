@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 21:31",
+ "generated": "2026-12-30 21:39",
  "opening": "2026-07-16",
  "ledger_until": "2026-12-30",
  "initial": {
@@ -4343,7 +4343,8 @@
    "before": 0,
    "left": 227998,
    "each": 0,
-   "total": 0
+   "total": 0,
+   "pay": false
   },
   "next": {
    "month": "2027-01",
@@ -4356,8 +4357,9 @@
    "extra": 0,
    "before": 0,
    "left": 332019,
-   "each": 8004,
-   "total": 32016
+   "each": 0,
+   "total": 0,
+   "pay": false
   },
   "next_avg": {
    "month": "2027-01",
@@ -4370,117 +4372,151 @@
    "extra": 122827,
    "before": 0,
    "left": 454846,
-   "each": 38711,
-   "total": 154844
+   "each": 0,
+   "total": 0,
+   "pay": false
+  },
+  "pay_months": [
+   3,
+   6,
+   9,
+   12
+  ],
+  "pay_next": {
+   "month": "2027-03",
+   "income": 577895,
+   "rent": 210000,
+   "internet": 22880,
+   "linen": 58773,
+   "utility": 104783,
+   "misc": 67399,
+   "extra": 0,
+   "before": 0,
+   "left": 371216,
+   "each": 17804,
+   "total": 71216,
+   "pay": true
   },
   "plan": [
    {
     "month": "2027-01",
+    "pay": false,
     "net": 122525,
     "net_avg": 256804,
     "left": 332019,
-    "each": 8004,
+    "each": 0,
     "left_avg": 454846,
-    "each_avg": 38711
+    "each_avg": 0
    },
    {
     "month": "2027-02",
+    "pay": false,
     "net": 50700,
     "net_avg": 256804,
-    "left": 192616,
+    "left": 224632,
     "each": 0,
-    "left_avg": 381142,
-    "each_avg": 20285
+    "left_avg": 535986,
+    "each_avg": 0
    },
    {
     "month": "2027-03",
+    "pay": true,
     "net": 278765,
     "net_avg": 278765,
-    "left": 339200,
-    "each": 9800,
-    "left_avg": 446586,
-    "each_avg": 36646
+    "left": 371216,
+    "each": 17804,
+    "left_avg": 682570,
+    "each_avg": 95642
    },
    {
     "month": "2027-04",
+    "pay": false,
     "net": 79515,
     "net_avg": 256804,
     "left": 243037,
     "each": 0,
     "left_avg": 405208,
-    "each_avg": 26302
+    "each_avg": 0
    },
    {
     "month": "2027-05",
+    "pay": false,
     "net": 32279,
     "net_avg": 256804,
     "left": 144801,
     "each": 0,
-    "left_avg": 407141,
-    "each_avg": 26785
+    "left_avg": 512349,
+    "each_avg": 0
    },
    {
     "month": "2027-06",
+    "pay": true,
     "net": 0,
     "net_avg": 256804,
     "left": 19500,
     "each": 0,
-    "left_avg": 409603,
-    "each_avg": 27400
+    "left_avg": 621951,
+    "each_avg": 80487
    },
    {
     "month": "2027-07",
+    "pay": false,
     "net": 0,
     "net_avg": 256804,
     "left": -105802,
     "each": 0,
     "left_avg": 409604,
-    "each_avg": 27401
+    "each_avg": 0
    },
    {
     "month": "2027-08",
+    "pay": false,
     "net": 22815,
     "net_avg": 256804,
     "left": -212006,
     "each": 0,
-    "left_avg": 407830,
-    "each_avg": 26957
+    "left_avg": 517434,
+    "each_avg": 0
    },
    {
     "month": "2027-09",
+    "pay": true,
     "net": 0,
     "net_avg": 256804,
     "left": -337307,
     "each": 0,
-    "left_avg": 409604,
-    "each_avg": 27401
+    "left_avg": 627036,
+    "each_avg": 81759
    },
    {
     "month": "2027-10",
+    "pay": false,
     "net": 92105,
     "net_avg": 256804,
     "left": -377214,
     "each": 0,
     "left_avg": 410746,
-    "each_avg": 27686
+    "each_avg": 0
    },
    {
     "month": "2027-11",
+    "pay": false,
     "net": 0,
     "net_avg": 256804,
     "left": -502515,
     "each": 0,
-    "left_avg": 409604,
-    "each_avg": 27401
+    "left_avg": 520348,
+    "each_avg": 0
    },
    {
     "month": "2027-12",
+    "pay": true,
     "net": 0,
     "net_avg": 256804,
     "left": -627816,
     "each": 0,
-    "left_avg": 409602,
-    "each_avg": 27400
+    "left_avg": 629950,
+    "each_avg": 82487
    }
   ],
   "pl": {
