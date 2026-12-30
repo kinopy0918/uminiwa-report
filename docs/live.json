@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-30 08:56",
+ "generated": "2026-12-30 09:34",
  "opening": "2026-07-16",
- "ledger_until": "2026-12-23",
+ "ledger_until": "2026-12-30",
  "initial": {
-  "total": 3442928,
+  "total": 3377928,
   "monthly": {
    "2025-09": {
     "消耗品費": 15990,
@@ -62,7 +62,6 @@
    "2026-06": {
     "光熱費": 9134,
     "支払手数料": 260,
-    "地代家賃": 65000,
     "リネン費": 10450,
     "通信費": 5813
    },
@@ -77,7 +76,7 @@
   "by_cat": {
    "修繕費": 1667677,
    "消耗品費": 1009554,
-   "地代家賃": 650000,
+   "地代家賃": 585000,
    "光熱費": 45792,
    "通信費": 40691,
    "リネン費": 10450,
@@ -366,11 +365,11 @@
    "internet": 5813,
    "linen": 34672,
    "cleaning": 0,
-   "utility": 0,
-   "misc": 15389,
-   "other_cost": 15389,
-   "cost": 120874,
-   "profit": 309062,
+   "utility": 11926,
+   "misc": 15689,
+   "other_cost": 27615,
+   "cost": 133100,
+   "profit": 296836,
    "stays": 7,
    "net_per_turnover": 41091.142857142855,
    "guests": 33,
@@ -4315,11 +4314,11 @@
   "line_sheet": "https://docs.google.com/spreadsheets/d/1oQSLwz6SPHM2JBoU3BDCg4Sr8qXaVegUV48a5CTFiRE/edit"
  },
  "cash": {
-  "bank": 229088,
-  "bank_date": "2026/11/30",
+  "bank": 397644,
+  "bank_date": "2026/12/30",
   "moved": 0,
   "moved_dates": [],
-  "held": 336310,
+  "held": 0,
   "incoming": 0,
   "incoming_dates": []
  },
