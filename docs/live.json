@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 10:25",
+ "generated": "2026-12-30 13:34",
  "opening": "2026-07-16",
  "ledger_until": "2026-12-30",
  "initial": {
@@ -4321,8 +4321,10 @@
   "moved": 0,
   "moved_dates": [],
   "held": 0,
-  "incoming": 0,
-  "incoming_dates": []
+  "incoming": 48165,
+  "incoming_dates": [
+   "2027-01-04"
+  ]
  },
  "guests": {
   "by_country": [
