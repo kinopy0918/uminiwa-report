@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 19:35",
+ "generated": "2026-12-30 20:22",
  "opening": "2026-07-16",
  "ledger_until": "2026-12-30",
  "initial": {
@@ -4312,6 +4312,128 @@
    }
   },
   "line_sheet": "https://docs.google.com/spreadsheets/d/1oQSLwz6SPHM2JBoU3BDCg4Sr8qXaVegUV48a5CTFiRE/edit"
+ },
+ "dividend": {
+  "keep": 300000,
+  "n": 4,
+  "as_of": "2026/12/30",
+  "bank": 397644,
+  "held": 0,
+  "open": 122495,
+  "unbooked": 17993,
+  "owed": 0,
+  "already": 0,
+  "start": 257156,
+  "ref": [
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "now": {
+   "month": "2026-12",
+   "income": 0,
+   "rent": 0,
+   "internet": 5720,
+   "linen": 2057,
+   "utility": 18122,
+   "misc": 5316,
+   "extra": 0,
+   "before": 0,
+   "left": 225941,
+   "each": 0,
+   "total": 0
+  },
+  "next": {
+   "month": "2027-01",
+   "income": 248430,
+   "rent": 70000,
+   "internet": 11440,
+   "linen": 21164,
+   "utility": 47009,
+   "misc": 26011,
+   "extra": 0,
+   "before": 0,
+   "left": 329962,
+   "each": 7490,
+   "total": 29960
+  },
+  "next_avg": {
+   "month": "2027-01",
+   "income": 248430,
+   "rent": 70000,
+   "internet": 11440,
+   "linen": 21164,
+   "utility": 47009,
+   "misc": 26011,
+   "extra": 122827,
+   "before": 0,
+   "left": 452789,
+   "each": 38197,
+   "total": 152788
+  },
+  "plan": [
+   {
+    "month": "2027-01",
+    "left": 329962,
+    "each": 7490,
+    "left_avg": 452789,
+    "each_avg": 38197
+   },
+   {
+    "month": "2027-02",
+    "left": 192615,
+    "each": 0,
+    "left_avg": 381141,
+    "each_avg": 20285
+   },
+   {
+    "month": "2027-03",
+    "left": 339199,
+    "each": 9799,
+    "left_avg": 446585,
+    "each_avg": 36646
+   },
+   {
+    "month": "2027-04",
+    "left": 243040,
+    "each": 0,
+    "left_avg": 405207,
+    "each_avg": 26301
+   },
+   {
+    "month": "2027-05",
+    "left": 144804,
+    "each": 0,
+    "left_avg": 407144,
+    "each_avg": 26786
+   },
+   {
+    "month": "2027-06",
+    "left": 19503,
+    "each": 0,
+    "left_avg": 409602,
+    "each_avg": 27400
+   }
+  ],
+  "pl": {
+   "net": 122525,
+   "rent": 70000,
+   "internet": 5720,
+   "linen": 13145,
+   "utility": 28887,
+   "misc": 20694,
+   "profit": -15921
+  },
+  "pl_avg": {
+   "net": 256804,
+   "rent": 70000,
+   "internet": 5720,
+   "linen": 24597,
+   "utility": 28887,
+   "misc": 20694,
+   "profit": 106906
+  },
+  "paid": []
  },
  "cash": {
   "bank": 397644,
