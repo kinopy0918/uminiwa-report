@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 21:39",
+ "generated": "2026-12-30 22:23",
  "opening": "2026-07-16",
  "ledger_until": "2026-12-30",
  "initial": {
@@ -3905,9 +3905,9 @@
    {
     "name": "キノシタ",
     "paid": 2560072,
-    "settled": 1687577,
+    "settled": 1810072,
     "equity_in_kind": 750000,
-    "open": 122495
+    "open": 0
    },
    {
     "name": "ハセガワ",
@@ -4307,20 +4307,20 @@
    "2026-12": {
     "キノシタ": {
      "paid": 15078,
-     "settled": 0
+     "settled": 122495
     }
    }
   },
-  "repaid_wait": 122495,
+  "repaid_wait": 0,
   "line_sheet": "https://docs.google.com/spreadsheets/d/1oQSLwz6SPHM2JBoU3BDCg4Sr8qXaVegUV48a5CTFiRE/edit"
  },
  "dividend": {
   "keep": 300000,
   "n": 4,
   "as_of": "2026/12/30",
-  "bank": 397644,
+  "bank": 275149,
   "held": 0,
-  "open": 122495,
+  "open": 0,
   "unbooked": 17993,
   "owed": 0,
   "already": 0,
@@ -4554,7 +4554,7 @@
   }
  },
  "cash": {
-  "bank": 397644,
+  "bank": 275149,
   "bank_date": "2026/12/30",
   "bank_src": "ledger",
   "bank_checked": "2026/12/30",
