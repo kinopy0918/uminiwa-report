@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 21:03",
+ "generated": "2026-12-30 21:31",
  "opening": "2026-07-16",
  "ledger_until": "2026-12-30",
  "initial": {
@@ -4427,6 +4427,60 @@
     "each": 0,
     "left_avg": 409603,
     "each_avg": 27400
+   },
+   {
+    "month": "2027-07",
+    "net": 0,
+    "net_avg": 256804,
+    "left": -105802,
+    "each": 0,
+    "left_avg": 409604,
+    "each_avg": 27401
+   },
+   {
+    "month": "2027-08",
+    "net": 22815,
+    "net_avg": 256804,
+    "left": -212006,
+    "each": 0,
+    "left_avg": 407830,
+    "each_avg": 26957
+   },
+   {
+    "month": "2027-09",
+    "net": 0,
+    "net_avg": 256804,
+    "left": -337307,
+    "each": 0,
+    "left_avg": 409604,
+    "each_avg": 27401
+   },
+   {
+    "month": "2027-10",
+    "net": 92105,
+    "net_avg": 256804,
+    "left": -377214,
+    "each": 0,
+    "left_avg": 410746,
+    "each_avg": 27686
+   },
+   {
+    "month": "2027-11",
+    "net": 0,
+    "net_avg": 256804,
+    "left": -502515,
+    "each": 0,
+    "left_avg": 409604,
+    "each_avg": 27401
+   },
+   {
+    "month": "2027-12",
+    "net": 0,
+    "net_avg": 256804,
+    "left": -627816,
+    "each": 0,
+    "left_avg": 409602,
+    "each_avg": 27400
    }
   ],
   "pl": {
@@ -4447,7 +4501,21 @@
    "misc": 20694,
    "profit": 106906
   },
-  "paid": []
+  "paid": [],
+  "yield": {
+   "months": 12,
+   "equity_each": 750000,
+   "booked": {
+    "sum": 17804,
+    "year": 17804,
+    "rate": 2.4
+   },
+   "avg": {
+    "sum": 340375,
+    "year": 340375,
+    "rate": 45.4
+   }
+  }
  },
  "cash": {
   "bank": 397644,
