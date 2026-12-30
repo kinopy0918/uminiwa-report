@@ -249,6 +249,26 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
   .greencard>div:first-child{gap:8px}
   .notes,.lead{max-width:880px}
 }
+
+/* ===== 質感（2026-12-30 樹下さん「リッチ感がなくなった」）：本物のロゴと写真・行間のゆとり ===== */
+.brand img{display:block;width:65px;height:48px}
+.row-between,.list>div,.bankbox{gap:16px}
+.bankbox{padding:16px 24px} .bankbox>div,.tile,.pair>div{display:flex;flex-direction:column;gap:8px}
+.tile .num,.kpi .num{line-height:1.2}
+.exp>div{gap:16px} .hbar{gap:16px}
+.pl{padding:8px 24px} .pl>div{min-height:56px;align-content:center}
+.goldcard .k,.greencard .lbl{letter-spacing:.08em}
+.greencard>div:first-of-type,.greencard .two>div{display:flex;flex-direction:column;gap:8px}
+
+.wave{position:absolute;right:-22px;top:-6px;pointer-events:none}
+.goldcard>*:not(.wave),.greencard>*:not(.wave){position:relative}
+.goldcard{background:linear-gradient(135deg,#F1EADA 0%,#E2D5B4 55%,#D6C597 100%);border-color:#CDBB8C;box-shadow:0 16px 40px rgba(90,72,30,.16)}
+.greencard{background:linear-gradient(150deg,#2E5A45 0%,#1C4433 55%,#15352A 100%);box-shadow:0 16px 40px rgba(20,53,42,.24)}
+.tabbar{box-shadow:0 8px 24px rgba(20,40,31,.1)}
+.photo{position:relative;margin:0 -16px;height:232px;overflow:hidden} .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,40,31,0) 35%,rgba(20,40,31,.66) 100%)}
+.photo .cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;display:flex;flex-direction:column;gap:4px;color:#FBFAF6} .photo .cap .num{font-size:30px} .photo .cap p:last-child{font-size:13px}
+@media (min-width:960px){.photo{margin:0;border-radius:18px;height:264px} .goldcard .wave{width:300px;height:auto;right:-30px} .greencard .wave{width:280px;height:auto;right:-30px}}
 @media (min-width:960px) and (max-width:1366px){ #i-month{font-size:12px} #i-month td,#i-month th{padding:8px 8px} #i-month .n{font-size:12.5px} }
 @media (prefers-reduced-motion:reduce){.bars i,details.fold summary::after{transition:none}}
 .err{padding:24px;border-radius:16px;background:var(--card);border:1px solid var(--edge);font-size:14px;line-height:1.8}
@@ -267,13 +287,14 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
 
 <main class="app">
   <header class="top">
-    <div class="brand"><b>海庭</b><span>uminiwa</span></div>
+    <div class="brand"><img src="logo.png" width="65" height="48" alt="海庭 uminiwa"></div>
     <p class="small" id="stamp">読み込み中</p>
   </header>
 
   <!-- ホーム（旧版の「概要」） -->
   <section class="view" id="v-home" aria-label="ホーム">
     <div class="goldcard" data-w="6">
+      <svg class="wave" width="230" height="150" viewBox="0 0 230 150" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" aria-hidden="true"><path d="M10 40c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 64c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 88c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 112c25-18 45-18 70 0s45 18 70 0 45-18 70 0"/></svg>
       <p class="k">開業からの営業利益</p>
       <p class="num big" id="h-profit">—</p>
       <p class="s" id="h-span"></p>
@@ -298,7 +319,8 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
 
     <div class="sec" data-w="8">
       <div class="row-between"><h2 class="h2">この先の予約</h2><a href="#money" class="more">収支を開く<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
-      <div class="list" id="h-ahead"><div><div><p style="font-size:14px"></p><p class="small"></p></div><p class="num"></p></div><div><div><p style="font-size:14px"></p><p class="small"></p></div><p class="num"></p></div><div><div><p style="font-size:14px"></p><p class="small"></p></div><p class="num"></p></div><div><div><p style="font-size:14px"></p><p class="small"></p></div><p class="num"></p></div></div>
+      <div class="photo"><img src="living.jpg" width="1000" height="667" alt="海の見える海庭のリビング"><div class="cap"><p class="num" id="h-next"></p><p id="h-nexts"></p></div></div>
+      <div class="list" id="h-ahead"><div><div><p style="font-size:14px"></p><p class="small"></p></div><p class="num"></p></div><div><div><p style="font-size:14px"></p><p class="small"></p></div><p class="num"></p></div><div><div><p style="font-size:14px"></p><p class="small"></p></div><p class="num"></p></div></div>
       <p class="small" id="h-aheadnote"></p>
     </div>
 
@@ -339,6 +361,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
   <section class="view" id="v-reach" aria-label="集客" hidden>
     <h1 class="h1">集客</h1>
     <div class="greencard" data-w="4">
+      <svg class="wave" width="220" height="120" viewBox="0 0 220 120" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.2" aria-hidden="true"><path d="M0 30c25-18 45-18 70 0s45 18 70 0 45-18 70 0M0 54c25-18 45-18 70 0s45 18 70 0 45-18 70 0M0 78c25-18 45-18 70 0s45 18 70 0 45-18 70 0"/></svg>
       <div><p class="lbl">ページを見た回数（直近30日）</p><p class="num" style="font-size:46px;line-height:1.1" id="r-views"></p></div>
       <div class="two">
         <div><p class="lbl">予約</p><p class="num" style="font-size:24px" id="r-book"></p></div>
@@ -397,6 +420,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
   <section class="view" id="v-cash" aria-label="お金" hidden>
     <div class="row-between"><h1 class="h1">お金</h1><p class="small" id="c-date"></p></div>
     <div class="greencard" data-w="5">
+      <svg class="wave" width="220" height="120" viewBox="0 0 220 120" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.2" aria-hidden="true"><path d="M0 30c25-18 45-18 70 0s45 18 70 0 45-18 70 0M0 54c25-18 45-18 70 0s45 18 70 0 45-18 70 0M0 78c25-18 45-18 70 0s45 18 70 0 45-18 70 0"/></svg>
       <div><p class="lbl">手元のお金（現預金）</p><p class="num" style="font-size:46px;line-height:1.1" id="c-own"></p><p id="c-mix" style="font-size:12px;line-height:1.7;color:#F3EFE4;margin-top:8px"></p></div>
       <div class="two">
         <div><p class="lbl">海庭の口座</p><p class="num" style="font-size:22px" id="c-bank"></p></div>
@@ -443,6 +467,7 @@ dl.gloss dd{font-size:12px;color:var(--muted);line-height:1.7}
   <section class="view" id="v-init" aria-label="初期投資" hidden>
     <h1 class="h1">初期投資</h1>
     <div class="goldcard" data-w="5">
+      <svg class="wave" width="230" height="150" viewBox="0 0 230 150" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" aria-hidden="true"><path d="M10 40c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 64c25-18 45-18 70 0s45 18 70 0 45-18 70 0M10 88c25-18 45-18 70 0s45 18 70 0 45-18 70 0"/></svg>
       <p class="k" style="margin-top:0">開業前に使ったお金</p>
       <p class="num big" id="i-total"></p>
       <p class="s" id="i-span"></p>
@@ -552,7 +577,8 @@ function render(d){
   $("h-m1l").textContent=`${mo(last.month)}の売上`; $("h-m1").textContent=yen(last.gross); $("h-m1s").textContent=`${last.nights}泊 ・ 稼働率 ${pct(last.occupancy,1)}`;
   $("h-m2l").textContent=`${mo(last.month)}の営業利益`; $("h-m2").textContent=yen(last.profit); $("h-m2s").textContent=`運営費 ${yen(last.cost)} を引いた後`;
 
-  $("h-ahead").innerHTML=A.slice(0,4).map(m=>`<div><div><p style="font-size:14px">${mo(m.month)}${m.status==="今月"?` <span class="chip y">途中</span>`:""}</p><p class="small">${m.bookings}組 ・ ${m.nights}泊 ・ 手取り ${yen(m.net)}</p></div><p class="num">${yen(m.gross)}</p></div>`).join("");
+  const n0=A[0]; if(n0){ $("h-next").textContent=`${mo(n0.month)} ・ ${n0.bookings}組`; $("h-nexts").textContent=`${n0.nights}泊 ・ ${n0.status==="今月"?"今月の売上（途中）":"予約済みの売上"} ${yen(n0.gross)} ・ 手取り ${yen(n0.net)}`; }
+  $("h-ahead").innerHTML=A.slice(1,4).map(m=>`<div><div><p style="font-size:14px">${mo(m.month)}${m.status==="今月"?` <span class="chip y">途中</span>`:""}</p><p class="small">${m.bookings}組 ・ ${m.nights}泊 ・ 手取り ${yen(m.net)}</p></div><p class="num">${yen(m.gross)}</p></div>`).join("");
   $("h-aheadnote").textContent=`${d.generated.slice(0,10)}時点で入っている予約だけの数字です。これから予約が増えます。`;
   const C=d.cash, ppl=d.tatekae.people, tkOpen=ppl.reduce((a,p)=>a+Math.max(p.open,0),0);
   $("h-bankl").textContent=`口座の残高（${C.moved?"見込み":C.bank_date.slice(5)}）`; $("h-bank").textContent=yen(C.bank);
