@@ -467,6 +467,8 @@ let D, DONE, T;
 const UTIL="電気は11月分まで、水道は10月分まで入っています。7月の電気・ガスは、開業前の分として初期投資に入っています。";
 const PRE="経費の記帳と確認が終わっていない速報です。利益は高めに出ます。利回り・回収率・累計には入れていません。";
 const pendingTk=t=>(t.line||[]).filter(i=>!i.in_ledger&&i.status!=="口座払い"&&i.status!=="精算済み").reduce((a,i)=>a+i.amount,0); // 領収書は届いたが、まだ帳簿に入っていない立替
+const checkedOn=(C)=>C.bank_checked||C.bank_date;
+const bankNote=(C)=>C.bank_src==="mf"?`海庭の口座の残高は、銀行の明細を自動で取り込んだ ${C.bank_date} 時点の額です（通帳と合わせたのは ${checkedOn(C)} まで）。`:`海庭の口座の残高は ${C.bank_date} の取引まで記帳した通帳の金額です。`;
 const cashBase=(C)=>C.moved?`${C.bank_date.slice(5)} の通帳の額に、そのあと（${C.moved_dates.map(x=>x.slice(5)).join("・")}）の入金と出金の差し引き ${yen(C.moved)} を足した額`:"";
 const mixNote=(d)=>{const C=d.cash,b=C.bank_date.slice(5),g=d.generated.slice(5,10).replace("-","/");
   return d.generated.slice(0,10)>C.bank_date.replaceAll("/","-")?`口座は${C.moved?cashBase(C)+"です。":` ${b} 時点、`}預かり中は ${g} 時点の額です。${b} より後に口座から出たお金（家賃など）は${C.moved?"、台帳につけた分しか":"まだ"}引いていないため、実際より多く見えます。`:""};
@@ -583,7 +585,7 @@ function renderStatic(){
   const C=d.cash;
   if(C){
     const own=C.bank+C.held, tkOpen=d.tatekae.people.reduce((a,p)=>a+Math.max(p.open,0),0), net=own-tkOpen, U=d.unconfirmed_total||0, uIf=v=>U?`／用途確認中の ${yen(U)} が立替の精算なら ${yen(v)}`:"";
-    $("cash-lead").textContent=`${C.moved?"":`海庭の口座の残高は ${esc(C.bank_date)} の取引まで記帳した通帳の金額です。`}${mixNote(d)}`;
+    $("cash-lead").textContent=`${C.moved?"":esc(bankNote(C))}${mixNote(d)}`;
     $("cash").innerHTML=[
       [C.moved?"海庭の口座（見込み）":"海庭の口座",yen(C.bank),C.moved?esc(cashBase(C)):`${esc(C.bank_date)} 時点`],
       ["預かり中",yen(C.held),"キノシタの口座に届いたAirbnb入金のうち、まだ海庭の口座に移していない額"],
@@ -729,7 +731,7 @@ function renderStatic(){
     `経費に入れた電気は11月分まで、水道は10月分までです。電気・水道は使った月、ガスは支払った月の経費です。`,
     `Airbnbの手数料は9/16以降の予約から3%→15.5%に上がりました。家賃（月¥65,000）とインターネット（月¥5,813）は日割りせず毎月満額、リネンは単価表からの計算、清掃は自分たちで行っていて支払いが無いため¥0です（人に頼むようになれば、その分だけ利益は下がります）。リネン（全期間）は、請求書や支払いとまだ突き合わせが済んでいません。`,
     `初期投資は台帳に記帳した額で、開業前（2025年10月分〜2026年6月分）の家賃とインターネット代（2026年1月〜6月）を含みます。家賃は翌月分を月末に先払いしているので、6月末に払った7月分は7月の運営費です。請求書・通帳と照合済みなのは電気工事（¥1,167,100）と家賃の一部だけで、改装工事・家具などの多くは原本の確認が済んでいません。`,
-    `口座の残高を通帳と合わせたのは${esc(d.cash.bank_date)}まで。`,
+    `口座の残高を通帳と合わせたのは${esc(checkedOn(d.cash))}まで。`,
   ].map(s=>`<li>${s}</li>`).join("");
 }
 

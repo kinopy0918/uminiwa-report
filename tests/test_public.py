@@ -102,6 +102,13 @@ class CashNote(unittest.TestCase):
             b = self.note(page, {"bank_date": "2026/11/30"})
             self.assertIn("口座は 11/30 時点、預かり中は 12/30 時点", b); self.assertNotIn("足した額", b)
 
+    def test_bank_source(self):
+        for page in PAGES:
+            js = re.search(r"^const checkedOn=.*?\nconst bankNote=.*?\n", (ROOT / page).read_text(), re.S | re.M).group(0)
+            run = lambda c: subprocess.run(["node", "-e", js + f"\nconsole.log(bankNote({json.dumps(c)}))"], capture_output=True, text=True, check=True).stdout
+            self.assertIn("自動で取り込んだ 2027/01/04 時点の額です（通帳と合わせたのは 2026/12/30 まで）", run({"bank_src": "mf", "bank_date": "2027/01/04", "bank_checked": "2026/12/30"}))
+            self.assertIn("2026/12/30 の取引まで記帳した通帳の金額", run({"bank_date": "2026/12/30"}))
+
 
 if __name__ == "__main__":
     unittest.main()

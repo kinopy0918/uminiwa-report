@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 09:34",
+ "generated": "2026-12-30 09:51",
  "opening": "2026-07-16",
  "ledger_until": "2026-12-30",
  "initial": {
@@ -4316,6 +4316,8 @@
  "cash": {
   "bank": 397644,
   "bank_date": "2026/12/30",
+  "bank_src": "ledger",
+  "bank_checked": "2026/12/30",
   "moved": 0,
   "moved_dates": [],
   "held": 0,
