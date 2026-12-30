@@ -17,6 +17,11 @@ def mask_tatekae(t):
     return t
 
 
+def mask_dividend(v, kana):
+    """配当の見込みと、振り込んだ配当。名前は立替と同じくカタカナの苗字だけ（2026-12-30）"""
+    return v and {**v, "paid": [{"date": x["date"], "name": kana.get(x["name"], "その他"), "amount": x["amount"]} for x in v["paid"]]}
+
+
 def public(d, shown=None):
     """shown＝内容の文章を出してよい領収書（監査済みの版に載っているもの）。None なら全部出す。
     領収書の文章は自動読み取りなので、店名・個人名が混ざる。新しいものは監査まで伏せる（2026-12-30）"""
@@ -41,6 +46,7 @@ def public(d, shown=None):
         "rank": d["rank"],
         "experiments": [{k: e.get(k) for k in ("id", "title", "status", "started", "planned", "days", "verdict", "detail", "judge_on", "owner")} for e in d["experiments"]],
         "tatekae": tk,
+        "dividend": mask_dividend(d.get("dividend"), d["tatekae"].get("kana", {})),
         "cash": d.get("cash"),
         "guests": d.get("guests"),  # 国・人数・年代の集計のみ（名前・予約コードなし）
         "heatmap": d.get("heatmap"),  # 明日から30日の検索順位と相場比（倍率）だけ

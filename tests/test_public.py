@@ -110,5 +110,29 @@ class CashNote(unittest.TestCase):
             self.assertIn("2026/12/30 の取引まで記帳した通帳の金額", run({"bank_date": "2026/12/30"}))
 
 
+class Dividend(unittest.TestCase):
+    """配当（2026-12-30）：名前はカタカナだけ・両ページで同じ計算の並べ方・足し引きが画面の上で合う"""
+    V = {"keep": 300000, "n": 4, "as_of": "2026/12/30", "bank": 397644, "held": 0, "open": 122495, "unbooked": 17993, "owed": 1000, "already": 0, "ref": ["2026-09"], "paid": [{"date": "2027/01/31", "name": "樹下", "amount": 5}],
+         "now": {"month": "2026-12", "each": 0, "left": 1, "total": 0},
+         "next": {"month": "2027-01", "income": 248430, "rent": 70000, "internet": 11440, "linen": 19107, "utility": 17586, "misc": 26011, "before": 0, "left": 360442, "each": 15110, "total": 60440}}
+
+    def test_names_are_masked(self):
+        import make_public
+        out = make_public.public(dict(src(), dividend=self.V))["dividend"]
+        self.assertEqual(out["paid"], [{"date": "2027/01/31", "name": "キノシタ", "amount": 5}])
+        self.assertIsNone(make_public.public(src())["dividend"])  # 計算が無い版でも止まらない
+
+    def test_same_block_on_both_pages_and_rows_add_up(self):
+        got = [re.search(r"^// 配当（額の計算.*?^];\n", (ROOT / p).read_text(), re.S | re.M).group(0) for p in PAGES]
+        self.assertEqual(*got)
+        js = 'const yen=n=>(n<0?"−":"")+"¥"+Math.round(Math.abs(n)).toLocaleString("ja-JP"),mo=k=>`${+k.slice(5)}月`;' + got[0]
+        rows = json.loads(subprocess.run(["node", "-e", js + f"\nconsole.log(JSON.stringify(divCalc({json.dumps(self.V)})))"], capture_output=True, text=True, check=True).stdout)
+        num = lambda t: int(t.replace("−", "-").replace("¥", "").replace(",", ""))
+        k = next(i for i, r in enumerate(rows) if len(r) > 2 and r[2] == "key")
+        self.assertEqual(sum(num(r[1]) for r in rows[:k]), num(rows[k][1]))
+        self.assertEqual(num(rows[k][1]) + num(rows[k + 1][1]), num(rows[k + 2][1]))
+        self.assertEqual(num(rows[k + 2][1]) // 4, num(rows[k + 3][1]))
+
+
 if __name__ == "__main__":
     unittest.main()
