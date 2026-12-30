@@ -147,16 +147,35 @@ class Dividend(unittest.TestCase):
             ["年の利回り（想定）", "6.4% 〜 47.0%", "1人の出資 ¥750,000 に対して"],  # 小数1桁（47 でなく 47.0）
             ["1月末の配当（1人）", "¥8,004 〜 ¥38,711", "4人で ¥32,016 〜 ¥154,844"],
             ["1月〜2月の2か月の配当（1人）", "¥8,004 〜 ¥58,996", "4人で ¥32,016 〜 ¥235,984"]])  # 年に直した額は出さない（12か月を積み上げる・2026-12-30 監査）
-        self.assertNotIn("1年に直すと", json.loads(run("divCases(V,'')")))
+        self.assertNotIn("1年に直すと", json.loads(run("divCases(V)")))
         bars = json.loads(run("divRange(V)"))
-        self.assertEqual(re.findall(r'left:([\d.]+)%;width:([\d.]+)%.*?rg-v">(.*?)<', bars), [("20.7", "79.3", "¥8,004 〜 ¥38,711"), ("0.0", "52.4", "¥0 〜 ¥20,285")])
-        cases = json.loads(run("divCases(V,'')"))
-        self.assertIn("<td>年の利回り</td><td>6.4%</td><td>47.0%</td>", cases)
-        self.assertIn("<td>2か月の配当（1人）</td><td>¥8,004</td><td>¥58,996</td>", cases)
+        self.assertEqual(re.findall(r'rg-v">(.*?) 〜 <b>(.*?)</b>.*?left:([\d.]+)%;width:([\d.]+)%', bars), [("¥8,004", "¥38,711", "20.7", "79.3"), ("¥0", "¥20,285", "0.0", "52.4")])
+        cases = json.loads(run("divCases(V)"))
+        self.assertEqual(re.findall(r'cs-k">(.*?)<.*?cs-r num">(.*?)<.*?cs-s">(.*?)<', cases), [("低い場合", "年 6.4%", "2か月で1人 ¥8,004"), ("高い場合", "年 47.0%", "2か月で1人 ¥58,996")])
         html = json.loads(run("divPlan(V,'')"))
         rows = re.findall(r"<tr><td>2027年1月</td><td>(.*?)</td><td>(.*?)</td><td><b>(.*?)</b></td></tr>", html)
         self.assertEqual(rows, [("¥122,525", "¥332,019", "¥8,004"), ("¥256,804", "¥454,846", "¥38,711")])
         self.assertIn("高い場合（毎月の手取りが9〜11月の平均 ¥256,804 以上）", html)
+        # 四半期に1回の振り込み（2026-12-30 樹下さん）：上の数字と棒は振り込む月だけ・内訳は配らない月を「—」に・計算は次に振り込む月
+        Q = dict(V, pl={"profit": 1}, pay_months=[3, 6, 9, 12], pay_next=dict(self.V["next"], month="2027-03"),
+                 plan=[dict(V["plan"][0], pay=False, each=0, each_avg=0), dict(V["plan"][1], pay=False, each_avg=0), {"month": "2027-03", "pay": True, "net": 278765, "net_avg": 278765, "left": 371216, "each": 17804, "left_avg": 682570, "each_avg": 95642}])
+        runq = lambda call: json.loads(subprocess.run(["node", "-e", js + f"\nconst V={json.dumps(Q)};console.log(JSON.stringify({call}))"], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(runq("divTop(V)")[1], ["3月末の配当（1人）", "¥17,804 〜 ¥95,642", "4人で ¥71,216 〜 ¥382,568"])
+        self.assertEqual(runq("divTop(V)")[2][0], "1月〜3月の2か月の配当（1人）".replace("2か月", f"{Q['yield']['months']}か月"))
+        self.assertEqual(re.findall(r'rg-m">(.*?)<', runq("divRange(V)")), ["3月末"])
+        self.assertEqual(re.findall(r"<td>2027年(\d+)月</td><td>.*?</td><td>.*?</td><td><b>(.*?)</b>", runq("divPlan(V,'')"))[:3], [("1", "—"), ("2", "—"), ("3", "¥17,804")])
+        self.assertIn("3月末までに届くAirbnbの入金", json.dumps(runq("divCalc(V)"), ensure_ascii=False))
+        self.assertIn("3・6・9・12月の月末に", runq("divNotes(V,'x')")[0]); self.assertIn("振り込みは3か月に1回です", runq("divNotes(V,'x')")[0])
+        rules = runq("divRules(V)")  # ルールは短い3行＋計算の例（2026-12-30 樹下さん「長い文章でなくシンプルに」）
+        self.assertEqual(re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", rules), [("いつ", "3・6・9・12月の月末"), ("条件", "立替を返したあとの残りが30万円以上"), ("配る額", "30万円を超えた分を4人で等分")])
+        self.assertEqual(re.findall(r"<small>(.*?)</small>([^<]*)", rules), [("月末の残り", "¥360,442"), ("口座に残す", "¥300,000"), ("分ける額", "¥60,442"), ("1人の配当", "¥15,110")])
+        for page in PAGES:  # お金は配当が先・立替へ切り替え（2026-12-30 樹下さん）
+            html = (ROOT / page).read_text()
+            if "v2" in page:
+                self.assertEqual(html.count('<a href="#dividend" aria-current="page">配当</a><a href="#cash">立替</a>') + html.count('<a href="#dividend">配当</a><a href="#cash" aria-current="page">立替</a>'), 2)
+                self.assertIn('<a href="#dividend" data-tab="cash">', html)  # 下のメニューの「お金」は配当を開く
+            else:
+                self.assertLess(html.index('href="#dividend"'), html.index('href="#tatekae"'), page)
 
 
 if __name__ == "__main__":

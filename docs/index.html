@@ -144,12 +144,19 @@ dl.gloss dt{font-weight:600} dl.gloss dd{margin:0;color:var(--muted)}
 .btn{font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;white-space:nowrap}
 .btn:hover{background:var(--accent-soft)}
 #tk,#div{grid-template-columns:repeat(4,minmax(0,1fr))}
-#div-plan th,#div-calc td:first-child,#div-cases td.w,#div-cases td:first-child{white-space:normal} #div-calc td:last-child{white-space:nowrap} #div-plan th.grp{text-align:left;color:var(--ink);font-weight:600;font-size:13px;padding-top:24px}
+#div-plan th,#div-calc td:first-child{white-space:normal} #div-calc td:last-child{white-space:nowrap} #div-plan th.grp{text-align:left;color:var(--ink);font-weight:600;font-size:13px;padding-top:24px}
 #div{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))} details.block summary{cursor:pointer;font-size:15px;font-weight:600} details.block[open] summary{margin-bottom:16px}
-.rg{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
-.rg-t{position:relative;height:8px;border-radius:99px;background:var(--track)} .rg-t i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--accent)}
-.rg-v{grid-column:2;font-variant-numeric:tabular-nums;color:var(--ink)}
-@media (min-width:720px){.rg{grid-template-columns:56px minmax(0,1fr) 184px} .rg-v{grid-column:auto;text-align:right}}
+.cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cs>div{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:8px;background:var(--card);border:1px solid var(--line);min-width:0}
+.cs-k{font-size:12px;color:var(--muted)} .cs-r{font-size:28px;line-height:1.1;color:var(--ink)} .cs>div:last-child .cs-r{color:var(--accent)} .cs-s{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums} .cs-p{font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.rg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.rg-m{font-size:14px;font-weight:600;color:var(--ink)} .rg-v{justify-self:end;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums} .rg-v b{font-size:15px;color:var(--ink)}
+.rg-t{grid-column:1/-1;position:relative;height:8px;margin:8px 8px 0;border-radius:99px;background:var(--track)} .rg-t i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--accent)}
+.rg-t i::before,.rg-t i::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;box-sizing:border-box;border:2px solid var(--accent);transform:translate(-50%,-50%)} .rg-t i::before{left:0;background:var(--card)} .rg-t i::after{left:100%;background:var(--accent)}
+.rg-lg{display:flex;gap:16px;font-size:11.5px;color:var(--muted);margin:0} .rg-lg span{display:flex;align-items:center;gap:8px} .rg-lg i{width:12px;height:12px;border-radius:50%;box-sizing:border-box;border:2px solid var(--accent)} .rg-lg span:last-child i{background:var(--accent)}
+.rl{margin:0} .rl>div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)} .rl dt{font-size:12px;color:var(--muted)} .rl dd{margin:0;font-size:15px;font-weight:600;color:var(--ink);line-height:1.5}
+.fx-l{font-size:12px;color:var(--muted);margin:16px 0 8px} .fx{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fx span{display:flex;flex-direction:column;padding:8px 16px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums} .fx small{font-size:11px;font-weight:400;color:var(--muted)} .fx i{font-style:normal;font-size:13px;color:var(--muted)} .fx .on{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent)}
 #cash{grid-template-columns:repeat(6,minmax(0,1fr))}
 #g-figs{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:900px){#g-figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -242,8 +249,8 @@ svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
   <div class="logo"><span>海庭<small>UMINIWA · BEPPU</small></span></div>
   <a href="#overview" data-view="overview" class="on">概要</a>
   <a href="#monthly" data-view="monthly">月ごとの収支</a>
-  <a href="#tatekae" data-view="tatekae">お金（立替）</a>
   <a href="#dividend" data-view="dividend">お金（配当）</a>
+  <a href="#tatekae" data-view="tatekae">お金（立替）</a>
   <a href="#marketing" data-view="marketing">集客</a>
   <a href="#initial" data-view="initial">初期投資と注記</a>
   <div class="foot" id="foot"></div>
@@ -254,7 +261,7 @@ svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
     <h1>海庭 事業ダッシュボード<span class="meta" id="stamp">読み込み中…</span></h1>
     <label class="pick"><span>期間</span><select id="period" aria-label="見る期間"></select></label>
     <nav class="mtabs" aria-label="画面">
-    <a href="#overview" data-view="overview" class="on">概要</a><a href="#monthly" data-view="monthly">収支</a><a href="#tatekae" data-view="tatekae">立替</a><a href="#dividend" data-view="dividend">配当</a><a href="#marketing" data-view="marketing">集客</a><a href="#initial" data-view="initial">初期投資</a>
+    <a href="#overview" data-view="overview" class="on">概要</a><a href="#monthly" data-view="monthly">収支</a><a href="#dividend" data-view="dividend">配当</a><a href="#tatekae" data-view="tatekae">立替</a><a href="#marketing" data-view="marketing">集客</a><a href="#initial" data-view="initial">初期投資</a>
   </nav>
   </div>
 </header>
@@ -333,15 +340,19 @@ svg.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
   </section>
   <div class="row even">
   <section class="block">
-    <h2>月ごとの配当の幅（1人あたり）</h2>
-    <p class="lead">棒の左の端が低い場合、右の端が高い場合</p>
-    <div id="div-range"></div>
+    <h2>低い場合と高い場合</h2>
+    <div class="cs" id="div-cases" style="margin-top:16px"></div>
   </section>
   <section class="block">
-    <h2>低い場合と高い場合</h2>
-    <div class="scroll"><table id="div-cases" style="min-width:0"></table></div>
+    <h2>配当のルール</h2>
+    <div id="div-rules"></div>
   </section>
   </div>
+  <section class="block">
+    <h2>振り込みごとの配当の幅（1人あたり）</h2>
+    <p class="rg-lg"><span><i></i>低い場合</span><span><i></i>高い場合</span></p>
+    <div id="div-range"></div>
+  </section>
   <section class="block" id="s-tk-equity">
     <h2>出資と配当</h2>
     <div class="scroll"><table id="tk-equity" style="min-width:380px"></table></div>
@@ -487,7 +498,7 @@ const UTIL="電気は11月分まで、水道は10月分まで入っています�
 const PRE="経費の記帳と確認が終わっていない速報です。利益は高めに出ます。利回り・回収率・累計には入れていません。";
 // 配当（額の計算は mini の build_data.py dividend()。ここは並べるだけ。旧版と v2 で同じ文）
 const minus=v=>v?"−"+yen(v):yen(0);
-const divCalc=V=>{const x=V.next,m=mo(x.month);
+const divCalc=V=>{const x=V.pay_next||V.next,m=mo(x.month);
   return [["口座と預かり中のお金",yen(V.bank+V.held)],["立替の未精算（先に払い戻す）",minus(V.open)],...(V.unbooked?[["記帳前の立替",minus(V.unbooked)]]:[]),...(V.owed?[["振り込み待ちの配当",minus(V.owed)]]:[]),...(V.already?[["今月分として振り込み済みの配当（足し戻し）",yen(V.already)]]:[]),[`${m}末までに届くAirbnbの入金（予約済みの分）`,yen(x.income)],
     ["家賃",minus(x.rent)],["インターネット代",minus(x.internet)],["リネン代（見込み）",minus(x.linen)],["光熱費（見込み）",minus(x.utility)],["消耗品ほか（見込み）",minus(x.misc)],
     ...(x.before?[[`${mo(V.now.month)}末の配当（見込み）`,minus(x.before)]]:[]),
@@ -495,18 +506,23 @@ const divCalc=V=>{const x=V.next,m=mo(x.month);
     x.left>=V.keep?[`${V.n}人で分ける額`,yen(x.left-V.keep)]:["配当が出るまで、あと",yen(V.keep-x.left)],["1人あたりの配当",yen(x.each),"total"]]};
 const divRef=V=>{const r=V.ref.map(mo);return r.length>1?`${r[0].replace("月","")}〜${r[r.length-1]}`:(r[0]||"直近")};
 const divPct=v=>`${v.toFixed(1)}%`;
-const divTop=V=>{const y=V.yield,a=V.plan[0],z=V.plan[V.plan.length-1];
+const divTop=V=>{const y=V.yield,a=V.plan.find(x=>x.pay)||V.plan[0],f=V.plan[0],z=V.plan[V.plan.length-1];
   return [["年の利回り（想定）",`${divPct(y.booked.rate)} 〜 ${divPct(y.avg.rate)}`,`1人の出資 ${yen(y.equity_each)} に対して`],
     [`${mo(a.month)}末の配当（1人）`,`${yen(a.each)} 〜 ${yen(a.each_avg)}`,`${V.n}人で ${yen(a.each*V.n)} 〜 ${yen(a.each_avg*V.n)}`],
-    [`${mo(a.month)}〜${mo(z.month)}の${y.months}か月の配当（1人）`,`${yen(y.booked.sum)} 〜 ${yen(y.avg.sum)}`,`${V.n}人で ${yen(y.booked.sum*V.n)} 〜 ${yen(y.avg.sum*V.n)}`]]};
+    [`${mo(f.month)}〜${mo(z.month)}の${y.months}か月の配当（1人）`,`${yen(y.booked.sum)} 〜 ${yen(y.avg.sum)}`,`${V.n}人で ${yen(y.booked.sum*V.n)} 〜 ${yen(y.avg.sum*V.n)}`]]};
 const divRange=V=>{const mx=Math.max(...V.plan.map(x=>x.each_avg),1);
-  return V.plan.map(x=>`<div class="rg"><span class="rg-m">${mo(x.month)}末</span><span class="rg-t"><i style="left:${(x.each/mx*100).toFixed(1)}%;width:${Math.max((x.each_avg-x.each)/mx*100,1).toFixed(1)}%"></i></span><span class="rg-v">${yen(x.each)} 〜 ${yen(x.each_avg)}</span></div>`).join("")};
-const divCases=(V,n)=>{const y=V.yield,c=[y.booked,y.avg];
-  return `<thead><tr><th></th><th>低い場合</th><th>高い場合</th></tr></thead><tbody>`+
-    [["前提","これから予約が増えない",`毎月の手取りが${divRef(V)}の平均（${yen(V.avg_net)}）`,"w"],[`${y.months}か月の配当（1人）`,...c.map(x=>yen(x.sum))],["年の利回り",...c.map(x=>divPct(x.rate)),"p"]]
-    .map(([k,a,b,f])=>`<tr${f==="p"?' class="sum"':""}><td>${k}</td><td${f==="w"?' class="w"':n}>${a}</td><td${f==="w"?' class="w"':n}>${b}</td></tr>`).join("")+`</tbody>`};
+  return V.plan.filter(x=>x.pay!==false).map(x=>`<div class="rg"><span class="rg-m">${mo(x.month)}末</span><span class="rg-v">${yen(x.each)} 〜 <b>${yen(x.each_avg)}</b></span><span class="rg-t"><i style="left:${(x.each/mx*100).toFixed(1)}%;width:${Math.max((x.each_avg-x.each)/mx*100,1).toFixed(1)}%"></i></span></div>`).join("")};
+const divCases=V=>{const y=V.yield;
+  return [["低い場合",y.booked,"これから予約が増えない"],["高い場合",y.avg,`毎月の手取りが${divRef(V)}並み（${yen(V.avg_net)}）`]]
+    .map(([k,c,p])=>`<div><span class="cs-k">${k}</span><span class="cs-r num">年 ${divPct(c.rate)}</span><span class="cs-s">${y.months}か月で1人 ${yen(c.sum)}</span><span class="cs-p">${p}</span></div>`).join("")};
+const divRules=V=>{const q=V.pay_months&&V.pay_months.length<12,p=V.pay_next,k=`${V.keep/10000}万円`,box=(l,v,c="")=>`<span${c}><small>${l}</small>${v}</span>`;
+  const fx=!p?"":`<p class="fx-l">${mo(p.month)}末の見込み（低い場合）</p><div class="fx">${box("月末の残り",yen(p.left))}`+(p.left>=V.keep
+    ?`<i>−</i>${box("口座に残す",yen(V.keep))}<i>＝</i>${box("分ける額",yen(p.left-V.keep))}<i>÷ ${V.n}人 ＝</i>${box("1人の配当",yen(p.each),' class="on"')}`
+    :`<i>＜</i>${box("口座に残す",yen(V.keep))}<i>のため</i>${box("1人の配当","なし",' class="on"')}`)+`</div>`;
+  return `<dl class="rl">`+[["いつ",q?`${V.pay_months.join("・")}月の月末`:"毎月の月末"],["条件",`立替を返したあとの残りが${k}以上`],["配る額",`${k}を超えた分を${V.n}人で等分`]]
+    .map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")+`</dl>`+fx};
 const divPlan=(V,n)=>{
-  const row=(x,net,left,each)=>`<tr><td>${x.month.slice(0,4)}年${mo(x.month)}</td><td${n}>${yen(net)}</td><td${n}>${yen(left)}</td><td${n}><b>${each?yen(each):"なし"}</b></td></tr>`;
+  const row=(x,net,left,each)=>`<tr><td>${x.month.slice(0,4)}年${mo(x.month)}</td><td${n}>${yen(net)}</td><td${n}>${yen(left)}</td><td${n}><b>${x.pay===false?"—":each?yen(each):"なし"}</b></td></tr>`;
   const grp=t=>`<tr><th colspan="4" class="grp">${t}</th></tr>`;
   return `<thead><tr><th>月末</th><th>その月の手取り</th><th>月末に残るお金</th><th>1人の配当</th></tr></thead><tbody>`+
     grp("低い場合（これから予約が増えない）")+V.plan.map(x=>row(x,x.net,x.left,x.each)).join("")+
@@ -514,7 +530,7 @@ const divPlan=(V,n)=>{
 };
 const divPaid=(V,n)=>V.paid.filter(x=>x.name===n).reduce((a,x)=>a+x.amount,0);
 const divNotes=(V,at)=>[
-  `月末に、立替を払い戻したあとのお金が${V.keep/10000}万円以上残っていれば、${V.keep/10000}万円を超えた分を${V.n}人で等分して振り込みます。1円未満は口座に残します。`,
+  `${V.pay_months&&V.pay_months.length<12?`${V.pay_months.join("・")}月の`:""}月末に、立替を払い戻したあとのお金が${V.keep/10000}万円以上残っていれば、${V.keep/10000}万円を超えた分を${V.n}人で等分して振り込みます。1円未満は口座に残します。${V.pay_months&&V.pay_months.length<12?`振込手数料を抑えるため、振り込みは${12/V.pay_months.length}か月に1回です。ほかの月は配らずに口座にためておき、内訳の表では「—」と出ます。`:""}`,
   `ここにあるのは見込みで、支払いを約束する額ではありません。${V.as_of} までの記帳と ${at} 時点の予約で計算しており、予約の増減・返金・急な修理で変わります。実際の配当は、月末の通帳と立替の精算を確かめて決めます。`,
   `「低い場合」は、いま入っている予約だけで、これから予約が1件も増えないとした額です。先の月は予約がまだ少なく、家賃などの経費だけがかかるので、配当は出ません。内訳の「月末に残るお金」がマイナスになるのも、そのためです。${V.plan[V.plan.length-1].left<0?`この場合、${mo(V.plan[V.plan.length-1].month)}末には口座のお金が ${yen(-V.plan[V.plan.length-1].left)} 足りなくなり、追加のお金が要ります。`:""}キャンセルが出ると、これより下がります。`,
   `「高い場合」は、毎月の手取りが少なくとも${divRef(V)}の平均（${yen(V.avg_net)}）になり、全額が月内に届いたとした額です。今月だけは、残りの日数の分だけ手取りが増えるものとして計算します（内訳の今月の手取りは、月全体の額です）。開業が2026年7月で、前の年の同じ月の数字がまだないため、季節による違いは入れていません。これより上になることもあります。`,
@@ -694,11 +710,12 @@ function renderStatic(){
     (tk.equity_people||[]).map(e=>`<tr><td>${esc(e.name)}</td><td>${yen(e.amount)}</td><td>${V?yen(divPaid(V,e.name)):"—"}</td><td style="text-align:left">${e.dates.length?e.dates.map(x=>esc(x.slice(2))).join("・"):"—"}</td><td style="text-align:left">${esc(e.how)}</td></tr>`).join("")+
     `</tbody><tfoot><tr class="sum"><td>合計</td><td>${yen(tk.equity)}</td><td>${V?yen(V.paid.reduce((a,x)=>a+x.amount,0)):"—"}</td><td></td><td></td></tr></tfoot>`;
   if(V&&V.yield){
-    const m=mo(V.next.month);
-    $("div-lead").textContent=`${V.as_of} までの記帳と ${d.generated} 時点の予約で計算。低い場合は、これから予約が増えないとき。高い場合は、毎月の手取りが${divRef(V)}の平均並みのとき。`;
+    const m=mo((V.pay_next||V.next).month);
+    $("div-lead").textContent=`${V.as_of} までの記帳と ${d.generated} 時点の予約で計算`;
     $("div").innerHTML=divTop(V).map((x,i)=>fig([...x,i?"":"key"])).join("");
+    $("div-cases").innerHTML=divCases(V);
     $("div-range").innerHTML=divRange(V);
-    $("div-cases").innerHTML=divCases(V,"");
+    $("div-rules").innerHTML=divRules(V);
     $("div-plan").innerHTML=divPlan(V,"");
     $("div-calch").textContent=`${m}末の配当の計算（低い場合）`;
     $("div-calc").innerHTML=`<tbody>`+divCalc(V).map(([l,v,c])=>`<tr${c?' class="sum"':""}><td>${l}</td><td>${v}</td></tr>`).join("")+`</tbody>`;
