@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31 08:35",
+ "generated": "2026-12-31 13:34",
  "opening": "2026-07-16",
  "ledger_until": "2026-12-30",
  "initial": {
@@ -4625,8 +4625,9 @@
   "moved": 0,
   "moved_dates": [],
   "held": 0,
-  "incoming": 48165,
+  "incoming": 125905,
   "incoming_dates": [
+   "2027-01-04",
    "2027-01-04"
   ]
  },
