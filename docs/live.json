@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01 13:35",
+ "generated": "2027-01-01 19:35",
  "opening": "2026-07-16",
  "ledger_until": "2026-12-30",
  "initial": {
@@ -439,7 +439,7 @@
    "bands": [],
    "views": 0,
    "view_days": 0,
-   "bookings_made": 0,
+   "bookings_made": 1,
    "cvr": null,
    "rank_avg": {
     "8": 13.5,
@@ -511,22 +511,22 @@
    "month": "2027-04",
    "status": "予約済み",
    "days": 30,
-   "nights": 3,
-   "bookings": 2,
-   "occupancy": 0.1,
-   "adr": 29000.0,
-   "gross": 87000,
-   "fee": 7485,
-   "net": 79515,
+   "nights": 4,
+   "bookings": 3,
+   "occupancy": 0.13333333333333333,
+   "adr": 29250.0,
+   "gross": 117000,
+   "fee": 12135,
+   "net": 104865,
    "rent": 70000,
    "internet": 5720,
-   "linen": 11176,
+   "linen": 14894,
    "cleaning": 0,
    "utility": 0,
    "misc": 0,
    "other_cost": 0,
-   "cost": 86896,
-   "profit": -7381,
+   "cost": 90614,
+   "profit": 14251,
    "stays": 0,
    "net_per_turnover": null,
    "guests": 0,
@@ -719,10 +719,10 @@
   }
  ],
  "on_books": {
-  "stays": 18,
-  "nights": 22,
-  "gross": 796100.0,
-  "net": 678704.0
+  "stays": 19,
+  "nights": 23,
+  "gross": 826100.0,
+  "net": 704054.0
  },
  "bands": [
   {
@@ -4558,11 +4558,11 @@
    {
     "month": "2027-04",
     "pay": false,
-    "net": 79515,
+    "net": 104865,
     "net_avg": 346443,
-    "left": 239762,
+    "left": 261394,
     "each": 0,
-    "left_avg": 486200,
+    "left_avg": 484428,
     "each_avg": 0
    },
    {
@@ -4570,9 +4570,9 @@
     "pay": false,
     "net": 32279,
     "net_avg": 346443,
-    "left": 138246,
+    "left": 159878,
     "each": 0,
-    "left_avg": 674735,
+    "left_avg": 672963,
     "each_avg": 0
    },
    {
@@ -4580,17 +4580,17 @@
     "pay": true,
     "net": 0,
     "net_avg": 346443,
-    "left": 9666,
+    "left": 31298,
     "each": 0,
-    "left_avg": 866007,
-    "each_avg": 141501
+    "left_avg": 864235,
+    "each_avg": 141058
    },
    {
     "month": "2027-07",
     "pay": false,
     "net": 0,
     "net_avg": 346443,
-    "left": -118914,
+    "left": -97282,
     "each": 0,
     "left_avg": 491275,
     "each_avg": 0
@@ -4600,7 +4600,7 @@
     "pay": false,
     "net": 22815,
     "net_avg": 346443,
-    "left": -228398,
+    "left": -206766,
     "each": 0,
     "left_avg": 680579,
     "each_avg": 0
@@ -4610,7 +4610,7 @@
     "pay": true,
     "net": 0,
     "net_avg": 346443,
-    "left": -356978,
+    "left": -335346,
     "each": 0,
     "left_avg": 871851,
     "each_avg": 142962
@@ -4620,7 +4620,7 @@
     "pay": false,
     "net": 92105,
     "net_avg": 346443,
-    "left": -400163,
+    "left": -378531,
     "each": 0,
     "left_avg": 491635,
     "each_avg": 0
@@ -4630,7 +4630,7 @@
     "pay": false,
     "net": 0,
     "net_avg": 346443,
-    "left": -528744,
+    "left": -507112,
     "each": 0,
     "left_avg": 682906,
     "each_avg": 0
@@ -4640,7 +4640,7 @@
     "pay": true,
     "net": 0,
     "net_avg": 346443,
-    "left": -657324,
+    "left": -635692,
     "each": 0,
     "left_avg": 874178,
     "each_avg": 143544
@@ -4674,8 +4674,8 @@
     "rate": 2.2
    },
    "avg": {
-    "sum": 578578,
-    "year": 578578,
+    "sum": 578135,
+    "year": 578135,
     "rate": 77.1
    }
   }
